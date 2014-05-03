@@ -1,3 +1,5 @@
 * [Home](https://github.com/stagemonitor/stagemonitor/wiki)
 * [Installation](https://github.com/stagemonitor/stagemonitor/wiki/Installation)
-* [Configuration](https://github.com/stagemonitor/stagemonitor/wiki/Configuration-Options)
+* Configuration
+  * [Configuration Options](https://github.com/stagemonitor/stagemonitor/wiki/Configuration-Options)
+  * [Configuration Profiles](https://github.com/stagemonitor/stagemonitor/wiki/Configuration-Profiles)
