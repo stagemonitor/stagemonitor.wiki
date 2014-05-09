@@ -23,9 +23,10 @@ stagemonitor.monitor.noOfWarmupRequests                  = 0
          
 # A timespan in seconds after the start of the server where no metrics are collected. 
 # 
-stagemonitor.monitor.warmupSeconds                       = 0          
-# Whether or not metrics about requests (Call Stacks, response times, errors status codes) 
-# should  be collected.
+stagemonitor.monitor.warmupSeconds                       = 0 
+         
+# Whether or not metrics about requests (Call Stacks, response times, errors status  
+# codes) should  be collected.
 # 
 stagemonitor.monitor.collectRequestStats                 = true   
     
@@ -44,7 +45,8 @@ stagemonitor.monitor.spring.monitorOnlySpringMvcRequests = false
 ```
 ### Security relevant options
 ```
-# Whether or not HTTP headers should be collected with a call stack.
+# Whether or not HTTP headers should be collected with a call  
+# stack.
 # 
 stagemonitor.monitor.http.collectHeaders                 = true 
       
