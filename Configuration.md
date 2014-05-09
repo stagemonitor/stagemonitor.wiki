@@ -10,7 +10,7 @@ If you want to configure stagemonitor differently depending on the environment, 
 
 `stagemonitor-prod.properties`: configuration for production environment
 
-To tell stagemonitor, which environment is currently active, provide `-Dstagemonitor.property.overrides  =<environment specific file>as a VM argument. If you are using tomcat, you can place it in setenv.sh like this: `CATALINA_OPTS  ="$CATALINA_OPTS -Dstagemonitor.property.overrides  =stagemonitor-<env>.properties"`
+To tell stagemonitor, which environment is currently active, provide `-Dstagemonitor.property.overrides  =<environment specific file>` as a VM argument. If you are using tomcat, you can place it in setenv.sh like this: `CATALINA_OPTS  ="$CATALINA_OPTS -Dstagemonitor.property.overrides  =stagemonitor-<env>.properties"`
 
 ##  Configuration Options
 
