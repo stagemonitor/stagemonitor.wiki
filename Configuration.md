@@ -68,7 +68,8 @@ stagemonitor.reporting.interval.console                  = 60
 stagemonitor.reporting.jmx                               = true   
     
 # The amount of time between the metrics are reported to graphite (in seconds).
-# To deactivate graphite reporting, set this to a value below 1, or don't provide stagemonitor.reporting.graphite.hostName.
+# To deactivate graphite reporting, set this to a value below 1, or don't provide 
+# stagemonitor.reporting.graphite.hostName.
 # 
 stagemonitor.reporting.interval.graphite                 = 60  
        
