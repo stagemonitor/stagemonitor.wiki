@@ -105,7 +105,7 @@ stagemonitor.profiler.logCallStacks                      = true
 # 
 stagemonitor.profiler.callStacksTTL                      = 1w         
 ```
-####### Other options #########################
+### Other options
 ```
 # The name of the application
 # Either this property or the display-name in web.xml is  
