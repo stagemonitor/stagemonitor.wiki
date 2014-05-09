@@ -13,6 +13,12 @@ If you want to configure stagemonitor differently depending on the environment, 
 To tell stagemonitor, which environment is currently active, provide `-Dstagemonitor.property.overrides  =<environment specific file>` as a VM argument. If you are using tomcat, you can place it in setenv.sh like this: `CATALINA_OPTS  ="$CATALINA_OPTS -Dstagemonitor.property.overrides  =stagemonitor-<env>.properties"`
 
 ##  Configuration Options
+These are the currently available configruation options. They are displayed in the following format:
+```
+# Description
+#
+stagemonitor.config.key                                 = default value
+```
 
 ### Options for monitoring Requests
 ```
