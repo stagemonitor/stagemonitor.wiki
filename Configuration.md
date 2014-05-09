@@ -16,29 +16,29 @@ To tell stagemonitor, which environment is currently active, provide `-Dstagemon
 
 ### Options for monitoring Requests
 ```
-# Specifies the minimum number of requests that have to be issued against the application 
-# before metrics are collected.
+# Specifies the minimum number of requests that have to be issued against the
+# application before metrics are collected.
 # 
 stagemonitor.monitor.noOfWarmupRequests                  = 0 
          
-# A timespan in seconds after the start of the server where no metrics are collected. 
+# A timespan in seconds after the start of the server where no metrics are collected.
 # 
 stagemonitor.monitor.warmupSeconds                       = 0 
          
-# Whether or not metrics about requests (Call Stacks, response times, errors status  
+# Whether or not metrics about requests (Call Stacks, response times, errors status
 # codes) should  be collected.
 # 
 stagemonitor.monitor.collectRequestStats                 = true   
     
-# Whether or not a {@link com.codahale.metrics.Timer} for the cpu time of executions  
+# Whether or not a {@link com.codahale.metrics.Timer} for the cpu time of executions
 # should be created.
 # 
 stagemonitor.monitor.cpuTime                             = false 
      
-# Whether or not requests should be ignored, if they will not be handled by a Spring MVC  
+# Whether or not requests should be ignored, if they will not be handled by a Spring MVC
 # controller method.
 # This is handy, if you are not interested in the performance of serving static files.
-# Setting this to <code>true</code> can also significantly reduce the amount of files  
+# Setting this to <code>true</code> can also significantly reduce the amount of files
 # (and thus storing space)Graphite will allocate.
 # 
 stagemonitor.monitor.spring.monitorOnlySpringMvcRequests = false      
@@ -70,7 +70,7 @@ stagemonitor.reporting.interval.console                  = 60
 stagemonitor.reporting.jmx                               = true   
     
 # The amount of time between the metrics are reported to graphite (in seconds).
-# To deactivate graphite reporting, set this to a value below 1, or don't provide 
+# To deactivate graphite reporting, set this to a value below 1, or don't provide
 # stagemonitor.reporting.graphite.hostName.
 # 
 stagemonitor.reporting.interval.graphite                 = 60  
@@ -86,7 +86,8 @@ stagemonitor.reporting.graphite.port                     = 2003
 ```
 ### Profiler options
 ```
-# The minimal inclusive execution time of a method before it is included in a call stack.
+# The minimal inclusive execution time of a method before it is included in a call
+# stack.
 # 
 stagemonitor.profiler.minExecutionTimeNanos              = 100000  
    
@@ -99,7 +100,7 @@ stagemonitor.profiler.callStackEveryXRequestsToGroup     = 1
 stagemonitor.profiler.logCallStacks                      = true     
   
 # When set, call stacks will be deleted automatically after the specified interval
-# In case you do not specify a time unit like d (days), m (minutes), h (hours), ms  
+# In case you do not specify a time unit like d (days), m (minutes), h (hours), ms
 # (milliseconds)  or w (weeks), milliseconds is used as default unit.
 # 
 stagemonitor.profiler.callStacksTTL                      = 1w         
@@ -115,8 +116,8 @@ stagemonitor.applicationName
 # The instance name.
 # If this property is not set, the instance name set to the first request's  
 # javax.servlet.ServletRequest#getServerName()
-# that means that the collection of metrics does not start before the first request is  
-# executed
+# that means that the collection of metrics does not start before the first request
+# is executed
 # 
 stagemonitor.instanceName    
                                          
@@ -131,8 +132,8 @@ stagemonitor.metrics.excluded.pattern
                               
 # Combine url paths by regex to a single url group.
 # E.g. '(.*).js: *.js' combines all URLs that end with .js to a group named *.js.
-# The metrics for all URLs matching the pattern are consolidated and shown in one row in  
-# the request table.
+# The metrics for all URLs matching the pattern are consolidated and shown in one row
+# in the request table.
 # The syntax is '<regex>: <group name>[, <regex>: <group name>]*'
 # 
 stagemonitor.groupUrls                                                
