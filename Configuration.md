@@ -13,37 +13,37 @@ If you want to configure stagemonitor differently depending on the environment, 
 To tell stagemonitor, which environment is currently active, provide `-Dstagemonitor.property.overrides  =<environment specific file>as a VM argument. If you are using tomcat, you can place it in setenv.sh like this: `CATALINA_OPTS  ="$CATALINA_OPTS -Dstagemonitor.property.overrides  =stagemonitor-<env>.properties"`
 
 ##  Configuration Options
+
+### Options for monitoring Requests
 ```
-####### Options for monitoring Requests #######
-# Specifies the minimum number of requests that have to be issued against the application before 
-# metrics are collected.
+# Specifies the minimum number of requests that have to be issued against the application 
+# before metrics are collected.
 # 
 stagemonitor.monitor.noOfWarmupRequests                  = 0 
          
-# A timespan in seconds after the start of the server where no metrics are collected. # 
+# A timespan in seconds after the start of the server where no metrics are collected. 
 # 
 stagemonitor.monitor.warmupSeconds                       = 0          
-# Whether or not metrics about requests (Call Stacks, response times, errors status codes) should  
-# be collected.
+# Whether or not metrics about requests (Call Stacks, response times, errors status codes) 
+# should  be collected.
 # 
 stagemonitor.monitor.collectRequestStats                 = true   
     
-# Whether or not a {@link com.codahale.metrics.Timer} for the cpu time of executions should be  
-# created.
+# Whether or not a {@link com.codahale.metrics.Timer} for the cpu time of executions  
+# should be created.
 # 
 stagemonitor.monitor.cpuTime                             = false 
      
-# Whether or not requests should be ignored, if they will not be handled by a Spring MVC controller  
-# method.
+# Whether or not requests should be ignored, if they will not be handled by a Spring MVC  
+# controller method.
 # This is handy, if you are not interested in the performance of serving static files.
-# Setting this to <code>true</code> can also significantly reduce the amount of files (and thus  
-# storing space)
-# Graphite will allocate.
+# Setting this to <code>true</code> can also significantly reduce the amount of files  
+# (and thus storing space)Graphite will allocate.
 # 
 stagemonitor.monitor.spring.monitorOnlySpringMvcRequests = false      
-
-####### Security relevant options #############
-
+```
+### Security relevant options
+```
 # Whether or not HTTP headers should be collected with a call stack.
 # 
 stagemonitor.monitor.http.collectHeaders                 = true 
@@ -55,9 +55,9 @@ stagemonitor.monitor.http.headers.excluded               = cookie
 # A list of query parameter name patterns that should not be collected.
 # 
 stagemonitor.monitor.http.queryparams.confidential.regex = (?i).*pass.*, (?i).*credit.*, (?i).*pwd.*`
-
-####### Reporting options #####################
-
+```
+### Reporting options
+```
 # The amount of time between console reports (in seconds).
 # To deactivate console reports, set this to a value below 1.
 # 
@@ -80,10 +80,9 @@ stagemonitor.reporting.graphite.hostName
 # The port where carbon is listening.
 # 
 stagemonitor.reporting.graphite.port                     = 2003       
-
-
-####### Profiler options ######################
-
+```
+### Profiler options
+```
 # The minimal inclusive execution time of a method before it is included in a call stack.
 # 
 stagemonitor.profiler.minExecutionTimeNanos              = 100000  
@@ -97,24 +96,24 @@ stagemonitor.profiler.callStackEveryXRequestsToGroup     = 1
 stagemonitor.profiler.logCallStacks                      = true     
   
 # When set, call stacks will be deleted automatically after the specified interval
-# In case you do not specify a time unit like d (days), m (minutes), h (hours), ms (milliseconds)  
-# or w (weeks),
-# milliseconds is used as default unit.
+# In case you do not specify a time unit like d (days), m (minutes), h (hours), ms  
+# (milliseconds)  or w (weeks), milliseconds is used as default unit.
 # 
 stagemonitor.profiler.callStacksTTL                      = 1w         
-
-
+```
 ####### Other options #########################
-
+```
 # The name of the application
-# Either this property or the <code>display-name</code> in <code>web.xml</code> is mandatory!
+# Either this property or the display-name in web.xml is  
+# mandatory!
 # 
 stagemonitor.applicationName 
                                          
 # The instance name.
 # If this property is not set, the instance name set to the first request's  
 # javax.servlet.ServletRequest#getServerName()
-# that means that the collection of metrics does not start before the first request is executed
+# that means that the collection of metrics does not start before the first request is  
+# executed
 # 
 stagemonitor.instanceName    
                                          
@@ -129,8 +128,8 @@ stagemonitor.metrics.excluded.pattern
                               
 # Combine url paths by regex to a single url group.
 # E.g. '(.*).js: *.js' combines all URLs that end with .js to a group named *.js.
-# The metrics for all URLs matching the pattern are consolidated and shown in one row in the  
-# request table.
+# The metrics for all URLs matching the pattern are consolidated and shown in one row in  
+# the request table.
 # The syntax is '<regex>: <group name>[, <regex>: <group name>]*'
 # 
 stagemonitor.groupUrls                                                
