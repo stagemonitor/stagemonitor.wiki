@@ -1,5 +1,5 @@
 # Configuration
-To configure stagemonitor, create a `stagemonitor.propertiesfile. It must be located at the root of the classpath. For example, if you are using maven project layout conventions, place the file under `src/main/resources`. In the end it has to be under `WEB-INF/classes`, if you have a web application.
+To configure stagemonitor, create a `stagemonitor.properties` file. It must be located at the root of the classpath. For example, if you are using maven project layout conventions, place the file under `src/main/resources`. In the end it has to be under `WEB-INF/classes`, if you have a web application.
 
 ## Environment specific configuration
 If you want to configure stagemonitor differently depending on the environment, you can create a additional config file for each environment. Example:
