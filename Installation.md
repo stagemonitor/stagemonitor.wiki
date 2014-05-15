@@ -40,7 +40,8 @@ dependencies {
 
 Check [[https://github.com/stagemonitor/mvn-repo/tree/master/org/stagemonitor/stagemonitor-core]] for the latest version.
 
-If you are using Spring-MVC, use the dependency `compile 'org.stagemonitor:stagemonitor-starter-spring-web:<version>'`. The advantage is, that all URLs that end in the same Spring MVC controller method are grouped together with a descriptive name that derives from the method name.
+If you are using Spring-MVC, use the dependency `compile 'org.stagemonitor:stagemonitor-starter-spring-web:<version>'`. The advantage is, that all URLs that end in the same Spring MVC controller method are grouped together with a descriptive name that derives from the method name. Example:
+
 ![gouped requests](https://cloud.githubusercontent.com/assets/2163464/2986962/5686534c-dc49-11e3-95c8-47198bb6411c.png)
 
 Otherwise, the request name will be the same as the URL. However, you can use regex expressions to map a descriptive name to group of URLs without Spring MVC. See [Configuration](https://github.com/stagemonitor/stagemonitor/wiki/Configuration#other-options) for more information.
