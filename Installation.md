@@ -171,19 +171,40 @@ The first step is to create `META-INF/aop.xml` under `src/main/resources` or sim
 		"-//AspectJ//DTD//EN" "http://www.eclipse.org/aspectj/dtd/aspectj.dtd">
 <aspectj>
 	<weaver options="-verbose">
+		<exclude within="com.sun.proxy..*" />
 	</weaver>
 
 	<aspects>
 		<concrete-aspect name="profiler"
 						 extends="org.stagemonitor.collector.profiler.ProfilingAspect">
-			<pointcut name="projectPointcut" expression="execution(* org.springframework.samples.petclinic..*(..)) 
+			<pointcut name="methodsToProfile" expression="execution(* org.springframework.samples.petclinic..*(..)) 
 			&amp;&amp; !within(org.springframework.samples.petclinic.model..*)"/>
 		</concrete-aspect>
 		<aspect name="org.stagemonitor.collector.jdbc.ConnectionMonitorAspect"/>
 	</aspects>
 </aspectj>
 ```
-If you have the `stagemonitor-starter-spring-web` dependency, use `org.stagemonitor.collector.profiler.SpringProfilingAspect` as the profiler class. The advantage is, that calls to Servlets, Spring view rendering and view resolving are also profiled.
+
+If you have the `stagemonitor-starter-spring-web` dependency, use this snippet:
+```
+<!DOCTYPE aspectj PUBLIC
+        "-//AspectJ//DTD//EN" "http://www.eclipse.org/aspectj/dtd/aspectj.dtd">
+<aspectj>
+    <weaver options="-verbose">
+		<exclude within="com.sun.proxy..*" />
+    </weaver>
+
+    <aspects>
+        <concrete-aspect name="profiler"
+                         extends="org.stagemonitor.collector.profiler.SpringProfilingAspect">
+            <pointcut name="projectPointcut" expression="execution(* org.springframework.samples.petclinic..*(..))
+            &amp;&amp; !within(org.springframework.samples.petclinic.model..*)"/>
+        </concrete-aspect>
+        <aspect name="org.stagemonitor.collector.jdbc.ConnectionMonitorAspect"/>
+    </aspects>
+</aspectj>
+```
+The advantage is, that calls to servlets, Spring view rendering and view resolving are also profiled.
 
 In the tag `<pointcut name="projectPointcut" expression="..."/>` you have to specify a [AspectJ pointcut](http://www.eclipse.org/aspectj/doc/next/progguide/semantics-pointcuts.html) that tells stagemonitor which methods of your project should be profiled. The more methods you want to profile, the higher the overhead. So try to filter out uninteresting parts of your application like POJOs with simple getters and setters. In the above example, all methods in the package `org.springframework.samples.petclinic` (including subpackages), but not in the package `org.springframework.samples.petclinic.model` will be profiled.
 
