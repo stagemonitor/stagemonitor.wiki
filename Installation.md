@@ -40,13 +40,13 @@ dependencies {
 
 Check [[https://github.com/stagemonitor/mvn-repo/tree/master/org/stagemonitor/stagemonitor-core]] for the latest version.
 
-If you are using Spring-MVC, use the dependency `compile 'org.stagemonitor:stagemonitor-starter-spring-web:<version>'`. The advantage is, that all URLs that end in the same Spring MVC controller method are grouped together with a descriptive name that derives from the method name. Example:
+If you are using Spring-MVC, use the dependency `compile 'org.stagemonitor:stagemonitor-starter-spring-web:<version>'`. The advantage is, that all URLs that end at the same Spring MVC controller method are grouped together and are given a descriptive name that derives from the method name. Example:
 
 ![gouped requests](https://cloud.githubusercontent.com/assets/2163464/2986962/5686534c-dc49-11e3-95c8-47198bb6411c.png)
 
-Otherwise, the request name will be the same as the URL. However, you can use regex expressions to map a descriptive name to group of URLs without Spring MVC. See [Configuration](https://github.com/stagemonitor/stagemonitor/wiki/Configuration#other-options) for more information.
+Otherwise, the request name will be the same as the URL. However, you can use regular expressions to map a descriptive name to group of URLs without Spring MVC. See [Configuration](https://github.com/stagemonitor/stagemonitor/wiki/Configuration#other-options) for more information.
 
-Also make sure, that you have the appropriate slf4j binding in your classpath. For example, if you use `log4` for your logging, check if you have `org.slf4j:slf4j-log4j12:1.7.7` in your classpath.
+Also make sure, that you have the appropriate slf4j binding in your classpath. For example, if you are using `log4j` for your logging, check if you have `org.slf4j:slf4j-log4j12:1.7.7` in your classpath. Otherwise you won't be able to see logs from stagemonitor.
 
 ## Edit `web.xml`
 ```
@@ -64,15 +64,23 @@ Also make sure, that you have the appropriate slf4j binding in your classpath. F
 </filter-mapping>
 ```
 
-If you have the `stagemonitor-starter-spring-web` dependency, use `<filter-class>org.stagemonitor.collector.web.monitor.filter.SpringHttpExecutionContextMonitorFiler</filter-class>` as filter-class.
+If you have the `stagemonitor-starter-spring-web` dependency, use the following filter-class.
+```
+<filter-class>org.stagemonitor.collector.web.monitor.filter.SpringHttpExecutionContextMonitorFiler</filter-class>
+```
 
 ## Create stagemonitor configuration file
+This step is optional for getting started, but as soon as you want to customize stagemonitor's behavior, you will need this.
+
+Please do read the [Security relevant configuration options](https://github.com/stagemonitor/stagemonitor/wiki/Configuration#security-relevant-options)!
+
 To configure stagemonitor, create a `stagemonitor.properties` file. It must be located at the root of the classpath. For example, if you are using maven project layout conventions, place the file under `src/main/resources`. In the end it has to be under `WEB-INF/classes`, if you have a web application. All configuration options are listed [here](https://github.com/stagemonitor/stagemonitor/wiki/Configuration).
 For now, you don't have to add anything.
 
+If you want different configuration for different environments, check out the [Environment specific configuration](https://github.com/stagemonitor/stagemonitor/wiki/Configuration#environment-specific-configuration) guide of the configuration section.
 # Step 2: Log-Only-Monitoring
-## Logging of metrics
-You are already set up for log-only-monitoring. You will see cyclic metric reports in your log (after issuing the first request). If you want to adjust the frequency, you can do so with the configuration key [`stagemonitor.reporting.interval.console`](https://github.com/stagemonitor/stagemonitor/wiki/Configuration#reporting-options)
+## Logging of Metrics
+You are already set up for log-only-monitoring. You will see cyclic metric reports in your log (after issuing the first request). If you want to adjust the frequency, you can do so with the configuration key [`stagemonitor.reporting.interval.console`](https://github.com/stagemonitor/stagemonitor/wiki/Configuration#reporting-options).
 
 This is a example output:
 ```
@@ -141,7 +149,7 @@ The first step is to create `META-INF/aop.xml` under `src/main/resources` or sim
 ```
 If you have the `stagemonitor-starter-spring-web` dependency, use `org.stagemonitor.collector.profiler.SpringProfilingAspect` as the profiler class. The advantage is, that calls to Servlets, Spring view rendering and view resolving are also profiled.
 
-In the tag `<pointcut name="projectPointcut" expression="..."/>` you have to specify a [AspectJ pointcut](http://www.eclipse.org/aspectj/doc/next/progguide/semantics-pointcuts.html) which methods of your project should be profiled. The more methods you want to profile, the higher the overhead. So try to filter out uninteresting parts of your application like POJOs. In the above example, all methods in the package `org.springframework.samples.petclinic` (including subpackages), but not in the package `org.springframework.samples.petclinic.model` will be profiled.
+In the tag `<pointcut name="projectPointcut" expression="..."/>` you have to specify a [AspectJ pointcut](http://www.eclipse.org/aspectj/doc/next/progguide/semantics-pointcuts.html) that tells stagemonitor which methods of your project should be profiled. The more methods you want to profile, the higher the overhead. So try to filter out uninteresting parts of your application like POJOs with simple getters and setters. In the above example, all methods in the package `org.springframework.samples.petclinic` (including subpackages), but not in the package `org.springframework.samples.petclinic.model` will be profiled.
 
 This is a example output:
 ```
@@ -176,6 +184,8 @@ The values are presented in three different ways:
  * relative time in percent `081%`
  * relative time visualized as a progress bar to quickly identify hot spots ████████░░   
 
+The [profiler settings](https://github.com/stagemonitor/stagemonitor/wiki/Configuration#profiler-options) can impact performance, so it's advisable to check out the available configuration settings that can be used to tune the profiler for your specific needs.
+
 # Step 3: Requests and Call Stacks Dashboard
 The log based approach is good for getting started, but don't we all love dashboards?
 
@@ -199,6 +209,7 @@ The first step is to install the timeseries database [Graphite](http://graphite.
 You should now be able to open the preconfigured dashboards in Kibana, for example the Request Dashboard:
 ![request_monitoring](https://cloud.githubusercontent.com/assets/2163464/2939553/a10bd0e8-d94e-11e3-9cd4-5ef34c5ed825.png)
 
-
-# Optional Steps
- * [Environment specific configuration](https://github.com/stagemonitor/stagemonitor/wiki/Configuration#environment-specific-configuration)
+# Step 5: Provide feedback
+ * If you encounter any issues or questions, please create a ticket [here](https://github.com/stagemonitor/stagemonitor/issues)
+ * If you like this project, I would be very thankful if you blog or tweet about it!
+ * If you want to contribute, just issue a pull request.
