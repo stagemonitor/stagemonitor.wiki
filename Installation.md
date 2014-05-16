@@ -1,4 +1,8 @@
+For a example of this setup guide, check out the commits of our fork of the famous Spring petclinic [here](https://github.com/stagemonitor/spring-petclinic/commits/master)
+
 # Step 1: Prerequisites
+[[https://github.com/stagemonitor/spring-petclinic/commit/d7a2407060fc7bd42be74faf4a1a94c30f43c62f]]
+
 ## Dependencies
 ### Gradle
 ```
@@ -78,7 +82,10 @@ To configure stagemonitor, create a `stagemonitor.properties` file. It must be l
 For now, you don't have to add anything.
 
 If you want different configuration for different environments, check out the [Environment specific configuration](https://github.com/stagemonitor/stagemonitor/wiki/Configuration#environment-specific-configuration) guide of the configuration section.
+
 # Step 2: Log-Only-Monitoring
+[[https://github.com/stagemonitor/spring-petclinic/commit/307168d3a4b296d8b2df3313c8a3e3bf7676b15c]]
+
 ## Logging of Metrics
 You are already set up for log-only-monitoring. You will see cyclic metric reports in your log (after issuing the first request). If you want to adjust the frequency, you can do so with the configuration key [`stagemonitor.reporting.interval.console`](https://github.com/stagemonitor/stagemonitor/wiki/Configuration#reporting-options).
 
@@ -219,6 +226,8 @@ CATALINA_OPTS="$CATALINA_OPTS -javaagent:/path/to/aspectjweaver-<version>.jar"
 ```
 
 # Step 3: Requests and Call Stacks Dashboard
+[[https://github.com/stagemonitor/spring-petclinic/commit/9ccd589ed5544be2d858eb422d7f2c147b5469b0]]
+
 The log based approach is good for getting started, but don't we all love dashboards?
 
 Stagemonitor integrates perfectly with [elasticsearch](http://www.elasticsearch.org/) and [Kibana](http://www.elasticsearch.org/overview/kibana/) to search and display request information and call stacks.
@@ -234,6 +243,8 @@ stagemonitor.elasticsearch.url = <elastic search url (probably http://localhost:
 Restart your server and you should be able to open the automatically added Request dashboard in Kibana.
 
 # Step 4: Metrics Dashboard
+[[https://github.com/stagemonitor/spring-petclinic/commit/a7caa4d38ee10468a313747ff9de0814a9bb6178]]
+
 We want moar dashboards and graphs!
 
 The first step is to install the timeseries database [Graphite](http://graphite.readthedocs.org/en/latest/install.html) and the Graphite dashboard [Grafana](http://grafana.org/docs/). For Grafana you can use the same trick as with Kibana and place its contents under `<elasticsearch dir>/plugins/grafana/_site` to be able to access it under `http://localhost:9200/_plugin/grafana`.
@@ -245,5 +256,5 @@ You should now be able to open the preconfigured dashboards in Kibana, for examp
 
 # Step 5: Provide feedback
  * If you encounter any issues or questions, please create a ticket [here](https://github.com/stagemonitor/stagemonitor/issues)
- * If you like this project, I would be very thankful if you blog or tweet about it!
+ * If you like this project, we would be very thankful if you blog or tweet about it!
  * If you want to contribute, just issue a pull request.
