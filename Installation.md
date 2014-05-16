@@ -193,7 +193,7 @@ Stagemonitor integrates perfectly with [elasticsearch](http://www.elasticsearch.
 ![recentrequests](https://cloud.githubusercontent.com/assets/2163464/2873213/08c4f504-d399-11e3-99d0-d68bbbf15e18.png)
 ![requestdetails](https://cloud.githubusercontent.com/assets/2163464/2873205/7e24947c-d398-11e3-966b-44bf2468505a.png)
 
-At first, you have to download and setup [elasticsearch](http://www.elasticsearch.org/overview/elkdownloads/) and [Kibana](http://www.elasticsearch.org/overview/kibana/installation/). For Kibana you'll need a webserver. The quick and dirty way is to copy the Kibana files to `<elasticsearch dir>/plugins/Kibana/_site`. That way you can access Kibana under `http://localhost:9200/_plugin/Kibana` if you have started elasticsearch.
+At first, you have to download and setup [elasticsearch](http://www.elasticsearch.org/overview/elkdownloads/) and [Kibana](http://www.elasticsearch.org/overview/kibana/installation/). For Kibana you'll need a webserver. The quick and dirty way is to copy the Kibana files to `<elasticsearch dir>/plugins/kibana/_site`. That way you can access Kibana under `http://localhost:9200/_plugin/kibana` if you have started elasticsearch.
 
 Add the following line in `stagemonitor.properties`:
 ```
@@ -204,7 +204,7 @@ Restart your server and you should be able to open the automatically added Reque
 # Step 4: Metrics Dashboard
 We want moar dashboards and graphs!
 
-The first step is to install the timeseries database [Graphite](http://graphite.readthedocs.org/en/latest/install.html) and the Graphite dashboard [Grafana](http://grafana.org/docs/). For Grafana you can use the same trick as with Kibana and place its contents under `<elasticsearch dir>/plugins/Grafana/_site` to be able to access it under `http://localhost:9200/_plugin/Grafana`.
+The first step is to install the timeseries database [Graphite](http://graphite.readthedocs.org/en/latest/install.html) and the Graphite dashboard [Grafana](http://grafana.org/docs/). For Grafana you can use the same trick as with Kibana and place its contents under `<elasticsearch dir>/plugins/grafana/_site` to be able to access it under `http://localhost:9200/_plugin/grafana`.
 
 You should now be able to open the preconfigured dashboards in Kibana, for example the Request Dashboard:
 ![request_monitoring](https://cloud.githubusercontent.com/assets/2163464/2939553/a10bd0e8-d94e-11e3-9cd4-5ef34c5ed825.png)
