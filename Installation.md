@@ -29,7 +29,7 @@ dependencies {
   <dependencies>
     <dependency>
       <groupId>org.stagemonitor</groupId>
-      <artifactId>stagemonitor-starter-spring-web</artifactId>
+      <artifactId>stagemonitor-starter-web</artifactId>
       <version>...</version>
     </dependency>
     ...
