@@ -1,4 +1,4 @@
-For a example of this setup guide, check out the commits of our fork of the famous Spring petclinic [here](https://github.com/stagemonitor/spring-petclinic/commits/master)
+For a example of this setup guide, look at the commits of our fork of the famous Spring PetClinic [here](https://github.com/stagemonitor/spring-petclinic/commits/master).
 
 # Step 1: Prerequisites
 [[https://github.com/stagemonitor/spring-petclinic/commit/d7a2407060fc7bd42be74faf4a1a94c30f43c62f]]
