@@ -9,7 +9,7 @@ For a example of this setup guide, look at the commits of our fork of the famous
  * Go to `http://localhost:8080/kibana/` for the Requests and Call Stacks dashboard
  * Go to `http://localhost:8080/grafana/` for the metric dashboards
 
-# Set up stagemonitor in your own Application
+# Set up stagemonitor with your own Application
  * [Step 1: Prerequisites](https://github.com/stagemonitor/stagemonitor/wiki/Step-1:-Prerequisites)
  * [Step 2: Log-Only-Monitoring](https://github.com/stagemonitor/stagemonitor/wiki/Step-2:-Log-Only-Monitoring)
  * [Step 3: Requests and Call Stacks Dashboard](https://github.com/stagemonitor/stagemonitor/wiki/Step-3:-Requests-and-Call-Stacks-Dashboard)
