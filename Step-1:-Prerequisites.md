@@ -1,0 +1,83 @@
+# Dependencies
+## Gradle
+```
+repositories {
+	...
+	maven { url 'https://raw.githubusercontent.com/stagemonitor/mvn-repo/master' }
+	...
+}
+...
+dependencies {
+	...
+	compile 'org.stagemonitor:stagemonitor-starter-web:<version>'
+	...
+}
+```
+## Maven
+```
+<project>
+  ...
+  <repositories>
+    <repository>
+      <id>stagemonitor</id>
+      <name>Stagemonitor</name>
+      <url>https://raw.githubusercontent.com/stagemonitor/mvn-repo/master</url>      
+    </repository>
+  </repositories>
+  ...
+  <dependencies>
+    <dependency>
+      <groupId>org.stagemonitor</groupId>
+      <artifactId>stagemonitor-starter-web</artifactId>
+      <version>...</version>
+    </dependency>
+    ...
+  <dependencies>
+  ...
+</project>
+```
+
+Check [[https://github.com/stagemonitor/mvn-repo/tree/master/org/stagemonitor/stagemonitor-core]] for the latest version.
+
+If you are using Spring-MVC, use the dependency `compile 'org.stagemonitor:stagemonitor-starter-spring-web:<version>'`. The advantage is, that all URLs that end at the same Spring MVC controller method are grouped together and are given a descriptive name that derives from the method name. Example:
+
+![gouped requests](https://cloud.githubusercontent.com/assets/2163464/2986962/5686534c-dc49-11e3-95c8-47198bb6411c.png)
+
+Otherwise, the request name will be the same as the URL. However, you can use regular expressions to map a descriptive name to group of URLs without Spring MVC. See [Configuration](https://github.com/stagemonitor/stagemonitor/wiki/Configuration#other-options) for more information.
+
+Also make sure, that you have the appropriate slf4j binding in your classpath. For example, if you are using `log4j` for your logging, check if you have `org.slf4j:slf4j-log4j12:1.7.7` in your classpath. Otherwise you won't be able to see logs from stagemonitor.
+
+# Edit `web.xml`
+```
+<filter>
+	<filter-name>performanceMonitorFilter</filter-name>
+	<filter-class>org.stagemonitor.collector.web.monitor.filter.HttpExecutionContextMonitorFiler</filter-class>
+	<init-param>
+		<param-name>exclude</param-name>
+		<param-value>resources, webjars</param-value>
+	</init-param>
+</filter>
+<filter-mapping>
+	<filter-name>performanceMonitorFilter</filter-name>
+	<servlet-name>petclinic</servlet-name>
+</filter-mapping>
+```
+
+If you have the `stagemonitor-starter-spring-web` dependency, use the following filter-class.
+```
+<filter-class>org.stagemonitor.collector.web.monitor.filter.SpringHttpExecutionContextMonitorFiler</filter-class>
+```
+
+# Create stagemonitor configuration file
+This step is optional for getting started, but as soon as you want to customize stagemonitor's behavior, you will need this.
+
+Please do read the [Security relevant configuration options](https://github.com/stagemonitor/stagemonitor/wiki/Configuration#security-relevant-options)!
+
+To configure stagemonitor, create a `stagemonitor.properties` file. It must be located at the root of the classpath. For example, if you are using maven project layout conventions, place the file under `src/main/resources`. In the end it has to be under `WEB-INF/classes`, if you have a web application. All configuration options are listed [here](https://github.com/stagemonitor/stagemonitor/wiki/Configuration).
+For now, you don't have to add anything.
+
+If you want different configuration for different environments, check out the [Environment specific configuration](https://github.com/stagemonitor/stagemonitor/wiki/Configuration#environment-specific-configuration) guide of the configuration section.
+
+***
+
+Continue with [Step 2: Log-Only-Monitoring](Step-2:-Log-Only-Monitoring)
