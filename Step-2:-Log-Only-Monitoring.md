@@ -45,7 +45,7 @@ name                       | count     | mean      | min       | max       | std
      request.Show Vet List |         1 |  1.854,96 |  1.854,96 |  1.854,96 |      0,00 |  1.854,96 |  1.854,96 |  1.854,96 |  1.854,96 |  1.854,96 |  1.854,96 |      4,12 |     11,04 |     11,80 |     11,93 | minute        | milliseconds
     request.Init Find Form |         1 |    575,30 |    575,30 |    575,30 |      0,00 |    575,30 |    575,30 |    575,30 |    575,30 |    575,30 |    575,30 |      3,46 |     10,16 |     11,61 |     11,87 | minute        | milliseconds
 ```
-## Logging of call stacks
+# Logging of call stacks
 To be able to see call stack (a.k.a. call trees) you have to activate the profiler.
 
 This is a example output:
@@ -83,7 +83,7 @@ The values are presented in three different ways:
 
 The [profiler settings](https://github.com/stagemonitor/stagemonitor/wiki/Configuration#profiler-options) can impact performance, so it's advisable to check out the available configuration settings that can be used to tune the profiler for your specific needs.
 
-## Create aop.xml
+# Create aop.xml
 The first step is to create `META-INF/aop.xml` under `src/main/resources` or simmilar.
 ```
 <!DOCTYPE aspectj PUBLIC
@@ -127,7 +127,7 @@ The advantage is, that calls to servlets, Spring view rendering and view resolvi
 
 In the tag `<pointcut name="projectPointcut" expression="..."/>` you have to specify a [AspectJ pointcut](http://www.eclipse.org/aspectj/doc/next/progguide/semantics-pointcuts.html) that tells stagemonitor which methods of your project should be profiled. The more methods you want to profile, the higher the overhead. So try to filter out uninteresting parts of your application like POJOs with simple getters and setters. In the above example, all methods in the package `org.springframework.samples.petclinic` (including subpackages), but not in the package `org.springframework.samples.petclinic.model` will be profiled.
 
-## Set `-javaagent` JVM option
+# Set `-javaagent` JVM option
 The second step is to add a `-javaagent:/path/to/aspectjweaver-<version>.jar` JVM option. The AspectJ weaver version has to match the version of AspectJ used in the particular stagemonitor version you are using. In other words, check [[https://github.com/stagemonitor/mvn-repo/blob/master/org/stagemonitor/stagemonitor-aspectj/[version]/stagemonitor-aspectj-[version].pom]] for the aspectj version and download the AspectJ weaver with the same version [here](http://www.eclipse.org/aspectj/downloads.php).
 
 If you are using tomcat, you can add the flag in `setenv.sh` like this:
