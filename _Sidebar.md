@@ -1,6 +1,3 @@
 * [Home](https://github.com/stagemonitor/stagemonitor/wiki)
 * [Installation](https://github.com/stagemonitor/stagemonitor/wiki/Installation)
 * [Configuration](https://github.com/stagemonitor/stagemonitor/wiki/Configuration)
-* [Benchmarks](https://github.com/stagemonitor/stagemonitor/wiki/Benchmarks)
-* [Development](https://github.com/stagemonitor/stagemonitor/wiki/Development)
-* [Architecture](https://github.com/stagemonitor/stagemonitor/wiki/Architecture)
