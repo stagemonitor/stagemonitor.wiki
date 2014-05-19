@@ -1,5 +1,3 @@
-# Step 3: Requests and Call Stacks Dashboard
-
 The log based approach is good for getting started, but don't we all love dashboards?
 
 Stagemonitor integrates perfectly with [elasticsearch](http://www.elasticsearch.org/) and [Kibana](http://www.elasticsearch.org/overview/kibana/) to search and display request information and call stacks.
