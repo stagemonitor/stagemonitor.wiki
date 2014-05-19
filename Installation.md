@@ -4,6 +4,7 @@ For a example of this setup guide, look at the commits of our fork of the famous
 ## Set up environment with docker
  * [Install docker](https://www.docker.io/gettingstarted/#h_installation)
  * Follow the getting started instructions of the [stagemonitor docker image](https://github.com/stagemonitor/stagemonitor-docker#getting-started)
+
 ## Set up Spring PetClinic
  * `git clone https://github.com/stagemonitor/spring-petclinic`
  * [Download AspectJ weaver](http://www.eclipse.org/downloads/download.php?file=/tools/aspectj/aspectj-1.7.3.jar)
