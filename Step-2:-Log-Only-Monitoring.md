@@ -1,6 +1,4 @@
-# Step 2: Log-Only-Monitoring
-
-## Logging of Metrics
+# Logging of Metrics
 You are already set up for log-only-monitoring. You will see cyclic metric reports in your log (after issuing the first request). If you want to adjust the frequency, you can do so with the configuration key [`stagemonitor.reporting.interval.console`](https://github.com/stagemonitor/stagemonitor/wiki/Configuration#reporting-options).
 
 This is a example output:
@@ -85,7 +83,7 @@ The values are presented in three different ways:
 
 The [profiler settings](https://github.com/stagemonitor/stagemonitor/wiki/Configuration#profiler-options) can impact performance, so it's advisable to check out the available configuration settings that can be used to tune the profiler for your specific needs.
 
-### Create aop.xml
+## Create aop.xml
 The first step is to create `META-INF/aop.xml` under `src/main/resources` or simmilar.
 ```
 <!DOCTYPE aspectj PUBLIC
@@ -129,7 +127,7 @@ The advantage is, that calls to servlets, Spring view rendering and view resolvi
 
 In the tag `<pointcut name="projectPointcut" expression="..."/>` you have to specify a [AspectJ pointcut](http://www.eclipse.org/aspectj/doc/next/progguide/semantics-pointcuts.html) that tells stagemonitor which methods of your project should be profiled. The more methods you want to profile, the higher the overhead. So try to filter out uninteresting parts of your application like POJOs with simple getters and setters. In the above example, all methods in the package `org.springframework.samples.petclinic` (including subpackages), but not in the package `org.springframework.samples.petclinic.model` will be profiled.
 
-### Set `-javaagent` JVM option
+## Set `-javaagent` JVM option
 The second step is to add a `-javaagent:/path/to/aspectjweaver-<version>.jar` JVM option. The AspectJ weaver version has to match the version of AspectJ used in the particular stagemonitor version you are using. In other words, check [[https://github.com/stagemonitor/mvn-repo/blob/master/org/stagemonitor/stagemonitor-aspectj/[version]/stagemonitor-aspectj-[version].pom]] for the aspectj version and download the AspectJ weaver with the same version [here](http://www.eclipse.org/aspectj/downloads.php).
 
 If you are using tomcat, you can add the flag in `setenv.sh` like this:
