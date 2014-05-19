@@ -15,4 +15,4 @@ Restart your server and you should be able to open the automatically added Reque
 
 ***
 
-Continue with [Step 4: Metrics Dashboard](Step-4:-Metrics-Dashboard)
+Continue with [Step 4: Metrics Dashboard](https://github.com/stagemonitor/stagemonitor/wiki/Step-4:-Metrics-Dashboard)
