@@ -139,4 +139,4 @@ CATALINA_OPTS="$CATALINA_OPTS -javaagent:/path/to/aspectjweaver-<version>.jar"
 
 ***
 
-Continue with [Step 3: Requests and Call Stacks Dashboard](Step-3:-Requests-and-Call-Stacks-Dashboard)
+Continue with [Step 3: Requests and Call Stacks Dashboard](https://github.com/stagemonitor/stagemonitor/wiki/Step-3:-Requests-and-Call-Stacks-Dashboard)
