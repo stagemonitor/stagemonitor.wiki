@@ -1,5 +1,3 @@
-For a example of this setup guide, look at the commits of our fork of the famous Spring PetClinic [here](https://github.com/stagemonitor/spring-petclinic/commits/master).
-
 # Quick Start with Demo Application
 ## Set up environment with docker
  * [Install docker](https://www.docker.io/gettingstarted/#h_installation)
@@ -9,6 +7,9 @@ For a example of this setup guide, look at the commits of our fork of the famous
  * `git clone https://github.com/stagemonitor/spring-petclinic`
  * [Download AspectJ weaver](http://www.eclipse.org/downloads/download.php?file=/tools/aspectj/aspectj-1.7.3.jar)
  * Start Spring PetClinic, for example in Tomcat, with the `-javaagent:/path/to/aspectj.jar` JVM option. Don't use port 8080 or 8181, as they are used by docker
+ * Have a look around in PetClinic
+
+## Explore the Dashboards
  * Go to `http://localhost:8080/kibana/` for the Requests and Call Stacks dashboard ([screenshot](https://github.com/stagemonitor/stagemonitor#analyze-requests-and-call-stacks))
  * Go to `http://localhost:8080/grafana/` for the metric dashboards ([screenshot](https://github.com/stagemonitor/stagemonitor#http-request-metrics))
 
