@@ -8,9 +8,9 @@ For a example of this setup guide, look at the commits of our fork of the famous
 ## Set up Spring PetClinic
  * `git clone https://github.com/stagemonitor/spring-petclinic`
  * [Download AspectJ weaver](http://www.eclipse.org/downloads/download.php?file=/tools/aspectj/aspectj-1.7.3.jar)
- * Start Spring PetClinic, for example in Tomcat with `-javaagent:/path/to/aspectj.jar`. Don't use port 8080, or 8181, as they are used by docker
- * Go to `http://localhost:8080/kibana/` for the Requests and Call Stacks dashboard
- * Go to `http://localhost:8080/grafana/` for the metric dashboards
+ * Start Spring PetClinic, for example in Tomcat, with the `-javaagent:/path/to/aspectj.jar` JVM option. Don't use port 8080 or 8181, as they are used by docker
+ * Go to `http://localhost:8080/kibana/` for the Requests and Call Stacks dashboard ([screenshot](https://github.com/stagemonitor/stagemonitor#analyze-requests-and-call-stacks))
+ * Go to `http://localhost:8080/grafana/` for the metric dashboards ([screenshot](https://github.com/stagemonitor/stagemonitor#http-request-metrics))
 
 # Set up stagemonitor with your own Application
  * [Step 1: Prerequisites](https://github.com/stagemonitor/stagemonitor/wiki/Step-1:-Prerequisites)
