@@ -97,7 +97,7 @@ The first step is to create `META-INF/aop.xml` under `src/main/resources` or sim
 		<concrete-aspect name="profiler"
 						 extends="org.stagemonitor.collector.profiler.ProfilingAspect">
 			<pointcut name="methodsToProfile" expression="execution(* org.springframework.samples.petclinic..*(..)) 
-			&amp;&amp; !within(org.springframework.samples.petclinic.model..*)"/>
+			and !within(org.springframework.samples.petclinic.model..*)"/>
 		</concrete-aspect>
 		<aspect name="org.stagemonitor.collector.jdbc.ConnectionMonitorAspect"/>
 	</aspects>
@@ -117,7 +117,7 @@ If you have the `stagemonitor-starter-spring-web` dependency, use this snippet:
         <concrete-aspect name="profiler"
                          extends="org.stagemonitor.collector.profiler.SpringProfilingAspect">
             <pointcut name="projectPointcut" expression="execution(* org.springframework.samples.petclinic..*(..))
-            &amp;&amp; !within(org.springframework.samples.petclinic.model..*)"/>
+            and !within(org.springframework.samples.petclinic.model..*)"/>
         </concrete-aspect>
         <aspect name="org.stagemonitor.collector.jdbc.ConnectionMonitorAspect"/>
     </aspects>
