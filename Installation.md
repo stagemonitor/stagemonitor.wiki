@@ -5,7 +5,7 @@
 
 ## Set up Spring PetClinic
  * `git clone https://github.com/stagemonitor/spring-petclinic`
- * [Download AspectJ weaver](http://www.eclipse.org/downloads/download.php?file=/tools/aspectj/aspectj-1.7.3.jar)
+ * [Download AspectJ weaver](http://search.maven.org/remotecontent?filepath=org/aspectj/aspectjweaver/1.7.3/aspectjweaver-1.7.3.jar)
  * Start Spring PetClinic, for example in Tomcat, with the `-javaagent:/path/to/aspectj.jar` JVM option. Don't use port 8080 or 8181, as they are used by docker
  * Have a look around in PetClinic
 
