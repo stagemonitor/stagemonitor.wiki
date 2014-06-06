@@ -45,8 +45,8 @@ The following table describes the fields of the detail view.
 | exceptionMessage     | The message of the thrown exception. (Only present, if there was a exception) |
 | executionTime        | The time in ms it took to process the request in the server. |
 | headers              | The HTTP headers of the request. You can configure, if [headers should be collected](https://github.com/stagemonitor/stagemonitor/wiki/Configuration#options-for-monitoring-requests) and which headers [not to collect](https://github.com/stagemonitor/stagemonitor/wiki/Configuration#security-relevant-options). |
-| host                 |  |
-| instance             |  |
+| host                 | The name of the host of the server that handled the request. |
+| instance             | The name of the instance of the application that handled the request. The instance name is useful, if you have different environments for the same application (maybe even on the same host). However, it leads to errors if you have a application with the same instance name on the same host. By default, the instance name is the domain name of the server and it is obtained from the first incoming request. You can also choose to set a [fixed instance name](https://github.com/stagemonitor/stagemonitor/wiki/Configuration#other-options). |
 | message              |  |
 | method               |  |
 | name                 |  |
