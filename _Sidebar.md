@@ -8,6 +8,7 @@
 * [[Configuration]]
 * [[Dashboards]]
  * [[Request and Call Stack Dashboard]]
+ * [[Request Dashboard]]
  * [[JVM Dashboards]]
  * [[Server Dashboard]]
  * [[JDBC Connections Dashboard]]
