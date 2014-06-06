@@ -47,10 +47,10 @@ The following table describes the fields of the detail view.
 | headers              | The HTTP headers of the request. You can configure, if [headers should be collected](https://github.com/stagemonitor/stagemonitor/wiki/Configuration#options-for-monitoring-requests) and which headers [not to collect](https://github.com/stagemonitor/stagemonitor/wiki/Configuration#security-relevant-options). |
 | host                 | The name of the host of the server that handled the request. |
 | instance             | The name of the instance of the application that handled the request. The instance name is useful, if you have different environments for the same application (maybe even on the same host). However, it leads to errors if you have a application with the same instance name on the same host. By default, the instance name is the domain name of the server and it is obtained from the first incoming request. You can also choose to set a [fixed instance name](https://github.com/stagemonitor/stagemonitor/wiki/Configuration#other-options). |
-| message              |  |
-| method               |  |
-| name                 |  |
-| parameter            |  |
+| message              | The stack trace of the request. A more detailed description can be found [here](https://github.com/stagemonitor/stagemonitor/wiki/Step-2%3A-Log-Only-Monitoring#logging-of-call-stacks). |
+| method               | The [HTTP method](http://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol#Request_methods) of the request. |
+| name                 | The name of the usecase e.g. 'Show Category' or 'View Item Details'. |
+| parameter            | The [query sting](http://en.wikipedia.org/wiki/Query_string) of the request. You can [obfuscate sensitive parameters](https://github.com/stagemonitor/stagemonitor/wiki/Configuration#security-relevant-options). |
 | stackTrace           | The full stack trace of the thrown exception. (Only present, if there was a exception) |
-| statusCode           |  |
-| url                  |  |
+| statusCode           | The [HTTP status code](http://en.wikipedia.org/wiki/List_of_HTTP_status_codes) of a request. |
+| url                  | The requested URL. |
