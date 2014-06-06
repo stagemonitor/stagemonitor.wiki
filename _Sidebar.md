@@ -6,8 +6,8 @@
  * [[Step 4: Metrics Dashboard]]
  * [[Next Steps]]
 * [[Configuration]]
-* Documentation
- * [[Grafana & Kibana]]
+* [[Dashboards]]
  * [[Request and Call Stack Dashboard]]
  * [[JVM Dashboards]]
  * [[Server Dashboard]]
+ * [[JDBC Connections Dashboard]]
