@@ -1,0 +1,27 @@
+You can use the interactive Requests and Call Stacks Dashboard to search and analyze requests.
+
+# Overview
+This is a full screenshot of the Dashboard. After that, each part of the dashboard is explained in detail.
+![kibana 3 recent requests_2](https://cloud.githubusercontent.com/assets/2163464/3197742/363606e8-ed4f-11e3-822f-54d17ae614e8.png)
+
+# Query section
+![query](https://cloud.githubusercontent.com/assets/2163464/3197827/e3ee36de-ed4f-11e3-99d7-1ff2477fe075.PNG)
+
+The query section uses the powerful [Lucene query syntax](https://lucene.apache.org/core/3_5_0/queryparsersyntax.html). The example is showing a query that selects only the requests handled by the server on host `W104`, that either had an error or their execution time was over 500 ms.
+
+# Status Code Pie Chart
+![status codes](https://cloud.githubusercontent.com/assets/2163464/3197843/0063db3e-ed50-11e3-9492-9654f4023758.PNG)
+
+This chart visualizes the distribution of [HTTP status codes](http://en.wikipedia.org/wiki/List_of_HTTP_status_codes) of the requests that match the current query. You can click on the pie chart to filter the requests by a particular status code. To undo the filtering, expand the filtering section (it is located under the query section) and deselect the status code filter.
+
+# Bar Charts
+![charts](https://cloud.githubusercontent.com/assets/2163464/3197851/13fb4ba0-ed50-11e3-8823-6be4c45e897d.PNG)
+
+The bars represent the different use cases of the monitored application. In this example, there are only two usecases of Spring Petclinic that match the current query: 'Trigger Exception' and 'Init Update Form'. If you hover over a bar, you can see which usecase the bar stands for. You can also narrow down the requests by selecting a bar, just like the Status Code Pie Chart.
+
+# Request Table
+![request details table](https://cloud.githubusercontent.com/assets/2163464/3197862/33e0d43a-ed50-11e3-91d1-9d51a4b9ef37.PNG)
+
+# Request Details
+![request details with stacktrace](https://cloud.githubusercontent.com/assets/2163464/3197868/3cf35c96-ed50-11e3-9714-41787d1a2416.PNG)
+
