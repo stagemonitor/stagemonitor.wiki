@@ -1,5 +1,7 @@
 You can use the interactive Requests and Call Stacks Dashboard to search and analyze requests.
 
+To enlarge the pictures on this page, right-click on them and select 'Open in new tab'.
+
 # Overview
 This is a full screenshot of the Dashboard. After that, each part of the dashboard is explained in detail.
 ![kibana 3 recent requests_2](https://cloud.githubusercontent.com/assets/2163464/3197742/363606e8-ed4f-11e3-822f-54d17ae614e8.png)
