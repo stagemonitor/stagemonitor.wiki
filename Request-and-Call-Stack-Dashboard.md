@@ -24,8 +24,33 @@ The bars represent the different use cases of the monitored application. In this
 # Request Table
 ![request details table](https://cloud.githubusercontent.com/assets/2163464/3197862/33e0d43a-ed50-11e3-91d1-9d51a4b9ef37.PNG)
 
-The request table shows you details about the Requests that match the current query. You can sort the table by selecting a header. It is also possible to customize, which fields are shown in the header. Just select and deselect them on the left side of the table. If you click on a row, that row will expand and you can see more details about the request. Click on the row again to collapse it.
+The request table shows you details about the Requests that match the current query. You can sort the table by selecting a header. It is also possible to customize, which fields are shown in the header. Just select and deselect them on the left side of the table.
 
 # Request Details
 ![request details with stacktrace](https://cloud.githubusercontent.com/assets/2163464/3197868/3cf35c96-ed50-11e3-9714-41787d1a2416.PNG)
 
+If you click on a row, that row will expand and you can see more details about the request. Click on the row again to collapse it.
+
+The following table describes the fields of the detail view.
+
+| Field                | Description |
+| -------------------- | ----------- |
+| @timestamp           | The date and time the request entered the server |
+| application          |  |
+| bytesWritten         |  |
+| clientIp             |  |
+| cpuTime              |  |
+| error                |  |
+| exceptionClass       |  |
+| exceptionMessage     |  |
+| executionTime        |  |
+| headers              |  |
+| host                 |  |
+| instance             |  |
+| message              |  |
+| method               |  |
+| name                 |  |
+| parameter            |  |
+| stackTrace           |  |
+| statusCode           |  |
+| url                  |  |
