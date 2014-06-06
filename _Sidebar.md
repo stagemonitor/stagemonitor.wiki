@@ -8,3 +8,4 @@
 * [[Configuration]]
 * Documentation
  * [[Grafana & Kibana]]
+ * [[Requests and Call Stacks Dashboard]]
