@@ -1,6 +1,6 @@
 You can use the interactive Requests and Call Stacks Dashboard to search and analyze requests.
 
-To enlarge the pictures on this page, right-click on them and select 'Open in new tab'.
+To enlarge the pictures on this page, right-click on them and select 'Open pricture in new tab' (Chrome) or 'View image' (Firefox).
 
 # Overview
 This is a full screenshot of the Dashboard. After that, each part of the dashboard is explained in detail.
