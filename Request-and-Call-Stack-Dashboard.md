@@ -35,12 +35,12 @@ The following table describes the fields of the detail view.
 
 | Field                | Description |
 | -------------------- | ----------- |
-| @timestamp           | The date and time the request entered the server |
-| application          |  |
-| bytesWritten         |  |
-| clientIp             |  |
-| cpuTime              |  |
-| error                |  |
+| @timestamp           | The date and time the request entered the server. |
+| application          | The name of the application that handled the request. This value is obtained from the `display-name` of `web.xml`. Alternatively, you can use the [`stagemonitor.applicationName`](https://github.com/stagemonitor/stagemonitor/wiki/Configuration#other-options) property of the `stagemonitor.properties` configuration file. |
+| bytesWritten         | The amount of bytes that where written into the HTTP response (the response size). |
+| clientIp             | The IP of the client who initiated the HTTP request. |
+| cpuTime              | The amount of time in ms it took the CPU to process the request. |
+| error                | `true`, if there was an error while processing the request, `false` otherwise. |
 | exceptionClass       |  |
 | exceptionMessage     |  |
 | executionTime        |  |
