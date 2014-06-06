@@ -10,3 +10,4 @@
  * [[Grafana & Kibana]]
  * [[Request and Call Stack Dashboard]]
  * [[JVM Dashboards]]
+ * [[Server Dashboard]]
