@@ -68,6 +68,11 @@ If you have the `stagemonitor-starter-spring-web` dependency, use the following 
 <filter-class>org.stagemonitor.collector.web.monitor.filter.SpringHttpExecutionContextMonitorFiler</filter-class>
 ```
 
+Also make sure, that you have set the `display-name`. Alternatively, you can use the [`stagemonitor.applicationName`](https://github.com/stagemonitor/stagemonitor/wiki/Configuration#other-options) property of the `stagemonitor.properties` configuration file.
+```
+<display-name>name of your application</display-name>
+```
+
 # Create stagemonitor configuration file
 This step is optional for getting started, but as soon as you want to customize stagemonitor's behavior, you will need this.
 
