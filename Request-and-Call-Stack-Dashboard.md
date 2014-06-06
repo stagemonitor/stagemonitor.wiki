@@ -41,16 +41,16 @@ The following table describes the fields of the detail view.
 | clientIp             | The IP of the client who initiated the HTTP request. |
 | cpuTime              | The amount of time in ms it took the CPU to process the request. |
 | error                | `true`, if there was an error while processing the request, `false` otherwise. |
-| exceptionClass       |  |
-| exceptionMessage     |  |
-| executionTime        |  |
-| headers              |  |
+| exceptionClass       | The class of the thrown exception. (Only present, if there was a exception) |
+| exceptionMessage     | The message of the thrown exception. (Only present, if there was a exception) |
+| executionTime        | The time in ms it took to process the request in the server. |
+| headers              | The HTTP headers of the request. You can configure, if [headers should be collected](https://github.com/stagemonitor/stagemonitor/wiki/Configuration#options-for-monitoring-requests) and which headers [not to collect](https://github.com/stagemonitor/stagemonitor/wiki/Configuration#security-relevant-options). |
 | host                 |  |
 | instance             |  |
 | message              |  |
 | method               |  |
 | name                 |  |
 | parameter            |  |
-| stackTrace           |  |
+| stackTrace           | The full stack trace of the thrown exception. (Only present, if there was a exception) |
 | statusCode           |  |
 | url                  |  |
