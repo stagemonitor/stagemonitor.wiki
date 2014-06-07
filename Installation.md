@@ -6,8 +6,11 @@
 ## Set up Spring PetClinic
  * `git clone https://github.com/stagemonitor/spring-petclinic`
  * [Download AspectJ weaver](http://search.maven.org/remotecontent?filepath=org/aspectj/aspectjweaver/1.7.3/aspectjweaver-1.7.3.jar)
- * Start Spring PetClinic, for example in Tomcat, with the `-javaagent:/path/to/aspectj.jar` JVM option. Don't use port 8080 or 8181, as they are used by docker
- * Have a look around in PetClinic
+ * Download [Apache Tomcat 7](http://tomcat.apache.org/download-70.cgi)
+ * Build war by executing `mvn package`
+ * Copy `target/petclinic.war` to `tomcat-dir/webapps/`
+ * Add [`-javaagent:/path/to/aspectjweaver-<version>.jar`](https://github.com/stagemonitor/stagemonitor/wiki/Step-2%3A-Log-Only-Monitoring#set--javaagent-jvm-option) JVM Option flag in `tomcat-dir/bin/setenv.sh`
+ * Take a look around in PetClinic at `http://localhost:8080/petclinic`
 
 ## Explore the Dashboards
  * Go to `http://localhost:8080/kibana/` for the Requests and Call Stacks dashboard ([screenshot](https://github.com/stagemonitor/stagemonitor#analyze-requests-and-call-stacks))
