@@ -47,22 +47,32 @@ stagemonitor.monitor.cpuTime                             = false
 # Setting this to <code>true</code> can also significantly reduce the amount of files
 # (and thus storing space)Graphite will allocate.
 # 
-stagemonitor.monitor.spring.monitorOnlySpringMvcRequests = false      
+stagemonitor.monitor.spring.monitorOnlySpringMvcRequests   = false      
 ```
 ### Security relevant options
 ```
 # Whether or not HTTP headers should be collected with a call  
 # stack.
 # 
-stagemonitor.monitor.http.collectHeaders                 = true 
+stagemonitor.monitor.http.collectHeaders                   = true 
       
 # A list of header names that should not be collected.
 # 
-stagemonitor.monitor.http.headers.excluded               = cookie 
-    
+stagemonitor.monitor.http.headers.excluded                 = cookie 
+
+# deleted in 0.3.5 (also collects application/x-www-form-urlencoded request bodys)
 # A list of query parameter name patterns that should not be collected.
 # 
-stagemonitor.monitor.http.queryparams.confidential.regex = (?i).*pass.*, (?i).*credit.*, (?i).*pwd.*`
+stagemonitor.monitor.http.queryparams.confidential.regex   = (?i).*pass.*, (?i).*credit.*, (?i).*pwd.*`
+
+# new in 0.3.5
+# A list of request parameter name patterns that should not be collected.
+#
+# A request parameter is either a query string or a application/x-www-form-urlencoded request body
+# (POST form content)
+#
+stagemonitor.monitor.http.requestparams.confidential.regex = (?i).*pass.*, (?i).*credit.*, (?i).*pwd.*
+ 
 ```
 ### Reporting options
 ```
