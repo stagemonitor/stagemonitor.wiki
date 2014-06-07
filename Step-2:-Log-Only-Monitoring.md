@@ -137,6 +137,13 @@ CATALINA_OPTS="$CATALINA_OPTS -javaagent:/path/to/aspectjweaver-<version>.jar"
 ...
 ```
 
+If you are on windows, add this to `setenv.bat`:
+```
+...
+set CATALINA_OPTS=%CATALINA_OPTS% -javaagent:path\to\aspectjweaver-<version>.jar
+...
+```
+
 ***
 
 Continue with [Step 3: Requests and Call Stacks Dashboard](https://github.com/stagemonitor/stagemonitor/wiki/Step-3:-Requests-and-Call-Stacks-Dashboard)
