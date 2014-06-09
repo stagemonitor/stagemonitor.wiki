@@ -15,6 +15,7 @@
 ## Explore the Dashboards
  * Go to `http://localhost:8080/kibana/` for the Requests and Call Stacks dashboard ([screenshot](https://github.com/stagemonitor/stagemonitor#analyze-requests-and-call-stacks))
  * Go to `http://localhost:8080/grafana/` for the metric dashboards ([screenshot](https://github.com/stagemonitor/stagemonitor#http-request-metrics))
+  * Due to a bug in grafana, you have to activate the filters manually as explained [here](https://github.com/stagemonitor/stagemonitor/wiki/Dashboards#filtering) for the dashboards to work.
 
 # Set up stagemonitor with your own Application
  * [Step 1: Prerequisites](https://github.com/stagemonitor/stagemonitor/wiki/Step-1:-Prerequisites)
