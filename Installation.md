@@ -1,6 +1,6 @@
 # Quick Start with Demo Application
 ## Set up environment with docker
- * [Install docker](https://www.docker.io/gettingstarted/#h_installation)
+ * [Install docker](https://docs.docker.com/)
  * Follow the getting started instructions of the [stagemonitor docker image](https://github.com/stagemonitor/stagemonitor-docker#getting-started)
 
 ## Set up Spring PetClinic 
