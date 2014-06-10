@@ -4,7 +4,7 @@ Stagemonitor integrates perfectly with [elasticsearch](http://www.elasticsearch.
 ![recentrequests](https://cloud.githubusercontent.com/assets/2163464/3207952/c2e08e16-ee11-11e3-87fe-4eb2f761931c.png)
 
 # Set up with our Docker Image
-We have a docker image to get you started much quicker. The image automatically sets up the environment required for stagemonitor. That includes Graphite, Grafana, elasticsearch and Kibana. A [docker](http://docs.docker.io/) image is something like a VM, only much more lightweight and fast. Note that docker it is not yet procution ready.
+We have a docker image to get you started much quicker. The image automatically sets up the environment required for stagemonitor. That includes Graphite, Grafana, elasticsearch and Kibana. A [docker](http://docs.docker.io/) image is something like a VM, only much more lightweight and fast.
 
  * [Install docker](https://docs.docker.com/)
  * Follow the getting started instructions of the [stagemonitor docker image](https://github.com/stagemonitor/stagemonitor-docker#getting-started)
