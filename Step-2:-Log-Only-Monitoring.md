@@ -90,6 +90,10 @@ The first step is to create `META-INF/aop.xml` under `src/main/resources` or sim
 		"-//AspectJ//DTD//EN" "http://www.eclipse.org/aspectj/dtd/aspectj.dtd">
 <aspectj>
 	<weaver options="-verbose">
+		<!-- exclude generated proxies -->
+		<exclude within="*..*CGLIB*" />
+		<exclude within="*..*$$*" />
+		<exclude within="*..*access$*" />
 		<exclude within="com.sun.proxy..*" />
 	</weaver>
 
@@ -97,7 +101,7 @@ The first step is to create `META-INF/aop.xml` under `src/main/resources` or sim
 		<concrete-aspect name="profiler"
 						 extends="org.stagemonitor.collector.profiler.ProfilingAspect">
 			<pointcut name="methodsToProfile" expression="execution(* org.springframework.samples.petclinic..*(..)) 
-			and !within(org.springframework.samples.petclinic.model..*)"/>
+			AND !within(org.springframework.samples.petclinic.model..*)"/>
 		</concrete-aspect>
 		<aspect name="org.stagemonitor.collector.jdbc.ConnectionMonitorAspect"/>
 	</aspects>
