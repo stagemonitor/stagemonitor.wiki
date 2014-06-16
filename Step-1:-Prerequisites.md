@@ -1,5 +1,6 @@
 # Dependencies
-## Gradle
+## stagemonitor
+### Gradle
 ```
 repositories {
 	...
@@ -13,19 +14,22 @@ dependencies {
 	...
 }
 ```
-## Maven
+### Maven
 ```
 <project>
   ...
   <repositories>
+    ...
     <repository>
       <id>stagemonitor</id>
       <name>Stagemonitor</name>
       <url>https://raw.githubusercontent.com/stagemonitor/mvn-repo/master</url>      
     </repository>
+    ...
   </repositories>
   ...
   <dependencies>
+    ...
     <dependency>
       <groupId>org.stagemonitor</groupId>
       <artifactId>stagemonitor-starter-web</artifactId>
@@ -45,7 +49,8 @@ If you are using Spring-MVC, use the dependency `compile 'org.stagemonitor:stage
 
 Otherwise, the request name will be the same as the URL. However, you can use regular expressions to map a descriptive name to group of URLs without Spring MVC. See [Configuration](https://github.com/stagemonitor/stagemonitor/wiki/Configuration#other-options) for more information.
 
-Also make sure, that you have the appropriate slf4j binding in your classpath. For example, if you are using `log4j` for your logging, check if you have `org.slf4j:slf4j-log4j12:1.7.7` in your classpath. Otherwise you won't be able to see logs from stagemonitor.
+## slf4j binding
+Also make sure, that you have the appropriate [slf4j binding](http://search.maven.org/#search%7Cga%7C1%7Cg%3A%22org.slf4j%22) in your classpath. For example, if you are using `log4j 1.2` for your logging, check if you have [`slf4j-log4j12`](http://search.maven.org/#artifactdetails%7Corg.slf4j%7Cslf4j-log4j12%7C1.7.7%7Cjar) in your classpath. Otherwise you won't be able to see logs from stagemonitor. 
 
 # Edit `web.xml`
 ```
