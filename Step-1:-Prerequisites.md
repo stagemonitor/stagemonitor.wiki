@@ -1,5 +1,7 @@
 # Dependencies
 ## stagemonitor
+If you have a multi-module project setup, include stagemonitor in the module, that is included in your other modules (often called 'common').
+
 ### Gradle
 ```
 repositories {
