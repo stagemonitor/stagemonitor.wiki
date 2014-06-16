@@ -61,12 +61,12 @@ Also make sure, that you have the appropriate [slf4j binding](http://search.mave
 	<filter-class>org.stagemonitor.collector.web.monitor.filter.HttpExecutionContextMonitorFiler</filter-class>
 	<init-param>
 		<param-name>exclude</param-name>
-		<param-value>resources, webjars</param-value>
+		<param-value></param-value>
 	</init-param>
 </filter>
 <filter-mapping>
 	<filter-name>performanceMonitorFilter</filter-name>
-	<servlet-name>petclinic</servlet-name>
+	<url-pattern>/*</url-pattern>
 </filter-mapping>
 ```
 
