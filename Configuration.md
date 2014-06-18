@@ -65,7 +65,7 @@ stagemonitor.monitor.http.headers.excluded                 = cookie
 # 
 stagemonitor.monitor.http.queryparams.confidential.regex   = (?i).*pass.*, (?i).*credit.*, (?i).*pwd.*`
 
-# new in 0.3.5
+# since 0.3.5
 # A list of request parameter name patterns that should not be collected.
 #
 # A request parameter is either a query string or a application/x-www-form-urlencoded request body
@@ -158,6 +158,7 @@ stagemonitor.groupUrls
 
 ### EhCache options
 ```
+# since 0.3.5
 # The name of the ehcache to instrument
 # (the value of the 'name' attribute of the 'ehcache' tag in ehcache.xml)
 #
