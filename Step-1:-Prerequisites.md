@@ -58,7 +58,7 @@ Also make sure, that you have the appropriate [slf4j binding](http://search.mave
 ```
 <filter>
 	<filter-name>performanceMonitorFilter</filter-name>
-	<filter-class>org.stagemonitor.collector.web.monitor.filter.HttpExecutionContextMonitorFiler</filter-class>
+	<filter-class>org.stagemonitor.collector.web.monitor.filter.HttpExecutionContextMonitorFilter</filter-class>
 	<init-param>
 		<param-name>exclude</param-name>
 		<param-value></param-value>
@@ -72,8 +72,10 @@ Also make sure, that you have the appropriate [slf4j binding](http://search.mave
 
 If you have the `stagemonitor-starter-spring-web` dependency, use the following filter-class.
 ```
-<filter-class>org.stagemonitor.collector.web.monitor.filter.SpringHttpExecutionContextMonitorFiler</filter-class>
+<filter-class>org.stagemonitor.collector.web.monitor.filter.SpringHttpExecutionContextMonitorFilter</filter-class>
 ```
+
+**Until Version 0.3.4, there was a typo in the filter names. If you are using 0.3.4 or below, replace `*Filter` with `*Filer`**
 
 Also make sure, that you have set the `display-name`. Alternatively, you can use the [`stagemonitor.applicationName`](https://github.com/stagemonitor/stagemonitor/wiki/Configuration#other-options) property of the `stagemonitor.properties` configuration file.
 ```
