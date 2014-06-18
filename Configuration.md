@@ -155,3 +155,13 @@ stagemonitor.metrics.excluded.pattern
 stagemonitor.groupUrls                                                
 
 ```
+
+### EhCache options
+```
+# The name of the ehcache to instrument
+# (the value of the 'name' attribute of the 'ehcache' tag in ehcache.xml)
+#
+# don't set this property, if you haven't set the 'name' attribute
+#
+stagemonitor.ehcache.name
+```
