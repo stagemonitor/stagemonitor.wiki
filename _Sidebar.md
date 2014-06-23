@@ -5,6 +5,8 @@
  * [[Step 3: Requests and Call Stacks Dashboard]]
  * [[Step 4: Metrics Dashboard]]
  * [[Next Steps]]
+* How to...
+ * [[Track your own metrics]]
 * [[Configuration]]
 * [[Dashboards]]
  * [[Request and Call Stack Dashboard]]
