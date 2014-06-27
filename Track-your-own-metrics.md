@@ -12,6 +12,17 @@ Annotating a method with [@Metered](https://github.com/dropwizard/metrics/blob/m
 Annotating a method with [@ExceptionMetered](https://github.com/dropwizard/metrics/blob/master/metrics-annotation/src/main/java/com/codahale/metrics/annotation/ExceptionMetered.java) will create a meter for that method, that will keep track of the rate (or throughput) and execution count of thrown exceptions by the method.
 
 ## `@Gauge`
+You can mark no-arg methods that have a return type with the @Gauge annotation. A gauge will be created which uses the annotated method's return value as its value. For that to work, you need to annotate the class with `@MonitorGauges`.
+Example: 
+```
+@MonitorGauges
+public class Queue {
+    @Gauge(name = "queueSize")
+    public int getQueueSize() {
+        return queue.size;
+    }
+}
+```
 
 # Programmatic
 Use the following snippet to get a reference to the `MetricRegistry`
