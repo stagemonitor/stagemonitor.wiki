@@ -93,22 +93,22 @@ The first step is to create `META-INF/aop.xml` under `src/main/resources` or sim
 		<!-- exclude generated proxies -->
 		<exclude within="*..*CGLIB*" />
 		<exclude within="*..*$$*" />
-		<exclude within="*..*access$*" />
+		<exclude within="*..access$*" />
 		<exclude within="com.sun.proxy..*" />
 	</weaver>
 
 	<aspects>
 		<concrete-aspect name="profiler"
-						 extends="org.stagemonitor.collector.profiler.ProfilingAspect">
+						 extends="org.stagemonitor.requestmonitor.profiler.ProfilingAspect">
 			<pointcut name="methodsToProfile" expression="execution(* org.springframework.samples.petclinic..*(..)) 
 			AND !within(org.springframework.samples.petclinic.model..*)"/>
 		</concrete-aspect>
-		<aspect name="org.stagemonitor.collector.jdbc.ConnectionMonitorAspect"/>
+		<aspect name="org.stagemonitor.jdbc.ConnectionMonitorAspect"/>
 	</aspects>
 </aspectj>
 ```
 
-If you have the `stagemonitor-starter-spring-web` dependency, use this snippet:
+If you have the `stagemonitor-spring-mvc` dependency, use this snippet:
 ```
 <!DOCTYPE aspectj PUBLIC
         "-//AspectJ//DTD//EN" "http://www.eclipse.org/aspectj/dtd/aspectj.dtd">
@@ -117,17 +117,17 @@ If you have the `stagemonitor-starter-spring-web` dependency, use this snippet:
 		<!-- exclude generated proxies -->
 		<exclude within="*..*CGLIB*" />
 		<exclude within="*..*$$*" />
-		<exclude within="*..*access$*" />
+		<exclude within="*..access$*" />
 		<exclude within="com.sun.proxy..*" />
 	</weaver>
 
     <aspects>
         <concrete-aspect name="profiler"
-                         extends="org.stagemonitor.collector.profiler.SpringProfilingAspect">
+                         extends="org.stagemonitor.requestmonitor.profiler.SpringProfilingAspect">
             <pointcut name="projectPointcut" expression="execution(* org.springframework.samples.petclinic..*(..))
             AND !within(org.springframework.samples.petclinic.model..*)"/>
         </concrete-aspect>
-        <aspect name="org.stagemonitor.collector.jdbc.ConnectionMonitorAspect"/>
+        <aspect name="org.stagemonitor.jdbc.ConnectionMonitorAspect"/>
     </aspects>
 </aspectj>
 ```
