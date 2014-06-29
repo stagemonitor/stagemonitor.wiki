@@ -70,7 +70,7 @@ Also make sure, that you have the appropriate [slf4j binding](http://search.mave
 </filter-mapping>
 ```
 
-If you have the `stagemonitor-starter-spring-web` dependency, use the following filter-class.
+If you have the `stagemonitor-spring-mvc` dependency, use the following filter-class.
 ```
 <filter-class>org.stagemonitor.web.monitor.filter.SpringHttpRequestMonitorFilter</filter-class>
 ```
