@@ -14,3 +14,4 @@
  * [[JVM Dashboards]]
  * [[Server Dashboard]]
  * [[JDBC Connections Dashboard]]
+ * [[Logging Dashboard]]
