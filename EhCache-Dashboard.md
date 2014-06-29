@@ -1,0 +1,1 @@
+![grafana ehcache](https://cloud.githubusercontent.com/assets/2163464/3422976/0e51b3e0-ff77-11e3-9df3-8ca6406dbebd.png)
