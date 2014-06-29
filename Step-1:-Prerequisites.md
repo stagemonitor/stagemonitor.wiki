@@ -12,7 +12,7 @@ repositories {
 ...
 dependencies {
 	...
-	compile 'org.stagemonitor:stagemonitor-starter-web:<version>'
+	compile 'org.stagemonitor:stagemonitor-web:<version>'
 	...
 }
 ```
@@ -34,7 +34,7 @@ dependencies {
     ...
     <dependency>
       <groupId>org.stagemonitor</groupId>
-      <artifactId>stagemonitor-starter-web</artifactId>
+      <artifactId>stagemonitor-web</artifactId>
       <version>...</version>
     </dependency>
     ...
@@ -45,7 +45,7 @@ dependencies {
 
 Check [[https://github.com/stagemonitor/mvn-repo/tree/master/org/stagemonitor/stagemonitor-core]] for the latest version.
 
-If you are using Spring-MVC, use the dependency `compile 'org.stagemonitor:stagemonitor-starter-mvc:<version>'`. The advantage is, that all URLs that end at the same Spring MVC controller method are grouped together and are given a descriptive name that derives from the method name. Example:
+If you are using Spring-MVC, use the dependency `compile 'org.stagemonitor:stagemonitor-spring-mvc:<version>'`. The advantage is, that all URLs that end at the same Spring MVC controller method are grouped together and are given a descriptive name that derives from the method name. Example:
 
 ![gouped requests](https://cloud.githubusercontent.com/assets/2163464/2986962/5686534c-dc49-11e3-95c8-47198bb6411c.png)
 
@@ -61,7 +61,7 @@ Also make sure, that you have the appropriate [slf4j binding](http://search.mave
 	<filter-class>org.stagemonitor.web.monitor.filter.HttpRequestMonitorFilter</filter-class>
 	<init-param>
 		<param-name>exclude</param-name>
-		<param-value></param-value>
+		<param-value>/comma-separated, /list-of, /excluded/urls, /like, /static, /js, /or, /css</param-value>
 	</init-param>
 </filter>
 <filter-mapping>
