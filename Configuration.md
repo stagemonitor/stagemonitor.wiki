@@ -25,21 +25,21 @@ stagemonitor.config.key                                 = default value
 # Specifies the minimum number of requests that have to be issued against the
 # application before metrics are collected.
 # 
-stagemonitor.monitor.noOfWarmupRequests                  = 0 
+stagemonitor.requestmonitor.noOfWarmupRequests                  = 0 
          
 # A timespan in seconds after the start of the server where no metrics are collected.
 # 
-stagemonitor.monitor.warmupSeconds                       = 0 
+stagemonitor.requestmonitor.warmupSeconds                       = 0 
          
 # Whether or not metrics about requests (Call Stacks, response times, errors status
 # codes) should  be collected.
 # 
-stagemonitor.monitor.collectRequestStats                 = true   
+stagemonitor.requestmonitor.collectRequestStats                 = true   
     
 # Whether or not a {@link com.codahale.metrics.Timer} for the cpu time of executions
 # should be created.
 # 
-stagemonitor.monitor.cpuTime                             = false 
+stagemonitor.requestmonitor.cpuTime                             = false 
      
 # Whether or not requests should be ignored, if they will not be handled by a Spring MVC
 # controller method.
@@ -47,31 +47,25 @@ stagemonitor.monitor.cpuTime                             = false
 # Setting this to <code>true</code> can also significantly reduce the amount of files
 # (and thus storing space)Graphite will allocate.
 # 
-stagemonitor.monitor.spring.monitorOnlySpringMvcRequests   = false      
+stagemonitor.requestmonitor.spring.monitorOnlySpringMvcRequests   = false      
 ```
 ### Security relevant options
 ```
 # Whether or not HTTP headers should be collected with a call  
 # stack.
 # 
-stagemonitor.monitor.http.collectHeaders                   = true 
+stagemonitor.requestmonitor.http.collectHeaders                   = true 
       
 # A list of header names that should not be collected.
 # 
-stagemonitor.monitor.http.headers.excluded                 = cookie 
+stagemonitor.requestmonitor.http.headers.excluded                 = cookie 
 
-# deleted in 0.3.5 (also collects application/x-www-form-urlencoded request bodys)
-# A list of query parameter name patterns that should not be collected.
-# 
-stagemonitor.monitor.http.queryparams.confidential.regex   = (?i).*pass.*, (?i).*credit.*, (?i).*pwd.*`
-
-# since 0.3.5
 # A list of request parameter name patterns that should not be collected.
 #
 # A request parameter is either a query string or a application/x-www-form-urlencoded request body
 # (POST form content)
 #
-stagemonitor.monitor.http.requestparams.confidential.regex = (?i).*pass.*, (?i).*credit.*, (?i).*pwd.*
+stagemonitor.requestmonitor.http.requestparams.confidential.regex = (?i).*pass.*, (?i).*credit.*, (?i).*pwd.*
  
 ```
 ### Reporting options
@@ -158,7 +152,6 @@ stagemonitor.groupUrls
 
 ### EhCache options
 ```
-# since 0.3.5
 # The name of the ehcache to instrument
 # (the value of the 'name' attribute of the 'ehcache' tag in ehcache.xml)
 #
