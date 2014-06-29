@@ -45,7 +45,7 @@ dependencies {
 
 Check [[https://github.com/stagemonitor/mvn-repo/tree/master/org/stagemonitor/stagemonitor-core]] for the latest version.
 
-If you are using Spring-MVC, use the dependency `compile 'org.stagemonitor:stagemonitor-starter-spring-web:<version>'`. The advantage is, that all URLs that end at the same Spring MVC controller method are grouped together and are given a descriptive name that derives from the method name. Example:
+If you are using Spring-MVC, use the dependency `compile 'org.stagemonitor:stagemonitor-starter-mvc:<version>'`. The advantage is, that all URLs that end at the same Spring MVC controller method are grouped together and are given a descriptive name that derives from the method name. Example:
 
 ![gouped requests](https://cloud.githubusercontent.com/assets/2163464/2986962/5686534c-dc49-11e3-95c8-47198bb6411c.png)
 
@@ -58,7 +58,7 @@ Also make sure, that you have the appropriate [slf4j binding](http://search.mave
 ```
 <filter>
 	<filter-name>performanceMonitorFilter</filter-name>
-	<filter-class>org.stagemonitor.collector.web.monitor.filter.HttpExecutionContextMonitorFilter</filter-class>
+	<filter-class>org.stagemonitor.web.monitor.filter.HttpRequestMonitorFilter</filter-class>
 	<init-param>
 		<param-name>exclude</param-name>
 		<param-value></param-value>
@@ -72,10 +72,8 @@ Also make sure, that you have the appropriate [slf4j binding](http://search.mave
 
 If you have the `stagemonitor-starter-spring-web` dependency, use the following filter-class.
 ```
-<filter-class>org.stagemonitor.collector.web.monitor.filter.SpringHttpExecutionContextMonitorFilter</filter-class>
+<filter-class>org.stagemonitor.web.monitor.filter.SpringHttpRequestMonitorFilter</filter-class>
 ```
-
-**Until Version 0.3.4, there was a typo in the filter names. If you are using 0.3.4 or below, replace `*Filter` with `*Filer`**
 
 Also make sure, that you have set the `display-name`. Alternatively, you can use the [`stagemonitor.applicationName`](https://github.com/stagemonitor/stagemonitor/wiki/Configuration#other-options) property of the `stagemonitor.properties` configuration file.
 ```
