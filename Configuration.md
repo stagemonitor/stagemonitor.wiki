@@ -16,7 +16,7 @@ If you want to configure stagemonitor differently depending on the environment, 
 
 `stagemonitor-prod.properties`: configuration for production environment
 
-To tell stagemonitor, which environment is currently active, provide the Java system property `stagemonitor.property.overrides=stagemonitor-<env>.properties` as a VM argument. 
+To tell stagemonitor, which environment is currently active, provide the Java system property `stagemonitor.property.overrides=stagemonitor-<env>.properties`. 
 See [[Defining Java System Properties]] for examples of how to do that on the command line, with Tomcat and JBoss.
 
 ---
