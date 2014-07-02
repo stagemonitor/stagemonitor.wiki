@@ -8,6 +8,7 @@
 * How to...
  * [[Track your own metrics]]
 * [[Configuration]]
+ * [[Defining Java System Properties]]
  * [[Configuration Options]]
 * [[Dashboards]]
  * [[Request and Call Stack Dashboard]]
