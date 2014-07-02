@@ -3,7 +3,7 @@
 To configure stagemonitor, create a `stagemonitor.properties` file. It must be located at the root of the classpath. For example, if you are using maven project layout conventions, place the file under `src/main/resources`. In the end it has to be under `WEB-INF/classes`, if you have a web application.
 
 ## With Java System Properties
-As of 0.5.0, it is also possible to override any configuration setting with Java system properties.
+As of 0.5.0, it is also possible to override any configuration setting with Java system properties. You can also choose to configure stagemonitor exclusively with system properties with no `stagemonitor.properties` file.
 
 ### Defining System Properties on the Command Line
 `java -DsystemPropertyKey=value ...`
