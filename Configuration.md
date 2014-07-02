@@ -1,5 +1,33 @@
 # Configuration
+## With `stagemonitor.properties`
 To configure stagemonitor, create a `stagemonitor.properties` file. It must be located at the root of the classpath. For example, if you are using maven project layout conventions, place the file under `src/main/resources`. In the end it has to be under `WEB-INF/classes`, if you have a web application.
+
+## With Java System Properties
+As of 0.5.0, it is also possible to override any configuration setting with Java system properties.
+
+### Defining System Properties on the Command Line
+`java -DsystemPropertyKey=value ...`
+
+### Defining System Properties with Tomcat
+#### Linux
+Create `tomcat-dir/bin/setenv.sh`
+Add line:
+`CATALINA_OPTS="$CATALINA_OPTS -DsystemPropertyKey=value"`
+
+#### Windows
+Create `tomcat-dir/bin/setenv.bat`
+Add line:
+`set CATALINA_OPTS=%CATALINA_OPTS% -DsystemPropertyKey=value`
+
+### Defining System Properties with JBoss
+Edit standalone.xml:
+```
+<system-properties> 
+    ... 
+    <property name="DsystemPropertyKey" value="value"/>
+    ...
+</system-properties> 
+```
 
 ## Environment specific configuration
 If you want to configure stagemonitor differently depending on the environment, you can create a additional config file for each environment. Example:
@@ -10,7 +38,8 @@ If you want to configure stagemonitor differently depending on the environment, 
 
 `stagemonitor-prod.properties`: configuration for production environment
 
-To tell stagemonitor, which environment is currently active, provide `-Dstagemonitor.property.overrides  =<environment specific file>` as a VM argument. If you are using tomcat, you can place it in setenv.sh like this: `CATALINA_OPTS  ="$CATALINA_OPTS -Dstagemonitor.property.overrides  =stagemonitor-<env>.properties"`
+To tell stagemonitor, which environment is currently active, provide the Java system property `stagemonitor.property.overrides` as a VM argument. 
+See [Defining System Properties on the Command Line](Configuration#Defining System Properties on the Command Line) for examples of how to do that on the command line, with Tomcat and JBoss.
 
 ##  Configuration Options
 These are the currently available configruation options. They are displayed in the following format:
