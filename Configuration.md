@@ -15,7 +15,7 @@ Add line:
 `CATALINA_OPTS="$CATALINA_OPTS -DsystemPropertyKey=value"`
 
 #### Windows
-Create `tomcat-dir/bin/setenv.bat`
+Create `tomcat-dir\bin\setenv.bat`
 Add line:
 `set CATALINA_OPTS=%CATALINA_OPTS% -DsystemPropertyKey=value`
 
@@ -24,7 +24,7 @@ Edit standalone.xml:
 ```
 <system-properties> 
     ... 
-    <property name="DsystemPropertyKey" value="value"/>
+    <property name="systemPropertyKey" value="value"/>
     ...
 </system-properties> 
 ```
