@@ -89,7 +89,7 @@ The first step is to create `META-INF/aop.xml` under `src/main/resources` or sim
 <!DOCTYPE aspectj PUBLIC
 		"-//AspectJ//DTD//EN" "http://www.eclipse.org/aspectj/dtd/aspectj.dtd">
 <aspectj>
-	<weaver options="-verbose">
+	<weaver options="-Xlint:ignore">
 		<!-- exclude generated proxies -->
 		<exclude within="*..*CGLIB*" />
 		<exclude within="*..*$$*" />
@@ -113,7 +113,7 @@ If you have the `stagemonitor-spring-mvc` dependency, use this snippet:
 <!DOCTYPE aspectj PUBLIC
         "-//AspectJ//DTD//EN" "http://www.eclipse.org/aspectj/dtd/aspectj.dtd">
 <aspectj>
-    <weaver options="-verbose">
+    <weaver options="-Xlint:ignore">
 		<!-- exclude generated proxies -->
 		<exclude within="*..*CGLIB*" />
 		<exclude within="*..*$$*" />
