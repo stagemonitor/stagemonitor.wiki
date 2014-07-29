@@ -12,7 +12,7 @@ repositories {
 ...
 dependencies {
 	...
-	compile 'org.stagemonitor:stagemonitor-web:<version>'
+	compile 'org.stagemonitor:stagemonitor-web:<VERSION>'
 	...
 }
 ```
@@ -35,7 +35,7 @@ dependencies {
     <dependency>
       <groupId>org.stagemonitor</groupId>
       <artifactId>stagemonitor-web</artifactId>
-      <version>...</version>
+      <version>[VERSION]</version>
     </dependency>
     ...
   <dependencies>
