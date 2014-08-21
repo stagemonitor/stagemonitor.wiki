@@ -119,12 +119,12 @@ stagemonitor.instanceName
 # The URL of the elasticsearch server that stores the call stacks.
 # If the URL is not provided, the call stacks won't get stored.
 # 
-stagemonitor.serverUrl     
+stagemonitor.elasticsearch.url
                                            
 # A comma separated list of metric names that should not be collected.
 # 
-stagemonitor.metrics.excluded.pattern   
-                              
+stagemonitor.metrics.excluded.pattern =
+
 # Combine url paths by regex to a single url group.
 # E.g. '(.*).js: *.js' combines all URLs that end with .js to a group named *.js.
 # The metrics for all URLs matching the pattern are consolidated and shown in one row
