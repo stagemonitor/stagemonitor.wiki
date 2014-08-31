@@ -1,7 +1,7 @@
 * [Home](https://github.com/stagemonitor/stagemonitor/wiki)
 * [[Installation]]
  * [[Step 1: Prerequisites]]
- * [[Step 2: Log-Only-Monitoring]]
+ * [[Step 2: Log Only Monitoring/In Browser Widget]]
  * [[Step 3: Requests and Call Stacks Dashboard]]
  * [[Step 4: Metrics Dashboard]]
  * [[Next Steps]]
