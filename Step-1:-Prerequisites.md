@@ -92,4 +92,4 @@ If you want different configuration for different environments, check out the [E
 
 ***
 
-Continue with [Step 2: Log-Only-Monitoring](https://github.com/stagemonitor/stagemonitor/wiki/Step-2:-Log-Only-Monitoring)
+Continue with [[Step 2: Log Only Monitoring/In Browser Widget]]
