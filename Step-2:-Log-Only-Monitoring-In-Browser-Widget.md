@@ -155,6 +155,9 @@ set CATALINA_OPTS=%CATALINA_OPTS% -javaagent:path\to\aspectjweaver-<version>.jar
 
 If you are using JBoss and encounter a Log Manager exception, see [this post](http://stackoverflow.com/questions/10698631/has-anyone-run-aspectj-with-jboss-as-7-1-1-final) at stackoverflow.
 
+# In Browser Widget
+If you are monitoring a web application (with servlet api >= 3) you can enable the in browser stagemonitor widget, by setting the config key `stagemonitor.web.widget.enabled` to `true`
+
 ***
 
 Continue with [Step 3: Requests and Call Stacks Dashboard](https://github.com/stagemonitor/stagemonitor/wiki/Step-3:-Requests-and-Call-Stacks-Dashboard)
