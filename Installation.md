@@ -8,7 +8,7 @@
  * Get petclinic `git clone https://github.com/stagemonitor/spring-petclinic`
  * Build war by executing `cd spring-petclinic; mvn package`
  * Copy `target/petclinic.war` to `tomcat-dir/webapps/`
- * [Download AspectJ weaver](http://search.maven.org/remotecontent?filepath=org/aspectj/aspectjweaver/1.7.3/aspectjweaver-1.7.3.jar)
+ * [Download AspectJ weaver](http://search.maven.org/remotecontent?filepath=org/aspectj/aspectjweaver/1.8.2/aspectjweaver-1.8.2.jar)
  * Add [`-javaagent:/path/to/aspectjweaver-<version>.jar`](https://github.com/stagemonitor/stagemonitor/wiki/Step-2%3A-Log-Only-Monitoring#set--javaagent-jvm-option) JVM Option flag to `tomcat-dir/bin/setenv.sh`
  * Take a look around in PetClinic at `http://localhost:8080/petclinic`
 
