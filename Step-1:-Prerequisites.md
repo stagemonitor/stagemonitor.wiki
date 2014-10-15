@@ -90,6 +90,9 @@ For now, you don't have to add anything.
 
 If you want different configuration for different environments, check out the [Environment specific configuration](https://github.com/stagemonitor/stagemonitor/wiki/Configuration#environment-specific-configuration) guide of the configuration section.
 
+### servlet-api
+Stagemonitor requires at least servlet-api 3.0
+
 ***
 
 Continue with [[Step 2: Log Only Monitoring/In Browser Widget]]
