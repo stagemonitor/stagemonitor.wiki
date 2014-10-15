@@ -55,7 +55,7 @@ Otherwise, the request name will be the same as the URL. However, you can use re
 Also make sure, that you have the appropriate [slf4j binding](http://search.maven.org/#search%7Cga%7C1%7Cg%3A%22org.slf4j%22) in your classpath. For example, if you are using `log4j 1.2` for your logging, check if you have [`slf4j-log4j12`](http://search.maven.org/#artifactdetails%7Corg.slf4j%7Cslf4j-log4j12%7C1.7.7%7Cjar) in your classpath. Otherwise you won't be able to see logs from stagemonitor. 
 
 ## servlet-api
-Stagemonitor requires at least servlet-api 3.0
+Stagemonitor requires at least servlet-api 3.0 and your `web.xml` must not contain `metadata-complete="true"`. If your usecase requires `metadata-complete="true"`, please create an issue.
 
 # Edit `web.xml`
 ```
