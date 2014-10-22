@@ -57,28 +57,8 @@ Also make sure, that you have the appropriate [slf4j binding](http://search.mave
 ## servlet-api
 Stagemonitor requires at least servlet-api 3.0 and your `web.xml` must not contain `metadata-complete="true"`. If your usecase requires `metadata-complete="true"`, please create an issue.
 
-# Edit `web.xml`
-```
-<filter>
-	<filter-name>performanceMonitorFilter</filter-name>
-	<filter-class>org.stagemonitor.web.monitor.filter.HttpRequestMonitorFilter</filter-class>
-	<init-param>
-		<param-name>exclude</param-name>
-		<param-value>/comma-separated, /list-of, /excluded/urls, /like, /static, /js, /or, /css</param-value>
-	</init-param>
-</filter>
-<filter-mapping>
-	<filter-name>performanceMonitorFilter</filter-name>
-	<url-pattern>/*</url-pattern>
-</filter-mapping>
-```
-
-If you have the `stagemonitor-spring-mvc` dependency, use the following filter-class.
-```
-<filter-class>org.stagemonitor.web.monitor.filter.SpringHttpRequestMonitorFilter</filter-class>
-```
-
-Also make sure, that you have set the `display-name`. Alternatively, you can use the [`stagemonitor.applicationName`](https://github.com/stagemonitor/stagemonitor/wiki/Configuration#other-options) property of the `stagemonitor.properties` configuration file.
+# `web.xml`
+Make sure, that you have set the `display-name`. Alternatively, you can use the [`stagemonitor.applicationName`](https://github.com/stagemonitor/stagemonitor/wiki/Configuration#other-options) property of the `stagemonitor.properties` configuration file.
 ```
 <display-name>name of your application</display-name>
 ```
