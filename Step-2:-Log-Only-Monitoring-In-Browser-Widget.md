@@ -108,33 +108,8 @@ The first step is to create `META-INF/aop.xml` under `src/main/resources` or sim
 </aspectj>
 ```
 
-If you have the `stagemonitor-spring-mvc` dependency, use this snippet:
-```
-<!DOCTYPE aspectj PUBLIC
-        "-//AspectJ//DTD//EN" "http://www.eclipse.org/aspectj/dtd/aspectj.dtd">
-<aspectj>
-    <weaver options="-Xlint:ignore">
-		<!-- exclude generated proxies -->
-		<exclude within="*..*CGLIB*" />
-		<exclude within="*..*$$*" />
-		<exclude within="*..access$*" />
-		<exclude within="com.sun.proxy..*" />
-	</weaver>
-
-    <aspects>
-        <concrete-aspect name="profiler"
-                         extends="org.stagemonitor.requestmonitor.profiler.SpringProfilingAspect">
-            <pointcut name="projectPointcut" expression="execution(* org.springframework.samples.petclinic..*(..))
-            AND !within(org.springframework.samples.petclinic.model..*)"/>
-        </concrete-aspect>
-        <aspect name="org.stagemonitor.jdbc.ConnectionMonitorAspect"/>
-    </aspects>
-</aspectj>
-```
-The advantage is, that calls to servlets, Spring view rendering and view resolving are also profiled.
-
 ## Edit `aop.xml`
-In the tag `<pointcut name="projectPointcut" expression="..."/>` or `<pointcut name="methodsToProfile " expression="..."/>`respectively, you have to specify a [AspectJ pointcut](http://www.eclipse.org/aspectj/doc/next/progguide/semantics-pointcuts.html) that tells stagemonitor which methods of your project should be profiled. The more methods you want to profile, the higher the overhead. So try to filter out uninteresting parts of your application like POJOs with simple getters and setters. In the above example, all methods in the package `org.springframework.samples.petclinic` (including subpackages), but not in the package `org.springframework.samples.petclinic.model` will be profiled.
+In the tag `<pointcut name="projectPointcut" expression="..."/>` you have to specify a [AspectJ pointcut](http://www.eclipse.org/aspectj/doc/next/progguide/semantics-pointcuts.html) that tells stagemonitor which methods of your project should be profiled. The more methods you want to profile, the higher the overhead. So try to filter out uninteresting parts of your application like POJOs with simple getters and setters. In the above example, all methods in the package `org.springframework.samples.petclinic` (including subpackages), but not in the package `org.springframework.samples.petclinic.model` will be profiled.
 
 # Set `-javaagent` JVM option
 The second step is to add a `-javaagent:/path/to/aspectjweaver-<version>.jar` JVM option. The AspectJ weaver version has to match the version of AspectJ used in the particular stagemonitor version you are using. In other words, check [[https://github.com/stagemonitor/mvn-repo/blob/master/org/stagemonitor/stagemonitor-aspectj/[version]/stagemonitor-aspectj-[version].pom]] for the aspectj version and download the AspectJ weaver with the same version [here](http://search.maven.org/#search%7Cgav%7C1%7Cg%3A%22org.aspectj%22%20AND%20a%3A%22aspectjweaver%22).
