@@ -4,7 +4,6 @@ Since Version `0.9.1`, stagemonitor is available from maven-central.
 
 ### Gradle
 ```
-...
 dependencies {
 	...
 	compile 'org.stagemonitor:stagemonitor-web:<VERSION>'
