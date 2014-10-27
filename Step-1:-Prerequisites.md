@@ -1,14 +1,9 @@
 # Dependencies
 ## stagemonitor
-If you have a multi-module project setup, include stagemonitor in the module, that is included in your other modules (often called 'common').
+Since Version `0.9.1`, stagemonitor is available from maven-central.
 
 ### Gradle
 ```
-repositories {
-	...
-	maven { url 'https://raw.githubusercontent.com/stagemonitor/mvn-repo/master' }
-	...
-}
 ...
 dependencies {
 	...
@@ -19,16 +14,6 @@ dependencies {
 ### Maven
 ```
 <project>
-  ...
-  <repositories>
-    ...
-    <repository>
-      <id>stagemonitor</id>
-      <name>Stagemonitor</name>
-      <url>https://raw.githubusercontent.com/stagemonitor/mvn-repo/master</url>      
-    </repository>
-    ...
-  </repositories>
   ...
   <dependencies>
     ...
@@ -42,6 +27,15 @@ dependencies {
   ...
 </project>
 ```
+
+### No dependency management
+  - clone this repo `git clone https://github.com/stagemonitor/stagemonitor.git`
+  - `cd stagemonitor`
+  - check out the release tag `git checkout 0.9.0`
+  - execute `./gradlew copyToLib` (Linux) `gradlew.bat copyToLib` (Windows)
+  - stagemonitor-web-[version].jar is in `stagemonitor-web/build/libs/lib`
+  - all transitive dependencies for stagemonitor-web are in `stagemonitor-web/build/libs/lib`
+  - include those libs into your project
 
 Check [[https://github.com/stagemonitor/mvn-repo/tree/master/org/stagemonitor/stagemonitor-core]] for the latest version.
 
