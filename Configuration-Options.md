@@ -51,7 +51,7 @@ Default Value: `false`
 ## Group URLs regex
 
 Combine url paths by regex to a single url group.
-E.g. '(.*).js: *.js' combines all URLs that end with .js to a group named *.js. The metrics for all URLs matching the pattern are consolidated and shown in one row in the request table. The syntax is '<regex>: <group name>[, <regex>: <group name>]*'
+E.g. `(.*).js: *.js` combines all URLs that end with `.js` to a group named `*.js`. The metrics for all URLs matching the pattern are consolidated and shown in one row in the request table. The syntax is `<regex>: <group name>[, <regex>: <group name>]*`
 
 Key: `stagemonitor.groupUrls`
 
@@ -80,7 +80,7 @@ Default Value: `false`
 
 ## Excluded paths
 
-Request paths that should not be monitored. A value of '/aaa' means, that all paths starting with '/aaa' should not be monitored. It's recommended to not monitor static resources, as they are typically not interesting to monitor but consume resources when you do.
+Request paths that should not be monitored. A value of `/aaa` means, that all paths starting with `/aaa` should not be monitored. It's recommended to not monitor static resources, as they are typically not interesting to monitor but consume resources when you do.
 
 Key: `stagemonitor.web.paths.excluded`
 
@@ -100,7 +100,7 @@ Default Value: `false`
 
 ## Activate stagemonitor
 
-If set to 'false' stagemonitor will be completely deactivated.
+If set to `false` stagemonitor will be completely deactivated.
 
 Key: `stagemonitor.active`
 
@@ -184,7 +184,7 @@ Default Value: `null`
 
 ## Elasticsearch configuration source ids
 
-Set configuration source ids to use elasticsearch as a centralized configuration source that can be shared between multiple server instances. Set the ids appropriate to the current environment e.g. 'production', 'local', 'common', ... The configuration will be stored under {stagemonitor.elasticsearch.url}/stagemonitor/configuration/{configurationSourceId}.
+Set configuration source ids to use elasticsearch as a centralized configuration source that can be shared between multiple server instances. Set the ids appropriate to the current environment e.g. `production`, `local`, `common`, ... The configuration will be stored under {stagemonitor.elasticsearch.url}/stagemonitor/configuration/{configurationSourceId}.
 
 Key: `stagemonitor.elasticsearch.configurationSourceIds`
 
@@ -320,7 +320,7 @@ Default Value: `false`
 
 ## EhCache cache name
 
-The name of the ehcache to instrument (the value of the 'name' attribute of the 'ehcache' tag in ehcache.xml)
+The name of the ehcache to instrument (the value of the `name` attribute of the `ehcache` tag in ehcache.xml)
 
 Key: `stagemonitor.ehcache.name`
 
