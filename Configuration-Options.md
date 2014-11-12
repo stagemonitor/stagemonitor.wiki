@@ -1,4 +1,4 @@
-# Web Plugin Plugin
+# Web Plugin
 
 ## Collect HTTP headers
 
@@ -7,6 +7,8 @@ Whether or not HTTP headers should be collected with a call stack.
 Key: `stagemonitor.requestmonitor.http.collectHeaders`
 
 Default Value: `true`
+
+Tags: `security-relevant` 
 
 ## Analyze user agent
 
@@ -24,6 +26,8 @@ Key: `stagemonitor.requestmonitor.http.headers.excluded`
 
 Default Value: `cookie, authorization`
 
+Tags: `security-relevant` 
+
 ## Confidential request parameters (regex)
 
 A list of request parameter name patterns that should not be collected.
@@ -32,6 +36,8 @@ A request parameter is either a query string or a application/x-www-form-urlenco
 Key: `stagemonitor.requestmonitor.http.requestparams.confidential.regex`
 
 Default Value: `(?i).*pass.*, (?i).*credit.*, (?i).*pwd.*`
+
+Tags: `security-relevant` 
 
 ## In browser widget enabled
 
@@ -88,13 +94,9 @@ Key: `stagemonitor.web.monitorOnlyForwardedRequests`
 
 Default Value: `false`
 
-
-
 ***
 
-
-
-# Core Plugin
+# Core
 
 ## Activate stagemonitor
 
@@ -180,6 +182,22 @@ Key: `stagemonitor.elasticsearch.url`
 
 Default Value: `null`
 
+## Elasticsearch configuration source ids
+
+Set configuration source ids to use elasticsearch as a centralized configuration source that can be shared between multiple server instances. Set the ids appropriate to the current environment e.g. 'production', 'local', 'common', ... The configuration will be stored under {stagemonitor.elasticsearch.url}/stagemonitor/configuration/{configurationSourceId}.
+
+Key: `stagemonitor.elasticsearch.configurationSourceIds`
+
+Default Value: ``
+
+## Deactivate stagemonitor if elasticsearch configuration source is down
+
+Set to true if stagemonitor should be deactivated if stagemonitor.elasticsearch.configurationSourceIds is set but elasticsearch can't be reached under stagemonitor.elasticsearch.url
+
+Key: `stagemonitor.elasticsearch.configurationSource.deactivateStagemonitorIfEsIsDown`
+
+Default Value: `true`
+
 ## Excluded metrics (regex)
 
 A comma separated list of metric names that should not be collected.
@@ -196,13 +214,9 @@ Key: `stagemonitor.plugins.disabled`
 
 Default Value: ``
 
-
-
 ***
 
-
-
-# JDBC Plugin Plugin
+# JDBC Plugin
 
 ## Collect SQLs in call tree
 
@@ -220,13 +234,11 @@ Key: `stagemonitor.profiler.jdbc.collectPreparedStatementParameters`
 
 Default Value: `false`
 
-
+Tags: `security-relevant` 
 
 ***
 
-
-
-# Request Monitor Plugin Plugin
+# Request Monitor Plugin
 
 ## Number of warmup requests
 
@@ -302,13 +314,9 @@ Key: `stagemonitor.jdbc.collectDbTimePerRequest`
 
 Default Value: `false`
 
-
-
 ***
 
-
-
-# EhCache Plugin Plugin
+# EhCache Plugin
 
 ## EhCache cache name
 
@@ -325,3 +333,5 @@ If set to true, a timer for each cache will be created which measures the time t
 Key: `stagemonitor.ehcache.get.timer`
 
 Default Value: `true`
+
+***
