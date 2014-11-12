@@ -1,7 +1,7 @@
-# Defining System Properties on the Command Line
+# On the Command Line
 `java -DsystemPropertyKey=value ...`
 
-# Defining System Properties with Tomcat
+# With Tomcat
 ## Linux
 Create `tomcat-dir/bin/setenv.sh`
 
@@ -14,7 +14,7 @@ Create `tomcat-dir\bin\setenv.bat`
 Add line:
 `set CATALINA_OPTS=%CATALINA_OPTS% -DsystemPropertyKey=value`
 
-# Defining System Properties with JBoss
+# With JBoss
 Edit standalone.xml:
 ```
 <system-properties> 
