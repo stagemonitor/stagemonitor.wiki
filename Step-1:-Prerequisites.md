@@ -59,7 +59,7 @@ Make sure, that you have set the `display-name`. Alternatively, you can use the 
 # Create stagemonitor configuration file
 This step is optional for getting started, but as soon as you want to customize stagemonitor's behavior, you will need this.
 
-Please do read the [Security relevant configuration options](https://github.com/stagemonitor/stagemonitor/wiki/Configuration#security-relevant-options)!
+Please do read the [configuration options](https://github.com/stagemonitor/stagemonitor/wiki/Configuration-Options) tagged with `security-relevant`!
 
 To configure stagemonitor, create a `stagemonitor.properties` file. It must be located at the root of the classpath. For example, if you are using maven project layout conventions, place the file under `src/main/resources`. In the end it has to be under `WEB-INF/classes`, if you have a web application. All configuration options are listed [here](https://github.com/stagemonitor/stagemonitor/wiki/Configuration).
 For now, you don't have to add anything.
