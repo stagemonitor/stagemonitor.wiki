@@ -1,15 +1,10 @@
-# Configuration
-Stagemonitor allows you to use two differend ways of configuration.
+# Configuration sources
+Stagemonitor allows you to use many different configuration sources. It is even possible to provide your own configuration sources.
 
-## With `stagemonitor.properties`
+## Properties file
 To configure stagemonitor, create a `stagemonitor.properties` file. It must be located at the root of the classpath. For example, if you are using maven project layout conventions, place the file under `src/main/resources`. In the end it has to be under `WEB-INF/classes`, if you have a web application.
 
-## With Java System Properties
-As of 0.5.0, it is also possible to override any configuration setting you did in `stagemonitor.properties` with Java system properties. You can also choose to configure stagemonitor exclusively with system properties and not to have a `stagemonitor.properties` file.
-
-See [[Defining Java System Properties]] for examples of how to define system properties on the command line, with Tomcat and JBoss.
-
-## Environment specific configuration
+### Environment specific configuration
 If you want to configure stagemonitor differently depending on the environment, you can create a additional config file for each environment. Example:
 
 `stagemonitor.properties`: shared configuration
@@ -20,6 +15,17 @@ If you want to configure stagemonitor differently depending on the environment, 
 
 To tell stagemonitor, which environment is currently active, provide the Java system property `stagemonitor.property.overrides=stagemonitor-<env>.properties`. 
 See [[Defining Java System Properties]] for examples of how to do that on the command line, with Tomcat and JBoss.
+
+## Java System Properties
+As of 0.5.0, it is also possible to override any configuration setting you did in `stagemonitor.properties` with Java system properties. You can also choose to configure stagemonitor exclusively with system properties and not to have a `stagemonitor.properties` file.
+
+See [[Defining Java System Properties]] for examples of how to define system properties on the command line, with Tomcat and JBoss.
+
+## Environment variables
+You can also use environment variables to configure stagemonitor. Due to different naming conventions, the config keys have to be upper-cased and all dots have to be replaced with underscores. Example: to specify the config key `stagemonitor.active` as a environment variable, it has to be named `STAGEMONITOR_ACTIVE`.
+
+## Elasticsearch
+As of stagemonitor 0.10.0, you can use elasticsearch as a central store for your configuration. See [Elasticsearch configuration source ids](https://github.com/stagemonitor/stagemonitor/wiki/Configuration-Options#elasticsearch-configuration-source-ids) on how to activate this.
 
 ---
 
