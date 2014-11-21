@@ -182,17 +182,17 @@ Key: `stagemonitor.elasticsearch.url`
 
 Default Value: `null`
 
-## Elasticsearch configuration source ids
+## Elasticsearch configuration source profiles
 
-Set configuration source ids to use elasticsearch as a centralized configuration source that can be shared between multiple server instances. Set the ids appropriate to the current environment e.g. `production`, `local`, `common`, ... The configuration will be stored under {stagemonitor.elasticsearch.url}/stagemonitor/configuration/{configurationSourceId}.
+Set configuration profiles of configuration stored in elasticsearch as a centralized configuration source that can be shared between multiple server instances. Set the profiles appropriate to the current environment e.g. `production,common`, `local`, `test`, ... The configuration will be stored under `{stagemonitor.elasticsearch.url}/stagemonitor/configuration/{configurationSourceProfile}`.
 
-Key: `stagemonitor.elasticsearch.configurationSourceIds`
+Key: `stagemonitor.elasticsearch.configurationSourceProfiles`
 
 Default Value: ``
 
 ## Deactivate stagemonitor if elasticsearch configuration source is down
 
-Set to true if stagemonitor should be deactivated if stagemonitor.elasticsearch.configurationSourceIds is set but elasticsearch can't be reached under stagemonitor.elasticsearch.url
+Set to true if stagemonitor should be deactivated if stagemonitor.elasticsearch.configurationSourceProfiles is set but elasticsearch can't be reached under stagemonitor.elasticsearch.url. Defaults to true to prevent starting stagemonitor with wrong configuration.
 
 Key: `stagemonitor.elasticsearch.configurationSource.deactivateStagemonitorIfEsIsDown`
 
@@ -213,6 +213,14 @@ A comma separated list of plugin names (the simple class name) that should not b
 Key: `stagemonitor.plugins.disabled`
 
 Default Value: ``
+
+## Configuration reload interval
+
+The interval in seconds a reload of all configuration sources is performed. Set to a value below `1` to deactivate periodic reloading the configuration.
+
+Key: `stagemonitor.configuration.reload.interval`
+
+Default Value: `60`
 
 ***
 
