@@ -25,7 +25,7 @@ See [[Defining Java System Properties]] for examples of how to define system pro
 You can also use environment variables to configure stagemonitor. Due to different naming conventions, the config keys have to be upper-cased and all dots have to be replaced with underscores. Example: to specify the config key `stagemonitor.active` as a environment variable, it has to be named `STAGEMONITOR_ACTIVE`.
 
 ## Elasticsearch
-As of stagemonitor 0.10.0, you can use elasticsearch as a central store for your configuration. See [Elasticsearch configuration source ids](https://github.com/stagemonitor/stagemonitor/wiki/Configuration-Options#elasticsearch-configuration-source-ids) on how to activate this.
+As of stagemonitor 0.10.0, you can use elasticsearch as a central store for your configuration. See [Elasticsearch configuration source ids](https://github.com/stagemonitor/stagemonitor/wiki/Configuration-Options#elasticsearch-configuration-source-profiles) on how to activate this.
 
 ---
 
