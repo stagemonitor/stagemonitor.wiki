@@ -1,3 +1,6 @@
+# In Browser Widget
+If you are monitoring a web application (with servlet api >= 3) the in browser stagemonitor widget is automatically injected in your site. If you are using versions older than 0.11.0, you have to activate the widget by setting the config key `stagemonitor.web.widget.enabled` to `true`. If you want to deactivate the widget, set the option to `false`.
+
 # Logging of Metrics
 You are already set up for log-only-monitoring. You will see cyclic metric reports in your log (after issuing the first request). If you want to adjust the frequency, you can do so with the configuration key [`stagemonitor.reporting.interval.console`](https://github.com/stagemonitor/stagemonitor/wiki/Configuration#reporting-options).
 
@@ -45,7 +48,7 @@ name                       | count     | mean      | min       | max       | std
      request.Show Vet List |         1 |  1.854,96 |  1.854,96 |  1.854,96 |      0,00 |  1.854,96 |  1.854,96 |  1.854,96 |  1.854,96 |  1.854,96 |  1.854,96 |      4,12 |     11,04 |     11,80 |     11,93 | minute        | milliseconds
     request.Init Find Form |         1 |    575,30 |    575,30 |    575,30 |      0,00 |    575,30 |    575,30 |    575,30 |    575,30 |    575,30 |    575,30 |      3,46 |     10,16 |     11,61 |     11,87 | minute        | milliseconds
 ```
-# Logging of call stacks
+# Logging of call stacks (activate the profiler)
 To be able to see call stack (a.k.a. call trees) you have to activate the profiler.
 
 This is a example output:
@@ -130,8 +133,6 @@ set CATALINA_OPTS=%CATALINA_OPTS% -javaagent:path\to\aspectjweaver-<version>.jar
 
 If you are using JBoss and encounter a Log Manager exception, see [this post](http://stackoverflow.com/questions/10698631/has-anyone-run-aspectj-with-jboss-as-7-1-1-final) at stackoverflow.
 
-# In Browser Widget
-If you are monitoring a web application (with servlet api >= 3) you can enable the in browser stagemonitor widget, by setting the config key `stagemonitor.web.widget.enabled` to `true`
 
 ***
 
