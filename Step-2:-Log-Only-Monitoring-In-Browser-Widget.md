@@ -135,5 +135,6 @@ If you are using JBoss and encounter a Log Manager exception, see [this post](ht
 
 
 ***
+If only want to use stagemonitor for development, you are done. Congratulations!
 
 Continue with [Step 3: Requests and Call Stacks Dashboard](https://github.com/stagemonitor/stagemonitor/wiki/Step-3:-Requests-and-Call-Stacks-Dashboard)
