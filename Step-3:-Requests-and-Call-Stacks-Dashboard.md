@@ -23,11 +23,11 @@ The following table shows some examples for the {elasticsearch url}:
 | type of elasticsearch installation | elasticsearch url |
 |------------------------------------|-------------------|
 | local installation of elasticsearch | http://localhost:9200 |
-| stagemonitor-docker on boot2docker | http://192.168.59.103:8888/elasticsearch/ |
-| stagemonitor-docker on local linux machine | http://localhost:8888/elasticsearch/ |
+| stagemonitor-docker on boot2docker | http://192.168.59.103:8888/elasticsearch |
+| stagemonitor-docker on local linux machine | http://localhost:8888/elasticsearch |
 
 
-Restart your monitored server and you should be able to open the automatically added Request dashboard in Kibana (`http://192.168.59.103:8888/kibana/` if you use stagemonitor-docker).
+Restart your monitored server and you should be able to open the automatically added Request dashboard in Kibana (http://192.168.59.103:8888/kibana/ if you use stagemonitor-docker).
 
 
 ***
