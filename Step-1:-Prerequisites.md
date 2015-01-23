@@ -1,12 +1,12 @@
 # Dependencies
 ## stagemonitor
-Check [[https://github.com/stagemonitor/stagemonitor/releases]] for the latest version.
+This section uses the [VERSION] placeholder to refer to the latest version. Check [[https://github.com/stagemonitor/stagemonitor/releases]] for the latest version.
 
 ### Gradle
 ```
 dependencies {
 	...
-	compile 'org.stagemonitor:stagemonitor-web:<VERSION>'
+	compile 'org.stagemonitor:stagemonitor-web:[VERSION]'
 	...
 }
 ```
@@ -31,11 +31,11 @@ dependencies {
 If you are not using maven or gradle, you have to build stagemonitor manually to get all transitive dependencies.
   - clone this repo `git clone https://github.com/stagemonitor/stagemonitor.git`
   - `cd stagemonitor`
-  - check out the release latest tag `git checkout <VERSION>`
+  - check out the release latest tag `git checkout [VERSION]`
   - execute `./gradlew copyToLib` (Linux) `gradlew.bat copyToLib` (Windows)
-  - stagemonitor-web-[version].jar is in `stagemonitor-web/build/libs/lib`
-  - all transitive dependencies for stagemonitor-web are in `stagemonitor-web/build/libs/lib`
-  - include those libs into your project
+  - include the following jars into your project (for example `WEB-INF/lib`)
+    - `stagemonitor-web-[version].jar`, which is in `stagemonitor-web/build/libs/lib`
+    - all transitive dependencies for stagemonitor-web, which are in `stagemonitor-web/build/libs/lib`
 
 ### Stagemonitor for Spring
 If you are using Spring-MVC, use the dependency `compile 'org.stagemonitor:stagemonitor-spring-mvc:<version>'`. The advantage is, that all URLs that end at the same Spring MVC controller method are grouped together and are given a descriptive name that derives from the method name. Example:
