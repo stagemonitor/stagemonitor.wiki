@@ -1,6 +1,6 @@
 # Dependencies
 ## stagemonitor
-Since Version `0.9.1`, stagemonitor is available from maven-central.
+Check [[https://github.com/stagemonitor/stagemonitor/releases]] for the latest version.
 
 ### Gradle
 ```
@@ -35,8 +35,6 @@ dependencies {
   - stagemonitor-web-[version].jar is in `stagemonitor-web/build/libs/lib`
   - all transitive dependencies for stagemonitor-web are in `stagemonitor-web/build/libs/lib`
   - include those libs into your project
-
-Check [[https://github.com/stagemonitor/mvn-repo/tree/master/org/stagemonitor/stagemonitor-core]] for the latest version.
 
 If you are using Spring-MVC, use the dependency `compile 'org.stagemonitor:stagemonitor-spring-mvc:<version>'`. The advantage is, that all URLs that end at the same Spring MVC controller method are grouped together and are given a descriptive name that derives from the method name. Example:
 
