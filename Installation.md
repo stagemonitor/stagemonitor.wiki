@@ -11,6 +11,7 @@
  * Optional (to activate the call tree profiler)
    * [Download AspectJ weaver](http://search.maven.org/remotecontent?filepath=org/aspectj/aspectjweaver/1.8.2/aspectjweaver-1.8.2.jar)
    * Add [`-javaagent:/path/to/aspectjweaver-<version>.jar`](https://github.com/stagemonitor/stagemonitor/wiki/Step-2%3A-Log-Only-Monitoring-In-Browser-Widget#set--javaagent-jvm-option) JVM Option flag to `tomcat-dir/bin/setenv.sh`
+ * Start Tomcat `tomcat-dir/bin/startup.sh` (Unix) `tomcat-dir\bin\startup.bat` (Windows)
  * Take a look around in PetClinic at `http://localhost:8080/petclinic`
 
 ## Explore the Dashboards
