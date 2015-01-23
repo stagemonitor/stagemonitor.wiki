@@ -28,14 +28,16 @@ dependencies {
 ```
 
 ### No dependency management
+If you are not using maven or gradle, you have to build stagemonitor manually to get all transitive dependencies.
   - clone this repo `git clone https://github.com/stagemonitor/stagemonitor.git`
   - `cd stagemonitor`
-  - check out the release tag `git checkout 0.9.0`
+  - check out the release latest tag `git checkout <VERSION>`
   - execute `./gradlew copyToLib` (Linux) `gradlew.bat copyToLib` (Windows)
   - stagemonitor-web-[version].jar is in `stagemonitor-web/build/libs/lib`
   - all transitive dependencies for stagemonitor-web are in `stagemonitor-web/build/libs/lib`
   - include those libs into your project
 
+### Stagemonitor for Spring
 If you are using Spring-MVC, use the dependency `compile 'org.stagemonitor:stagemonitor-spring-mvc:<version>'`. The advantage is, that all URLs that end at the same Spring MVC controller method are grouped together and are given a descriptive name that derives from the method name. Example:
 
 ![gouped requests](https://cloud.githubusercontent.com/assets/2163464/2986962/5686534c-dc49-11e3-95c8-47198bb6411c.png)
