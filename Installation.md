@@ -1,7 +1,7 @@
 # Quick Start with Demo Application
 ## Set up environment with docker
  * [Install docker](https://docs.docker.com/)
- * Follow the getting started instructions of the [stagemonitor docker image](https://github.com/stagemonitor/stagemonitor-docker#getting-started)
+ * Follow the getting started instructions of the [stagemonitor docker image](https://github.com/stagemonitor/stagemonitor-docker#getting-started-with-dockerhub)
 
 ## Set up Spring PetClinic 
  * Download [Apache Tomcat 7](http://tomcat.apache.org/download-70.cgi)
