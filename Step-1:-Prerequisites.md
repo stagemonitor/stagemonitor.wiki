@@ -31,7 +31,7 @@ dependencies {
 If you are not using maven or gradle, you have to build stagemonitor manually to get all transitive dependencies.
   - clone this repo `git clone https://github.com/stagemonitor/stagemonitor.git`
   - `cd stagemonitor`
-  - check out the release latest tag `git checkout [VERSION]`
+  - check out the latest release tag `git checkout [VERSION]`
   - execute `./gradlew copyToLib` (Linux) `gradlew.bat copyToLib` (Windows)
   - include the following jars into your project (for example `WEB-INF/lib`)
     - `stagemonitor-web-[version].jar`, which is in `stagemonitor-web/build/libs/lib`
