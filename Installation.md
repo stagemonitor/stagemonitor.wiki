@@ -19,7 +19,7 @@
  * Go to `http://localhost:8888/grafana/`* for the metric dashboards ([screenshot](https://github.com/stagemonitor/stagemonitor#http-request-metrics))
   * Due to a bug in grafana, you have to activate the filters manually as explained [here](https://github.com/stagemonitor/stagemonitor/wiki/Dashboards#filtering) for the dashboards to work.
 
- * if you are using boot2docker, you might have to replace localhost with `192.168.59.103`
+ `*` if you are using boot2docker, you might have to replace localhost with `192.168.59.103`
 
 # Set up stagemonitor with your own Application
 You can also view the commits of the example integration of stagemonitor into the demo application Spring PetClinic: https://github.com/stagemonitor/spring-petclinic/commits/master
