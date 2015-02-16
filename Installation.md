@@ -1,3 +1,6 @@
+# Live Demo
+If you just want to play with the in browser widget you can visit http://stagemonitor-demo.isys-software.de. Currently, there is no live demo for the Kibana and Grafana dashboards.
+
 # Quick Start with Demo Application
 ## Set up environment with docker
  * [Install docker](https://docs.docker.com/)
