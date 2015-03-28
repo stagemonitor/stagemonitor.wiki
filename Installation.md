@@ -7,15 +7,7 @@ If you just want to play with the in browser widget you can visit http://stagemo
  * Follow the getting started instructions of the [stagemonitor docker image](https://github.com/stagemonitor/stagemonitor-docker#getting-started-with-dockerhub)
 
 ## Set up Spring PetClinic 
- * Download [Apache Tomcat 7](http://tomcat.apache.org/download-70.cgi)
- * Get petclinic `git clone https://github.com/stagemonitor/spring-petclinic`
- * Build war by executing `cd spring-petclinic; mvn package`
- * Copy `target/petclinic.war` to `tomcat-dir/webapps/`
- * Optional (to activate the call tree profiler)
-   * [Download AspectJ weaver](http://search.maven.org/remotecontent?filepath=org/aspectj/aspectjweaver/1.8.2/aspectjweaver-1.8.2.jar)
-   * Add [`-javaagent:/path/to/aspectjweaver-<version>.jar`](https://github.com/stagemonitor/stagemonitor/wiki/Step-2%3A-Log-Only-Monitoring-In-Browser-Widget#set--javaagent-jvm-option) JVM Option flag to `tomcat-dir/bin/setenv.sh`
- * Start Tomcat `tomcat-dir/bin/startup.sh` (Unix) `tomcat-dir\bin\startup.bat` (Windows)
- * Take a look around in PetClinic at `http://localhost:8080/petclinic`
+Execute the 5 easy commands explained [here](https://github.com/stagemonitor/spring-petclinic#running-petclinic-locally-with-stagemonitor-enabled).
 
 ## Explore the Dashboards
  * Go to `http://localhost:8888/kibana/`* for the Requests and Call Stacks dashboard ([screenshot](https://github.com/stagemonitor/stagemonitor#analyze-requests-and-call-stacks))
