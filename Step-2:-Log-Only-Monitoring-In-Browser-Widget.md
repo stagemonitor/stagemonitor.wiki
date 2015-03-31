@@ -149,7 +149,8 @@ Add this to the bottom of `bin/standalone.conf`:
 set "JAVA_OPTS=%JAVA_OPTS% -javaagent:C:/path/to/aspectjweaver-<version>.jar" 
 ```
 
-If you are using a LogManager exception add this before the `-javaagent` flag.
+### `LogManagerException`
+If you are encountering a LogManager exception add this before the `-javaagent` flag.
 ```
 -Dorg.aspectj.tracing.enabled=false -Dorg.aspectj.tracing.factory=default -Djboss.modules.system.pkgs=org.aspectj
 ```
