@@ -117,13 +117,17 @@ In the tag `<pointcut name="projectPointcut" expression="..."/>` you have to spe
 # Set `-javaagent` JVM option
 The second step is to add a `-javaagent:/path/to/aspectjweaver-<version>.jar` JVM option. The AspectJ weaver version has to match the version of AspectJ used in the particular stagemonitor version you are using. In other words, check the [pom.xml of stagemonitor-core](http://search.maven.org/#search%7Cgav%7C1%7Cg%3A%22org.stagemonitor%22%20AND%20a%3A%22stagemonitor-core%22) for the aspectj version and download the AspectJ weaver with the same version [here](http://search.maven.org/#search%7Cgav%7C1%7Cg%3A%22org.aspectj%22%20AND%20a%3A%22aspectjweaver%22).
 
-If you are using tomcat, you can add the flag in `setenv.sh` like this:
+## Tomcat
+
+### *NIX
+Add this to `setenv.sh`:
 ```
 ...
 CATALINA_OPTS="$CATALINA_OPTS -javaagent:/path/to/aspectjweaver-<version>.jar"
 ...
 ```
 
+### Windows
 If you are on windows, add this to `setenv.bat`:
 ```
 ...
@@ -131,7 +135,26 @@ set CATALINA_OPTS=%CATALINA_OPTS% -javaagent:path\to\aspectjweaver-<version>.jar
 ...
 ```
 
-If you are using JBoss and encounter a Log Manager exception, see [this post](http://stackoverflow.com/questions/10698631/has-anyone-run-aspectj-with-jboss-as-7-1-1-final) at stackoverflow.
+## JBoss EAP 6/7
+
+### *NIX
+Add this to the bottom of `bin/standalone.conf`:
+```
+JAVA_OPTS="$JAVA_OPTS -javaagent:/path/to/aspectjweaver-<version>.jar"
+```
+
+### Windows
+Add this to the bottom of `bin/standalone.conf`:
+```
+set "JAVA_OPTS=%JAVA_OPTS% -javaagent:C:/path/to/aspectjweaver-<version>.jar" 
+```
+
+If you are using a LogManager exception add this before the `-javaagent` flag.
+```
+-Dorg.aspectj.tracing.enabled=false -Dorg.aspectj.tracing.factory=default -Djboss.modules.system.pkgs=org.aspectj
+```
+
+Source: [this post](http://stackoverflow.com/questions/10698631/has-anyone-run-aspectj-with-jboss-as-7-1-1-final)
 
 
 ***
