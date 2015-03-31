@@ -154,7 +154,7 @@ If you are using a LogManager exception add this before the `-javaagent` flag.
 -Dorg.aspectj.tracing.enabled=false -Dorg.aspectj.tracing.factory=default -Djboss.modules.system.pkgs=org.aspectj
 ```
 
-Source: [this post](http://stackoverflow.com/questions/10698631/has-anyone-run-aspectj-with-jboss-as-7-1-1-final)
+Source: [stackoverflow](http://stackoverflow.com/questions/10698631/has-anyone-run-aspectj-with-jboss-as-7-1-1-final)
 
 
 ***
