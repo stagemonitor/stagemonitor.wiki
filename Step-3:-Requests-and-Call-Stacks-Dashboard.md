@@ -1,6 +1,9 @@
-The log based approach is good for getting started, but don't we all love dashboards?
+The in browser widget is good for development, but what if I want to get historical metrics of my clustered application?
 
-Stagemonitor integrates perfectly with [elasticsearch](http://www.elasticsearch.org/) and [Kibana](http://www.elasticsearch.org/overview/kibana/) to search and display request information and call stacks.
+There is no need to parse logs to get information about your requests if you are using stagemonitor, as it integrates
+perfectly with [elasticsearch](http://www.elasticsearch.org/) and [Kibana](http://www.elasticsearch.org/overview/kibana/)
+to search and display request information and call stacks.
+
 ![recentrequests](https://cloud.githubusercontent.com/assets/2163464/3207952/c2e08e16-ee11-11e3-87fe-4eb2f761931c.png)
 
 # Set up with our Docker Image

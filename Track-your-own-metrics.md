@@ -1,9 +1,19 @@
 # Declarative (Annotation-Based)
 
-Stagemonitor supports the annotations defined in [metrics-annotation](https://github.com/dropwizard/metrics/tree/v3.0.2/metrics-annotation/src/main/java/com/codahale/metrics/annotation) by providing appropriate AspectJ Aspects.
+Stagemonitor supports the annotations defined in [metrics-annotation](https://github.com/dropwizard/metrics/tree/v3.0.2/metrics-annotation/src/main/java/com/codahale/metrics/annotation) by instrumenting your code.
 
 ## `@Timed`
 Annotating a method with [@Timed](https://github.com/dropwizard/metrics/blob/master/metrics-annotation/src/main/java/com/codahale/metrics/annotation/Timed.java) will create a timer for that method, that is automatically updated every time, the method is executed.
+
+Stagemonitor also automatically creates timers for the following async call annotations:
+
+```
+org.springframework.scheduling.annotation.Async
+org.springframework.scheduling.annotation.Scheduled
+org.springframework.scheduling.annotation.Schedules
+javax.ejb.Asynchronous
+javax.ejb.Schedule
+```
 
 ## `@Metered`
 Annotating a method with [@Metered](https://github.com/dropwizard/metrics/blob/master/metrics-annotation/src/main/java/com/codahale/metrics/annotation/Metered.java) will create a meter for that method, that will keep track of the execution rate (or throughput) and execution count of the method.
@@ -32,3 +42,8 @@ MetricRegistry registry = StageMonitor.getMetricRegistry();
 ```
 
 Refer to the [metrics documentation](http://metrics.codahale.com/manual/core/) on how to add Gauges, Counters, Histograms, Meters, and Timers.
+
+
+# Display the metrics
+Stagemonitor already contains a preconfigured "Custom Metrics" dashboard that contains all metrics created by the annotations.
+This dashboard can also be customized or you could create a completely custom one.
