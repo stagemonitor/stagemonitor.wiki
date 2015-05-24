@@ -120,7 +120,7 @@ The amount of time between console reports (in seconds). To deactivate console r
 
 Key: `stagemonitor.reporting.interval.console`
 
-Default Value: `60`
+Default Value: `0`
 
 ## Expose MBeans
 
@@ -302,7 +302,7 @@ Whether or not call stacks should be logged.
 
 Key: `stagemonitor.profiler.logCallStacks`
 
-Default Value: `true`
+Default Value: `false`
 
 ## Request trace ttl
 
