@@ -65,6 +65,34 @@ If you want different configuration for different environments, check out the [E
 
 Please do read the [configuration options](https://github.com/stagemonitor/stagemonitor/wiki/Configuration-Options) tagged with `security-relevant` before using stagemonitor in production!
 
+# Spring Boot
+If you are using spring boot and are not creating a war that is deployed on a servlet container, you need to add a little workaround:
+
+ * First, implement the `EmbeddedServletContainerCustomizer` interface
+ * Override the `customize` method as shown below
+
+```
+@SpringBootApplication
+public class Application implements EmbeddedServletContainerCustomizer {
+
+    public static void main(String[] args) throws Exception {
+        SpringApplication.run(SampleWebUiApplication.class, args);
+    }
+
+    @Override
+    public void customize(ConfigurableEmbeddedServletContainer container) {
+        container.addInitializers(new ServletContextInitializer() {
+            @Override
+            public void onStartup(ServletContext servletContext) throws ServletException {
+                new WebPlugin().onStartup(null, servletContext);
+                // uncomment if you are using the alerting plugin
+                // new AlertingPlugin().onStartup(null, servletContext);
+            }
+        });
+    }
+}
+```
+
 ***
 
 Continue with [[Step 2: In Browser Widget]]
