@@ -41,7 +41,7 @@ Use the following snippet to get a reference to the `MetricRegistry`
 MetricRegistry registry = StageMonitor.getMetricRegistry();
 ```
 
-Refer to the [metrics documentation](http://metrics.codahale.com/manual/core/) on how to add Gauges, Counters, Histograms, Meters, and Timers.
+Refer to the [metrics documentation](https://dropwizard.github.io/metrics/3.1.0/manual/core/) on how to add Gauges, Counters, Histograms, Meters, and Timers.
 
 
 # Display the metrics
