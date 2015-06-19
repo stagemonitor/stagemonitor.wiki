@@ -7,6 +7,7 @@
  * [[Next Steps]]
 * How to...
  * [[Track your own metrics]]
+ * [[Write-your-own-Plugin]]
 * [[Alerting]]
 * [[Configuration]]
  * [[Defining Java System Properties]]
