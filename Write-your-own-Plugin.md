@@ -1,0 +1,1 @@
+Check out our [plugin tutorial](https://github.com/stagemonitor/stagemonitor-widget-plugin-tutorial)
