@@ -1,5 +1,16 @@
 # Web Plugin
 
+## Confidential request parameters (regex)
+
+A list of request parameter name patterns that should not be collected.
+A request parameter is either a query string or a application/x-www-form-urlencoded request body (POST form content)
+
+Key: `stagemonitor.requestmonitor.http.requestparams.confidential.regex`
+
+Default Value: `(?i).*pass.*, (?i).*credit.*, (?i).*pwd.*`
+
+Tags: `security-relevant` 
+
 ## Collect HTTP headers
 
 Whether or not HTTP headers should be collected with a call stack.
@@ -24,18 +35,7 @@ A list of (case insensitive) header names that should not be collected.
 
 Key: `stagemonitor.requestmonitor.http.headers.excluded`
 
-Default Value: `cookie, authorization`
-
-Tags: `security-relevant` 
-
-## Confidential request parameters (regex)
-
-A list of request parameter name patterns that should not be collected.
-A request parameter is either a query string or a application/x-www-form-urlencoded request body (POST form content)
-
-Key: `stagemonitor.requestmonitor.http.requestparams.confidential.regex`
-
-Default Value: `(?i).*pass.*, (?i).*credit.*, (?i).*pwd.*`
+Default Value: `cookie, authorization, X-Stagemonitor-Show-Widget`
 
 Tags: `security-relevant` 
 
@@ -46,7 +46,7 @@ Requires Servlet-Api >= 3.0
 
 Key: `stagemonitor.web.widget.enabled`
 
-Default Value: `false`
+Default Value: `true`
 
 ## Group URLs regex
 
@@ -84,7 +84,7 @@ Request paths that should not be monitored. A value of `/aaa` means, that all pa
 
 Key: `stagemonitor.web.paths.excluded`
 
-Default Value: ``
+Default Value: `/VAADIN/, /HEARTBEAT/`
 
 ## Monitor only forwarded requests
 
@@ -93,6 +93,129 @@ Sometimes you only want to monitor forwarded requests, for example if you have a
 Key: `stagemonitor.web.monitorOnlyForwardedRequests`
 
 Default Value: `false`
+
+## Allowed origin
+
+The Access-Control-Allow-Origin header value for the metrics servlet.
+
+Key: `stagemonitor.web.metricsServlet.allowedOrigin`
+
+Default Value: `null`
+
+## The Jsonp callback parameter name
+
+The name of the parameter used to specify the jsonp callback.
+
+Key: `stagemonitor.web.metricsServlet.jsonpParameter`
+
+Default Value: `null`
+
+***
+
+# Spring MVC Plugin
+
+## Monitor only SpringMVC requests
+
+Whether or not requests should be ignored, if they will not be handled by a Spring MVC controller method.
+This is handy, if you are not interested in the performance of serving static files. Setting this to true can also significantly reduce the amount of files (and thus storing space) Graphite will allocate.
+
+Key: `stagemonitor.requestmonitor.spring.monitorOnlySpringMvcRequests`
+
+Default Value: `false`
+
+***
+
+# Request Monitor Plugin
+
+## Number of warmup requests
+
+the minimum number of requests that have to be issued against the application before metrics are collected
+
+Key: `stagemonitor.requestmonitor.noOfWarmupRequests`
+
+Default Value: `0`
+
+## Number of warmup seconds
+
+A timespan in seconds after the start of the server where no metrics are collected.
+
+Key: `stagemonitor.requestmonitor.warmupSeconds`
+
+Default Value: `0`
+
+## Collect request stats
+
+Whether or not metrics about requests (Call Stacks, response times, errors status codes) should be collected.
+
+Key: `stagemonitor.requestmonitor.collectRequestStats`
+
+Default Value: `true`
+
+## Collect CPU time
+
+Whether or not a timer for the cpu time of executions should be created.
+
+Key: `stagemonitor.requestmonitor.cpuTime`
+
+Default Value: `false`
+
+## Activate Profiler
+
+Whether or not the call tree profiler should be active.
+
+Key: `stagemonitor.profiler.active`
+
+Default Value: `true`
+
+## Min execution time (nanos)
+
+Don't show methods that executed faster than this value in the call tree (1 ns = 1,000,000 ms).
+
+Key: `stagemonitor.profiler.minExecutionTimeNanos`
+
+Default Value: `100000`
+
+## Gather call tree every x requests to URL group
+
+Defines after how many requests to a URL group a call tree should be collected.
+
+Key: `stagemonitor.profiler.callStackEveryXRequestsToGroup`
+
+Default Value: `1`
+
+## Log call tree
+
+Whether or not call stacks should be logged.
+
+Key: `stagemonitor.profiler.logCallStacks`
+
+Default Value: `false`
+
+## Request trace ttl
+
+When set, call stacks will be deleted automatically after the specified interval
+In case you do not specify a time unit like d (days), m (minutes), h (hours), ms (milliseconds) or w (weeks), milliseconds is used as default unit.
+
+Key: `stagemonitor.requestmonitor.requestTraceTTL`
+
+Default Value: `1w`
+
+## Collect db time per request group
+
+Whether or not db execution time should be collected per request group
+If set to true, a timer will be created for each request to record the total db time per request.
+
+Key: `stagemonitor.jdbc.collectDbTimePerRequest`
+
+Default Value: `false`
+
+## Business Transaction naming strategy
+
+Defines how to name a business transaction that was detected by a method call. For example a Spring-MVC controller method or a method that is annotated with @MonitorRequests. METHOD_NAME_SPLIT_CAMEL_CASE: Say Hello CLASS_NAME_DOT_METHOD_NAME: HelloController.sayHello CLASS_NAME_HASH_METHOD_NAME: HelloController#sayHello 
+
+Key: `stagemonitor.businessTransaction.namingStrategy`
+
+Default Value: `METHOD_NAME_SPLIT_CAMEL_CASE`
 
 ***
 
@@ -121,6 +244,14 @@ The amount of time between console reports (in seconds). To deactivate console r
 Key: `stagemonitor.reporting.interval.console`
 
 Default Value: `0`
+
+## Metrics aggregation interval
+
+The amount of time between all registered metrics are aggregated for a report on server shutdown that shows aggregated values for all metrics of the measurement session. To deactivate a aggregate report on shutdown, set this to a value below 1.
+
+Key: `stagemonitor.reporting.interval.aggregation`
+
+Default Value: `30`
 
 ## Expose MBeans
 
@@ -164,6 +295,8 @@ Key: `stagemonitor.applicationName`
 
 Default Value: `null`
 
+Tags: `important` 
+
 ## Instance name
 
 The instance name.
@@ -173,6 +306,8 @@ That means that the collection of metrics does not start before the first reques
 Key: `stagemonitor.instanceName`
 
 Default Value: `null`
+
+Tags: `important` 
 
 ## Elasticsearch URL
 
@@ -222,6 +357,38 @@ Key: `stagemonitor.configuration.reload.interval`
 
 Default Value: `60`
 
+## Excluded packages
+
+Exclude packages and their sub-packages from the instrumentation (for example the profiler).
+
+Key: `stagemonitor.instrument.exclude`
+
+Default Value: `antlr, aopalliance, asm, c3p0, ch.qos, com.amazon, com.codahale, com.fasterxml, com.github, com.google, com.maxmind, com.oracle, com.p6spy, com.rome, com.spartial, com.sun, com.thoughtworks, com.vaadin, commons-, dom4j, eclipse, java., javax., junit, net.java, net.sf, net.sourceforge, nz.net, ognl, oracle, org.antlr, org.apache, org.aspectj, org.codehaus, org.eclipse, org.freemarker, org.glassfish, org.groovy, org.hibernate, org.hsqldb, org.jadira, org.javassist, org.jboss, org.jdom, org.joda, org.jsoup, org.json, org.unbescape, org.elasticsearch, org.slf4j, org.springframework, org.stagemonitor, org.thymeleaf, org.yaml, org.wildfly, org.zeroturnaround, org.xml, io.dropwizard, freemarker, javassist, uadetector, p6spy, rome, sun, xerces, xml, xmpp`
+
+## Exclude containing
+
+Exclude classes from the instrumentation (for example from profiling) that contain one of the following strings as part of their class name.
+
+Key: `stagemonitor.instrument.excludeContaining`
+
+Default Value: `$JaxbAccessor, $$, CGLIB, EnhancerBy`
+
+## Included packages
+
+The packages that should be included for instrumentation (for example the profiler). If this property is empty, all packages (except for the excluded ones) are instrumented. You can exclude subpackages of a included package via `stagemonitor.instrument.exclude`.
+
+Key: `stagemonitor.instrument.include`
+
+Default Value: ``
+
+## Attach agent at runtime
+
+Attaches the agent via the Attach API at runtime and retransforms all currently loaded classes.
+
+Key: `stagemonitor.instrument.runtimeAttach`
+
+Default Value: `true`
+
 ***
 
 # JDBC Plugin
@@ -240,87 +407,17 @@ Whether or not the prepared statement placeholders (?) should be replaced with t
 
 Key: `stagemonitor.profiler.jdbc.collectPreparedStatementParameters`
 
-Default Value: `false`
+Default Value: `true`
 
 Tags: `security-relevant` 
 
-***
+## Class name of DataSource implementations
 
-# Request Monitor Plugin
+The class name of all known javax.sql.DataSource implementations. If your favourite implementation is not listed here, just add it to the list.
 
-## Number of warmup requests
+Key: `stagemonitor.instrument.jdbc.dataSource.implementations`
 
-the minimum number of requests that have to be issued against the application before metrics are collected
-
-Key: `stagemonitor.requestmonitor.noOfWarmupRequests`
-
-Default Value: `0`
-
-## Number of warmup seconds
-
-A timespan in seconds after the start of the server where no metrics are collected.
-
-Key: `stagemonitor.requestmonitor.warmupSeconds`
-
-Default Value: `0`
-
-## Collect request stats
-
-Whether or not metrics about requests (Call Stacks, response times, errors status codes) should be collected.
-
-Key: `stagemonitor.requestmonitor.collectRequestStats`
-
-Default Value: `true`
-
-## Collect CPU time
-
-Whether or not a timer for the cpu time of executions should be created.
-
-Key: `stagemonitor.requestmonitor.cpuTime`
-
-Default Value: `false`
-
-## Min execution time (nanos)
-
-The minimal inclusive execution time in nanoseconds of a method to be included in a call stack.
-
-Key: `stagemonitor.profiler.minExecutionTimeNanos`
-
-Default Value: `100000`
-
-## Gather call tree every x requests to URL group
-
-Defines after how many requests to a URL group a call tree should be collected.
-
-Key: `stagemonitor.profiler.callStackEveryXRequestsToGroup`
-
-Default Value: `1`
-
-## Log call tree
-
-Whether or not call stacks should be logged.
-
-Key: `stagemonitor.profiler.logCallStacks`
-
-Default Value: `false`
-
-## Request trace ttl
-
-When set, call stacks will be deleted automatically after the specified interval
-In case you do not specify a time unit like d (days), m (minutes), h (hours), ms (milliseconds) or w (weeks), milliseconds is used as default unit.
-
-Key: `stagemonitor.requestmonitor.requestTraceTTL`
-
-Default Value: `1w`
-
-## Collect db time per request group
-
-Whether or not db execution time should be collected per request group
-If set to true, a timer will be created for each request to record the total db time per request.
-
-Key: `stagemonitor.jdbc.collectDbTimePerRequest`
-
-Default Value: `false`
+Default Value: `org.apache.tomcat.jdbc.pool.DataSource, org.apache.tomcat.dbcp.dbcp.PoolingDataSource, org.apache.commons.dbcp2.PoolingDataSource, org.apache.commons.dbcp.PoolingDataSource, com.mchange.v2.c3p0.PooledDataSource, com.jolbox.bonecp.BoneCPDataSource, snaq.db.DBPoolDataSource, com.zaxxer.hikari.HikariDataSource, org.jboss.jca.adapters.jdbc.WrapperDataSource`
 
 ***
 
@@ -343,3 +440,5 @@ Key: `stagemonitor.ehcache.get.timer`
 Default Value: `true`
 
 ***
+
+
