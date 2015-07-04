@@ -28,14 +28,7 @@ dependencies {
 ```
 
 ### No dependency management
-If you are not using maven or gradle, you have to build stagemonitor manually to get all transitive dependencies.
-  - clone this repo `git clone https://github.com/stagemonitor/stagemonitor.git`
-  - `cd stagemonitor`
-  - check out the latest release tag `git checkout [VERSION]`
-  - execute `./gradlew copyToLib` (Linux) `gradlew.bat copyToLib` (Windows)
-  - include the following jars into your project (for example `WEB-INF/lib`)
-    - `stagemonitor-web-[version].jar`, which is in `stagemonitor-web/build/libs/lib`
-    - all transitive dependencies for stagemonitor-web, which are in `stagemonitor-web/build/libs/lib`
+If you are not using maven or gradle, this project helps you to get all necessary dependencies: https://github.com/felixbarny/stagemonitor-get-all-libs
 
 ## slf4j binding
 Also make sure, that you have the appropriate [slf4j binding](http://search.maven.org/#search%7Cga%7C1%7Cg%3A%22org.slf4j%22) in your classpath. For example, if you are using `log4j 1.2` for your logging, check if you have [`slf4j-log4j12`](http://search.maven.org/#artifactdetails%7Corg.slf4j%7Cslf4j-log4j12%7C1.7.7%7Cjar) in your classpath. Otherwise you won't be able to see logs from stagemonitor. 
