@@ -8,6 +8,7 @@
 * How to...
  * [[Track your own metrics]]
  * [[Write your own Plugin]]
+ * [[Collect Operating System Metrics ]]
 * [[Alerting]]
 * [[Configuration]]
  * [[Defining Java System Properties]]
