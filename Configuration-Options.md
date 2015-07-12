@@ -125,6 +125,19 @@ Default Value: `false`
 
 ***
 
+# Resteasy Plugin
+
+## Monitor only Resteasy reqeusts
+
+Whether or not requests should be ignored, if they will not be handled by a Resteasy resource method.
+This is handy, if you are not interested in the performance of serving static files. Setting this to true can also significantly reduce the amount of files (and thus storing space) Graphite will allocate.
+
+Key: `stagemonitor.requestmonitor.resteasy.monitorOnlyResteasyRequests`
+
+Default Value: `false`
+
+***
+
 # Request Monitor Plugin
 
 ## Number of warmup requests
@@ -371,7 +384,7 @@ Exclude classes from the instrumentation (for example from profiling) that conta
 
 Key: `stagemonitor.instrument.excludeContaining`
 
-Default Value: `$JaxbAccessor, $$, CGLIB, EnhancerBy`
+Default Value: `$JaxbAccessor, $$, CGLIB, EnhancerBy, $Proxy`
 
 ## Included packages
 
@@ -388,6 +401,14 @@ Attaches the agent via the Attach API at runtime and retransforms all currently 
 Key: `stagemonitor.instrument.runtimeAttach`
 
 Default Value: `true`
+
+## Excluded Instrumenters
+
+A list of the simple class names of StagemonitorJavassistInstrumenters that should not be applied
+
+Key: `stagemonitor.instrument.excludedInstrumenter`
+
+Default Value: ``
 
 ***
 
@@ -417,7 +438,7 @@ The class name of all known javax.sql.DataSource implementations. If your favour
 
 Key: `stagemonitor.instrument.jdbc.dataSource.implementations`
 
-Default Value: `org.apache.tomcat.jdbc.pool.DataSource, org.apache.tomcat.dbcp.dbcp.PoolingDataSource, org.apache.commons.dbcp2.PoolingDataSource, org.apache.commons.dbcp.PoolingDataSource, com.mchange.v2.c3p0.PooledDataSource, com.jolbox.bonecp.BoneCPDataSource, snaq.db.DBPoolDataSource, com.zaxxer.hikari.HikariDataSource, org.jboss.jca.adapters.jdbc.WrapperDataSource`
+Default Value: `org.apache.tomcat.jdbc.pool.DataSource, org.apache.tomcat.dbcp.dbcp.PoolingDataSource, org.apache.commons.dbcp2.PoolingDataSource, org.apache.commons.dbcp.PoolingDataSource, com.mchange.v2.c3p0.AbstractPoolBackedDataSource, com.mchange.v2.c3p0.PoolBackedDataSource, com.mchange.v2.c3p0.ComboPooledDataSource, com.jolbox.bonecp.BoneCPDataSource, snaq.db.DBPoolDataSource, com.zaxxer.hikari.HikariDataSource, org.jboss.jca.adapters.jdbc.WrapperDataSource`
 
 ***
 
@@ -440,5 +461,4 @@ Key: `stagemonitor.ehcache.get.timer`
 Default Value: `true`
 
 ***
-
 
