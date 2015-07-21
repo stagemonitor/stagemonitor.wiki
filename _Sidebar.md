@@ -9,6 +9,7 @@
  * [[Track your own metrics]]
  * [[Write your own Plugin]]
  * [[Collect Operating System Metrics ]]
+ * [[Integrate stagemonitor into non servlet based applications]]
 * [[Alerting]]
 * [[Configuration]]
  * [[Defining Java System Properties]]
