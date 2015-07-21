@@ -69,6 +69,7 @@ If you are using spring boot and are not creating a war that is deployed on a se
 public class Application implements EmbeddedServletContainerCustomizer {
 
     public static void main(String[] args) throws Exception {
+        Stagemonitor.init();
         SpringApplication.run(SampleWebUiApplication.class, args);
     }
 
