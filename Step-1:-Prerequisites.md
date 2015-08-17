@@ -66,23 +66,24 @@ If you are using spring boot and are not creating a war that is deployed on a se
 
 ```
 @SpringBootApplication
-public class Application implements EmbeddedServletContainerCustomizer {
+public class Application {
 
     public static void main(String[] args) throws Exception {
         Stagemonitor.init();
-        SpringApplication.run(SampleWebUiApplication.class, args);
+        SpringApplication.run(Application.class, args);
     }
 
-    @Override
-    public void customize(ConfigurableEmbeddedServletContainer container) {
-        container.addInitializers(new ServletContextInitializer() {
-            @Override
-            public void onStartup(ServletContext servletContext) throws ServletException {
-                new WebPlugin().onStartup(null, servletContext);
-                // uncomment if you are using the alerting plugin
-                // new AlertingPlugin().onStartup(null, servletContext);
-            }
-        });
+    @Component
+    public static class StagemonitorEnabler implements EmbeddedServletContainerCustomizer {
+        @Override
+        public void customize(ConfigurableEmbeddedServletContainer container) {
+            container.addInitializers(new ServletContextInitializer() {
+                @Override
+                public void onStartup(ServletContext servletContext) throws ServletException {
+                    new WebPlugin().onStartup(null, servletContext);
+                }
+            });
+        }
     }
 }
 ```
