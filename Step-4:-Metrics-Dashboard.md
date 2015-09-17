@@ -1,4 +1,4 @@
-To get more shiny dashboards and graphs, we first have to install the timeseries database [Graphite](http://graphite.readthedocs.org/en/latest/install.html) and the Graphite dashboard [Grafana](http://grafana.org/docs/).
+To get more shiny dashboards and graphs, we first have to install the timeseries database [Graphite](http://graphite.readthedocs.org/en/latest/install.html) and the Graphite dashboard [Grafana](http://grafana.org/docs/). Currently only Grafana 1 is supported (support for Grafana 2 is in progress).
 
 # Install Graphite and Grafana
 
