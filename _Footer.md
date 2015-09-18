@@ -1,1 +1,1 @@
-Copyright (c) 2014 iSYS Software GmbH
+Copyright (c) 2015 iSYS Software GmbH
