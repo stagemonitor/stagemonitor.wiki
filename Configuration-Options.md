@@ -182,7 +182,7 @@ Default Value: `true`
 
 ## Min execution time (nanos)
 
-Don't show methods that executed faster than this value in the call tree (1 ns = 1,000,000 ms).
+Don't show methods that executed faster than this value in the call tree (1 ms = 1,000,000 ns).
 
 Key: `stagemonitor.profiler.minExecutionTimeNanos`
 
