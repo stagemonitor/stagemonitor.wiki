@@ -1,3 +1,8 @@
+# Configuration Options
+
+You can configure all those options in your properties file, but you can also configure them using environment variables.
+To use environment variables, replace all dots in the configuration option with underscores and uppercase the option, so `stagemonitor.instanceName` becomes `STAGEMONITOR_INSTANCENAME`
+
 # Web Plugin
 
 ## Confidential request parameters (regex)
@@ -461,4 +466,3 @@ Key: `stagemonitor.ehcache.get.timer`
 Default Value: `true`
 
 ***
-
