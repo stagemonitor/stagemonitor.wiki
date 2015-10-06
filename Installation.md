@@ -7,7 +7,7 @@ If you just want to play with the in browser widget you can visit http://stagemo
  * Follow the getting started instructions of the [stagemonitor docker image](https://github.com/stagemonitor/stagemonitor-docker#getting-started-with-dockerhub)
 
 ## Set up Spring PetClinic 
-Execute the 5 easy commands explained [here](https://github.com/stagemonitor/spring-petclinic#running-petclinic-locally-with-stagemonitor-enabled).
+Execute the 3 easy commands explained [here](https://github.com/stagemonitor/spring-petclinic#running-petclinic-locally-with-stagemonitor-enabled).
 
 ## Explore the Dashboards
  * Go to `http://localhost:8888/kibana/`* for the Requests and Call Stacks dashboard ([screenshot](https://github.com/stagemonitor/stagemonitor#analyze-requests-and-call-stacks))
