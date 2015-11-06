@@ -2,6 +2,23 @@ You can use the interactive Requests and Call Stacks Dashboard to search and ana
 
 To enlarge the pictures on this page, right-click on them and select 'Open pricture in new tab' (Chrome) or 'View image' (Firefox).
 
+# Versions 0.19.0 onwards
+To open the Request Analysis dashboard, click on Dashboard - Load Saved Dashboard and select Request Analysis
+<img width="360" alt="Open Request Analysis Dashboard" src="https://cloud.githubusercontent.com/assets/2163464/10999483/803869b2-849c-11e5-90c9-47255f02672f.png">
+
+This is what you get:
+![request analysis kibana](https://cloud.githubusercontent.com/assets/2163464/11000557/c5ad8df0-84a2-11e5-9029-679ae9943448.png)
+
+Klick on the Graphs to apply filters. Filters can be pinned so they are still active if you select a different dashboard or if you select the Discover tab.
+
+To inspect request traces, go to the Discover tab and select the 'Request Analysis' saved search. Here you can see details for particular requests you are interested in. If you have pinned the filters from the Request Analysis dashboard only those requests are shown which match the criteria.
+![request trace kibana](https://cloud.githubusercontent.com/assets/2163464/11000061/d8db8150-849f-11e5-911d-069619c65447.png)
+
+
+---
+
+# Versions before 0.19.0
+
 # Overview
 This is a full screenshot of the Dashboard. After that, each part of the dashboard is explained in detail.
 ![kibana 3 recent requests_2](https://cloud.githubusercontent.com/assets/2163464/3197742/363606e8-ed4f-11e3-822f-54d17ae614e8.png)
