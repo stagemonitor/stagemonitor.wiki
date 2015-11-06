@@ -4,18 +4,85 @@ There is no need to parse logs to get information about your requests if you are
 perfectly with [elasticsearch](http://www.elasticsearch.org/) and [Kibana](http://www.elasticsearch.org/overview/kibana/)
 to search and display request information and call stacks.
 
+# Versions 0.19.0 onwards
+Version 0.19.0+ brings support for Kibana 4. Kibana 3 is still supported, but deprecated.
+
+## Install Elasticsearch and Kibana
+### Set up manually
+* Install [Elasticsearch](https://www.elastic.co/downloads/elasticsearch)
+* Install [Kibana](https://www.elastic.co/downloads/kibana)
+
+### Set up with Docker Compose
+* Install [Docker](https://docs.docker.com/engine/installation/)
+* Install [docker-compose](https://docs.docker.com/compose/install/)
+
+Create `docker-compose.yml`:
+
+```
+elasticsearch:
+  image: elasticsearch:2.0.0
+  name: elasticsearch
+  ports:
+   - "9200:9200"
+  volumes:
+   - /mnt/sda1/docker/elasticsearch:/usr/share/elasticsearch/data # adjust the path before the colon to some local directory
+  command: elasticsearch
+    --network.host _non_loopback_
+    --node.name stagemonitor-node
+    --http.cors.enabled true
+kibana:
+  image: kibana:4.2.0
+  name: kibana
+  ports:
+   - "5601:5601"
+  links:
+   - elasticsearch:elasticsearch
+```
+
+## Stagemonitor configuration
+Add the following line in `stagemonitor.properties`:
+```
+stagemonitor.elasticsearch.url = {elasticsearch url}
+```
+
+The following table shows some examples for the {elasticsearch url}:
+
+| Type of Elasticsearch installation    | Elasticsearch URL         |
+|---------------------------------------|---------------------------|
+| local installation of elasticsearch   | [http://localhost:9200](http://localhost:9200) |
+| docker-compose on local linux machine | [http://localhost:9200](http://localhost:9200) |
+| docker-compose with docker toolbox    | http://192.168.99.100:9200|
+
+## Using the Kibana Dashboard
+Restart your monitored server and you should be able to open the automatically added 'Request Analysis' dashboard in Kibana.
+
+| Type of Kibana installation           | Kibana URL                |
+|---------------------------------------|---------------------------|
+| local installation of Kibana          | [http://localhost:5601](http://localhost:5601) |
+| docker-compose on local linux machine | [http://localhost:5601](http://localhost:5601) |
+| docker-compose with docker toolbox    | http://192.168.99.100:5601|
+
+After the first start, you are asked to configure the default index pattern for Kibana. You don't have to change the default index if you have already configured it.
+
+<img width="755" alt="default index pattern" src="https://cloud.githubusercontent.com/assets/2163464/10999563/11a1416c-849d-11e5-87a3-e4be9e71838a.png">
+
+See [[Request and Call Stack Dashboard]] for how to open and use the Dashboard.
+
+---
+
+# Versions pre 0.19.0
 ![recentrequests](https://cloud.githubusercontent.com/assets/2163464/3207952/c2e08e16-ee11-11e3-87fe-4eb2f761931c.png)
 
-# Set up with our Docker Image
+## Set up with our Docker Image
 We have a docker image to get you started much quicker. The image automatically sets up the environment required for stagemonitor. That includes Graphite, Grafana, elasticsearch and Kibana. A [docker](http://docs.docker.io/) image is something like a VM, only much more lightweight and fast.
 
  * [Install docker](https://docs.docker.com/)
  * Follow the getting started instructions of the [stagemonitor docker image](https://github.com/stagemonitor/stagemonitor-docker#getting-started)
 
-# Set up manually
+## Set up manually
 At first, you have to download and setup [elasticsearch](http://www.elasticsearch.org/overview/elkdownloads/) and [Kibana](http://www.elasticsearch.org/overview/kibana/installation/). Currently only Kibana 3 is supported (support for Kibana 4 is in progress). For Kibana you'll need a webserver. The quick and dirty way is to copy the Kibana files to `<elasticsearch dir>/plugins/kibana/_site`. That way you can access Kibana under `http://localhost:9200/_plugin/kibana` if you have started elasticsearch.
 
-# Configuration
+## Configuration
 Add the following line in `stagemonitor.properties`:
 ```
 stagemonitor.elasticsearch.url = {elasticsearch url}
