@@ -20,7 +20,7 @@ Execute the 3 easy commands explained [here](https://github.com/stagemonitor/spr
 You can also view the commits of the example integration of stagemonitor into the demo application Spring PetClinic: https://github.com/stagemonitor/spring-petclinic/commits/master
 
  * [Step 1: Prerequisites](https://github.com/stagemonitor/stagemonitor/wiki/Step-1:-Prerequisites)
- * [Step 2: Log Only Monitoring/In Browser Widget](https://github.com/stagemonitor/stagemonitor/wiki/Step-2%3A-Log-Only-Monitoring-In-Browser-Widget)
+ * [Step 2: Log Only Monitoring/In Browser Widget](https://github.com/stagemonitor/stagemonitor/wiki/Step-2%3A-In-Browser-Widget)
  * [Step 3: Requests and Call Stacks Dashboard](https://github.com/stagemonitor/stagemonitor/wiki/Step-3:-Requests-and-Call-Stacks-Dashboard)
  * [Step 4: Metrics Dashboard](https://github.com/stagemonitor/stagemonitor/wiki/Step-4:-Metrics-Dashboard)
  * [Next Steps](Next-Steps)
