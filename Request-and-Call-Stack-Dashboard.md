@@ -4,6 +4,7 @@ To enlarge the pictures on this page, right-click on them and select 'Open prict
 
 # Versions 0.19.0 onwards
 To open the Request Analysis dashboard, click on Dashboard - Load Saved Dashboard and select Request Analysis
+
 <img width="360" alt="Open Request Analysis Dashboard" src="https://cloud.githubusercontent.com/assets/2163464/10999483/803869b2-849c-11e5-90c9-47255f02672f.png">
 
 This is what you get:
