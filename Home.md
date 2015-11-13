@@ -5,20 +5,20 @@ To get started with stagemonitor, check out the [installation](https://github.co
 
 ## Architecture
 ```
-+-----------------+      +-------------+     +---------------------------+
+,-----------------.      ,-------------.     ,---------------------------.
 |Your application |      |Elasticsearch|     | Kibana/Grafana            |
 |                 |      |             |     |                           |
 |                 |      |             |     | The Kibana and Grafana    |
-| +-------------+ |      |             |     | dashboards visualize      |
-| |stagemonitor +-------->             <-----+ metrics and let you       |
-| +-----+-------+ |  |   |             |     | analyze captured requests |
-+-------|---------+  |   +-------------+     +---------------------------+
+| ,-------------. |      |             |     | dashboards visualize      |
+| |stagemonitor |-------->             <-----| metrics and let you       |
+| '-----+-------' |  |   |             |     | analyze captured requests |
+`-------|---------'  |   `-------------'     `---------------------------'
         |            |
         |      Stagemonitor sends metrics and details
         |      about requests (request traces)
         |      to Elasticsearch
         |
-+-------v-----------+
+,-------v-----------.
 | In browser widget |
 |                   |
 | Lets you analyze  |
@@ -27,5 +27,5 @@ To get started with stagemonitor, check out the [installation](https://github.co
 | browser without   |
 | installing a      |
 | backend           |
-+-------------------+
+`-------------------'
 ```
