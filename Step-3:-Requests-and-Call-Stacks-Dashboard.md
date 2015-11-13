@@ -69,7 +69,7 @@ After the first start, you are asked to configure the default index pattern for 
 See [[Request and Call Stack Dashboard]] for how to open and use the Dashboard.
 
 ## Customizing the Dashboards
-If you want to customize a dashboard or a visualization, please save it under a different name.
+If you want to customize a dashboard or a visualization, please save it under a different name. Otherwise stagemonitor cant't replace the dashboards with updated and improved versions.
 
 ---
 
