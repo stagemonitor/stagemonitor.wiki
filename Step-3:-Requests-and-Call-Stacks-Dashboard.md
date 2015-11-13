@@ -68,6 +68,9 @@ After the first start, you are asked to configure the default index pattern for 
 
 See [[Request and Call Stack Dashboard]] for how to open and use the Dashboard.
 
+## Customizing the Dashboards
+If you want to customize a dashboard or a visualization, please save it under a different name.
+
 ---
 
 # Versions pre 0.19.0
