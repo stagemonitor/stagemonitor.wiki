@@ -2,7 +2,7 @@
 As you have already installed Elasticsearch and Kibana, there is nothing more you have to install to get started with the metics dashboards. 
 
 ## Customizing the Kibana Dashboards
-If you want to customize a dashboard or a visualization, please save it under a different name. Otherwise stagemonitor cant't replace the dashboards with updated and improved versions.
+If you want to customize a dashboard or a visualization, please save it under a different name. Otherwise stagemonitor can't replace the dashboards with updated and improved versions.
 
 ## Configuration
 The only thing you have to do is to set the reporting interval, i.e. how often you want to send metrics to Elasticsearch. This greatly influences the disk space needed to store the metrics. It's hard to exactly estimate how much space will be consumed as this depends on your application, but a rough approximation is 500MB/week if you report every 60 seconds. The config key is `stagemonitor.reporting.interval.elasticsearch`.
