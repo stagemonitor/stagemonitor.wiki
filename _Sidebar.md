@@ -5,12 +5,14 @@
  * [[Step 3: Requests and Call Stacks Dashboard]]
  * [[Step 4: Metrics Dashboard]]
  * [[Next Steps]]
+* Use alternative Time Series Databases
+ * [[InfluxDB]]
+ * [[Graphite]]
 * How to...
  * [[Track your own metrics]]
  * [[Write your own Plugin]]
  * [[Collect Operating System Metrics ]]
  * [[Integrate stagemonitor into non servlet based applications]]
- * [[Use InfluxDB]]
 * [[Alerting]]
 * [[Configuration]]
  * [[Defining Java System Properties]]
