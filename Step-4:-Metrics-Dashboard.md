@@ -14,40 +14,14 @@ Stagemonitor also comes with a set of [Grafana](www.grafana.org) dashboards. The
 * [Create an API token](http://docs.grafana.org/reference/http_api/#create-api-token) which has admin privileges. Stagemonitor needs this key in order to automatically configure the Datasource and to populate the dashboards for you. Set the Token with the configuration key `stagemonitor.grafana.apiKey`.
 * Tell stagemonitor where your Grafana installation is running (set the `stagemonitor.grafana.url` configuration key)
 
+## Why should I use Elasticsearch as a time series datasource?
+One big advantage is that stagemonitor already uses Elasticsearch to store request traces, so you only have to install and operate one database. ES simple to install, scaleable, runs everywhere (even on a Raspberry Pi) and supports arbitrary strings as the metric name. No need to work around Graphite's limitations with something like this: `GET /index.html` -> `GET_|index:html`! If you want more details about ES as a TSDB I suggest reading the blog I wrote for Elastic: https://www.elastic.co/blog/elasticsearch-as-a-time-series-data-store
+
 ---
 
 # Versions pre 0.19.0
 
-To get more shiny dashboards and graphs, we first have to install the timeseries database [Graphite](http://graphite.readthedocs.org/en/latest/install.html) and the Graphite dashboard [Grafana](http://grafana.org/docs/). Only Grafana 1 is supported for versions < 0.19.0.
-
-## Install Graphite and Grafana
-
-### Set up with stagemonitor-docker
-The [stagemonitor-docker image](https://github.com/stagemonitor/stagemonitor-docker) already includes an installation of graphite. So if you already have the image running, there is nothing more to do.
-
-### Manual setup
-If you are not using the [stagemonitor-docker image](https://github.com/stagemonitor/stagemonitor-docker), you have to install the timeseries database [Graphite](http://graphite.readthedocs.org/en/latest/install.html) and the Graphite dashboard [Grafana](http://grafana.org/docs/) at first. For Grafana you can use the same trick as with Kibana and place its contents under `<elasticsearch dir>/plugins/grafana/_site` to be able to access it under `http://localhost:9200/_plugin/grafana`.
-
-## Configuration
-After that, add the graphite hostname to `stagemonitor.properties` (just the host name, not prefixed with http://).
-```
-stagemonitor.reporting.graphite.hostName={graphite hostname}
-```
-
-The following table shows some examples for {graphite hostname}:
-
-| type of graphite installation | graphite hostname |
-|------------------------------------|-------------------|
-| stagemonitor-docker on boot2docker | 192.168.59.103 |
-| stagemonitor-docker on local linux machine | localhost |
-| custom installation | graphite.example.com |
-
-## Open Dashboards
-You should now be able to open the preconfigured dashboards (via the folder symbol in the upper right corner) in Kibana, for example the Request Dashboard:
-![request dashboard](https://cloud.githubusercontent.com/assets/2163464/3200110/1cf14602-ed77-11e3-8f6b-67251b8b53a2.PNG)
-
-If you open the dashboards for the first time, you have to activate the filters manually as explained [here](https://github.com/stagemonitor/stagemonitor/wiki/Dashboards#filtering) for the dashboards to work due to a bug in grafana.
-
+See [[Graphite]]
 
 ***
 
