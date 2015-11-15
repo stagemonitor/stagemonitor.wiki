@@ -7,17 +7,16 @@ To get started with stagemonitor, check out the [installation](https://github.co
 ```
 ,-----------------.      ,-------------.     ,---------------------------.
 |Your application |      |Elasticsearch|     | Kibana/Grafana            |
-|                 |      |             |     |                           |
-|                 |      |             |     | The Kibana and Grafana    |
-| ,-------------. |      |             |     | dashboards visualize      |
+|                 |      |(or Graphite/|     | The Kibana and Grafana    |
+| ,-------------. |      | InfluxDB)   |     | dashboards visualize      |
 | |stagemonitor |-------->             <-----| metrics and let you       |
 | '-----+-------' |  |   |             |     | analyze captured requests |
 `-------|---------'  |   `-------------'     `---------------------------'
         |            |
         |      Stagemonitor sends metrics and details
         |      about requests (request traces)
-        |      to Elasticsearch
-        |
+        |      to Elasticsearch. Metrics can optionally
+        |      be sent to Graphite or InfluxDB.
 ,-------v-----------.
 | In browser widget |
 |                   |
