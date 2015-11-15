@@ -5,7 +5,8 @@
  * [[Step 3: Requests and Call Stacks Dashboard]]
  * [[Step 4: Metrics Dashboard]]
  * [[Next Steps]]
-* Use alternative Time Series Databases
+* Time Series Database Support
+ * [[Elasticsearch]]
  * [[InfluxDB]]
  * [[Graphite]]
 * How to...
