@@ -21,7 +21,6 @@ Create `docker-compose.yml`:
 ```
 elasticsearch:
   image: elasticsearch:2.0.0
-  name: elasticsearch
   ports:
    - "9200:9200"
   volumes:
@@ -32,7 +31,6 @@ elasticsearch:
     --http.cors.enabled true
 kibana:
   image: kibana:4.2.0
-  name: kibana
   ports:
    - "5601:5601"
   links:
