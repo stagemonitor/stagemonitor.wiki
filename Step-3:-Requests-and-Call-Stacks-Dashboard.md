@@ -44,6 +44,10 @@ kibana:
    - "5601:5601"
   links:
    - elasticsearch:elasticsearch
+  log_driver: "json-file"
+  log_opt:
+    max-size: "10m"
+    max-file: "20"
 ```
 
 ## Stagemonitor configuration
