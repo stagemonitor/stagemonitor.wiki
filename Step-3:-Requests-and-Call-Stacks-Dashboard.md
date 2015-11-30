@@ -18,17 +18,26 @@ Version 0.19.0+ brings support for Kibana 4. Kibana 3 is still supported, but de
 
 Create `docker-compose.yml`:
 
-```
+```yaml
 elasticsearch:
   image: elasticsearch:2.0.0
   ports:
    - "9200:9200"
+   - "9300:9300"
   volumes:
-   - /mnt/sda1/docker/elasticsearch:/usr/share/elasticsearch/data # adjust the path before the colon to some local directory
+   - /var/data/docker/elasticsearch:/usr/share/elasticsearch/data # adjust the path before the colon to some local directory  
+environment:
+    - ES_HEAP_SIZE=6g # adjust heap size, should be half of your nodes RAM (max 30g)
   command: elasticsearch
-    --network.host _non_loopback_
-    --node.name stagemonitor-node
-    --http.cors.enabled true
+    --cluster.name monitoring-cluster
+    --node.box_type hot # hot for your beefy nodes with SSDs which hold the new indices, cold for historical nodes
+    --index.number_of_replicas 0 # increase if you want backups (needs more disk space)
+    --network.publish_host <ip of docker host> # optional if you only have one Elasticsearch node
+    --network.bind_host _non_loopback:ipv4_
+    --discovery.zen.ping.unicast.hosts <ip of other es hosts> # optional if you only have one Elasticsearch node
+    --node.name es-monitoring-01 # change for other nodes
+    --http.cors.enabled true # optional, needed for browser tools like head or bigdesk
+    --http.cors.allow-origin * # optional, needed for browser tools like head or bigdesk
 kibana:
   image: kibana:4.2.0
   ports:
