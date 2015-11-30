@@ -20,7 +20,7 @@ Create `docker-compose.yml`:
 
 ```yaml
 elasticsearch:
-  image: elasticsearch:2.0.0
+  image: elasticsearch:2.1.0
   ports:
    - "9200:9200"
    - "9300:9300"
@@ -43,7 +43,7 @@ environment:
     max-size: "10m"
     max-file: "20"
 kibana:
-  image: kibana:4.2.0
+  image: kibana:4.2.1
   ports:
    - "5601:5601"
   links:
