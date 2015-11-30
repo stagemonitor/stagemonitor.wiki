@@ -30,7 +30,7 @@ environment:
     - ES_HEAP_SIZE=6g # adjust heap size, should be half of your nodes RAM (max 30g)
   command: elasticsearch
     --cluster.name monitoring-cluster
-    --node.box_type hot # hot for your beefy nodes with SSDs which hold the new indices, cold for historical nodes
+    --node.box_type hot # hot for your beefy nodes with SSDs which hold the new indices, cold for historical nodes (see https://github.com/stagemonitor/stagemonitor/wiki/Elasticsearch#hot-cold-architecture)
     --index.number_of_replicas 0 # increase if you want backups (needs more disk space)
     --network.publish_host <ip of docker host> # optional if you only have one Elasticsearch node
     --network.bind_host _non_loopback:ipv4_
