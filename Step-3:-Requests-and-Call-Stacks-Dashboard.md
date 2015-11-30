@@ -38,6 +38,10 @@ environment:
     --node.name es-monitoring-01 # change for other nodes
     --http.cors.enabled true # optional, needed for browser tools like head or bigdesk
     --http.cors.allow-origin * # optional, needed for browser tools like head or bigdesk
+  log_driver: "json-file"
+  log_opt: # log rotation
+    max-size: "10m"
+    max-file: "20"
 kibana:
   image: kibana:4.2.0
   ports:
@@ -45,7 +49,7 @@ kibana:
   links:
    - elasticsearch:elasticsearch
   log_driver: "json-file"
-  log_opt:
+  log_opt: # log rotation
     max-size: "10m"
     max-file: "20"
 ```
