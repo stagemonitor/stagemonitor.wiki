@@ -54,6 +54,9 @@ kibana:
     max-file: "20"
 ```
 
+You may now run the containers via `docker-compose up`.
+To start the containers in the background run `docker-compose up -d`.
+
 ## Stagemonitor configuration
 Add the following line in `stagemonitor.properties`:
 ```
