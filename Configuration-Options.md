@@ -14,7 +14,7 @@ Key: `stagemonitor.requestmonitor.http.requestparams.confidential.regex`
 
 Default Value: `(?i).*pass.*, (?i).*credit.*, (?i).*pwd.*`
 
-Tags: `security-relevant` 
+Tags: `security-relevant`
 
 ## Collect HTTP headers
 
@@ -24,7 +24,7 @@ Key: `stagemonitor.requestmonitor.http.collectHeaders`
 
 Default Value: `true`
 
-Tags: `security-relevant` 
+Tags: `security-relevant`
 
 ## Analyze user agent
 
@@ -42,7 +42,7 @@ Key: `stagemonitor.requestmonitor.http.headers.excluded`
 
 Default Value: `cookie, authorization, X-Stagemonitor-Show-Widget`
 
-Tags: `security-relevant` 
+Tags: `security-relevant`
 
 ## In browser widget enabled
 
@@ -114,6 +114,16 @@ The name of the parameter used to specify the jsonp callback.
 Key: `stagemonitor.web.metricsServlet.jsonpParameter`
 
 Default Value: `null`
+
+## Request Exception Attributes
+
+Defines the list of attribute names to check on the HttpServletRequest when searching for an exception.
+
+Stagemonitor searches this list in order to see if any of these attributes are set on the request with an Exception object and then records that information on the request trace. If your web framework sets a different attribute outside of the defaults, you can add that attribute to this list to properly record the exception on the trace.
+
+Key: `stagemonitor.requestmonitor.requestExceptionAttributes`
+
+Default Value: `javax.servlet.error.exception, exception, org.springframework.web.servlet.DispatcherServlet.EXCEPTION`
 
 ***
 
@@ -187,11 +197,19 @@ Default Value: `true`
 
 ## Min execution time (nanos)
 
-Don't show methods that executed faster than this value in the call tree (1 ms = 1,000,000 ns).
+Don't show methods that executed faster than this value in the call tree (1 ns = 1,000,000 ms).
 
 Key: `stagemonitor.profiler.minExecutionTimeNanos`
 
 Default Value: `100000`
+
+## Min execution time (%)
+
+Don't show methods that executed faster than this value in the call tree (0.5 or 0,5 means 0.5%).
+
+Key: `stagemonitor.profiler.minExecutionTimePercent`
+
+Default Value: `0.5`
 
 ## Gather call tree every x requests to URL group
 
@@ -209,14 +227,13 @@ Key: `stagemonitor.profiler.logCallStacks`
 
 Default Value: `false`
 
-## Request trace ttl
+## Delete request traces after (days)
 
-When set, call stacks will be deleted automatically after the specified interval
-In case you do not specify a time unit like d (days), m (minutes), h (hours), ms (milliseconds) or w (weeks), milliseconds is used as default unit.
+When set, call stacks will be deleted automatically after the specified days. Set to a negative value to never delete request traces.
 
-Key: `stagemonitor.requestmonitor.requestTraceTTL`
+Key: `stagemonitor.requestmonitor.deleteRequestTracesAfterDays`
 
-Default Value: `1w`
+Default Value: `7`
 
 ## Collect db time per request group
 
@@ -229,11 +246,27 @@ Default Value: `false`
 
 ## Business Transaction naming strategy
 
-Defines how to name a business transaction that was detected by a method call. For example a Spring-MVC controller method or a method that is annotated with @MonitorRequests. METHOD_NAME_SPLIT_CAMEL_CASE: Say Hello CLASS_NAME_DOT_METHOD_NAME: HelloController.sayHello CLASS_NAME_HASH_METHOD_NAME: HelloController#sayHello 
+Defines how to name a business transaction that was detected by a method call. For example a Spring-MVC controller method or a method that is annotated with @MonitorRequests. METHOD_NAME_SPLIT_CAMEL_CASE: Say Hello CLASS_NAME_DOT_METHOD_NAME: HelloController.sayHello CLASS_NAME_HASH_METHOD_NAME: HelloController#sayHello
 
 Key: `stagemonitor.businessTransaction.namingStrategy`
 
 Default Value: `METHOD_NAME_SPLIT_CAMEL_CASE`
+
+## Anonymize IP Addresses
+
+For IPv4 addresses, the last octet is set to zero. If the address is a IPv6 address, the last 80 bits (10 bytes) are set to zero. This is just like Google Analytics handles IP anonymization.
+
+Key: `stagemonitor.anonymizeIPs`
+
+Default Value: `true`
+
+## Only report request traces with name to ES
+
+Limits the reporting of request traces to Elasticsearch to requests with a certain name.
+
+Key: `stagemonitor.requestmonitor.onlyReportRequestsWithNameToElasticsearch`
+
+Default Value: ``
 
 ***
 
@@ -288,6 +321,8 @@ Key: `stagemonitor.reporting.interval.graphite`
 
 Default Value: `60`
 
+Tags: `metrics-store` `graphite`
+
 ## Graphite host name
 
 The name of the host where graphite is running. This setting is mandatory, if you want to use the grafana dashboards.
@@ -296,6 +331,8 @@ Key: `stagemonitor.reporting.graphite.hostName`
 
 Default Value: `null`
 
+Tags: `metrics-store` `graphite`
+
 ## Carbon port
 
 The port where carbon is listening.
@@ -303,6 +340,58 @@ The port where carbon is listening.
 Key: `stagemonitor.reporting.graphite.port`
 
 Default Value: `2003`
+
+Tags: `metrics-store` `graphite`
+
+## InfluxDB URL
+
+The URL of your InfluxDB installation.
+
+Key: `stagemonitor.reporting.influxdb.url`
+
+Default Value: `null`
+
+Tags: `metrics-store` `influx-db`
+
+## InfluxDB database
+
+The target database
+
+Key: `stagemonitor.reporting.influxdb.db`
+
+Default Value: `stagemonitor`
+
+Tags: `metrics-store` `influx-db`
+
+## Reporting interval InfluxDb
+
+The amount of time between the metrics are reported to InfluxDB (in seconds).
+
+Key: `stagemonitor.reporting.interval.influxdb`
+
+Default Value: `60`
+
+Tags: `metrics-store` `influx-db`
+
+## Reporting interval Elasticsearch
+
+The amount of time between the metrics are reported to Elasticsearch (in seconds).
+
+Key: `stagemonitor.reporting.interval.elasticsearch`
+
+Default Value: `60`
+
+Tags: `metrics-store` `elasticsearch`
+
+## Delete ES metrics after (days)
+
+The number of days after the metrics stored in elasticsearch should be deleted. Set below 1 to deactivate.
+
+Key: `stagemonitor.reporting.elasticsearch.deleteMetricsAfterDays`
+
+Default Value: `-1`
+
+Tags: `metrics-store` `elasticsearch`
 
 ## Application name
 
@@ -313,7 +402,7 @@ Key: `stagemonitor.applicationName`
 
 Default Value: `null`
 
-Tags: `important` 
+Tags: `important`
 
 ## Instance name
 
@@ -325,7 +414,7 @@ Key: `stagemonitor.instanceName`
 
 Default Value: `null`
 
-Tags: `important` 
+Tags: `important`
 
 ## Elasticsearch URL
 
@@ -415,6 +504,36 @@ Key: `stagemonitor.instrument.excludedInstrumenter`
 
 Default Value: ``
 
+## Grafana URL
+
+The URL of your Grafana 2.0 installation
+
+Key: `stagemonitor.grafana.url`
+
+Default Value: `null`
+
+Tags: `grafana`
+
+## Grafana API Key
+
+The API Key of your Grafana 2.0 installation. See http://docs.grafana.org/reference/http_api/#create-api-token how to create a key. The key has to have the admin role. This is necessary so that stagemonitor can automatically add datasources and dashboards to Grafana.
+
+Key: `stagemonitor.grafana.apiKey`
+
+Default Value: `null`
+
+Tags: `grafana`
+
+## Thread Pool Queue Capacity Limit
+
+Sets a limit to the number of pending tasks in the ExecutorServices stagemonitor uses. These are thread pools that are used for example to report request traces to elasticsearch. If elasticsearch is unreachable or your application encounters a spike in incoming requests this limit could be reached. It is used to prevent the queue from growing indefinitely.
+
+Key: `stagemonitor.threadPools.queueCapacityLimit`
+
+Default Value: `1000`
+
+Tags: `advanced`
+
 ***
 
 # JDBC Plugin
@@ -435,7 +554,7 @@ Key: `stagemonitor.profiler.jdbc.collectPreparedStatementParameters`
 
 Default Value: `true`
 
-Tags: `security-relevant` 
+Tags: `security-relevant`
 
 ## Class name of DataSource implementations
 
@@ -443,7 +562,7 @@ The class name of all known javax.sql.DataSource implementations. If your favour
 
 Key: `stagemonitor.instrument.jdbc.dataSource.implementations`
 
-Default Value: `org.apache.tomcat.jdbc.pool.DataSource, org.apache.tomcat.dbcp.dbcp.PoolingDataSource, org.apache.commons.dbcp2.PoolingDataSource, org.apache.commons.dbcp.PoolingDataSource, com.mchange.v2.c3p0.AbstractPoolBackedDataSource, com.mchange.v2.c3p0.PoolBackedDataSource, com.mchange.v2.c3p0.ComboPooledDataSource, com.jolbox.bonecp.BoneCPDataSource, snaq.db.DBPoolDataSource, com.zaxxer.hikari.HikariDataSource, org.jboss.jca.adapters.jdbc.WrapperDataSource`
+Default Value: `org.apache.tomcat.jdbc.pool.DataSource, org.apache.tomcat.dbcp.dbcp.PoolingDataSource, org.apache.commons.dbcp2.PoolingDataSource, org.apache.commons.dbcp.PoolingDataSource, com.mchange.v2.c3p0.AbstractPoolBackedDataSource, com.mchange.v2.c3p0.PoolBackedDataSource, com.mchange.v2.c3p0.ComboPooledDataSource, com.jolbox.bonecp.BoneCPDataSource, snaq.db.DBPoolDataSource, com.zaxxer.hikari.HikariDataSource, org.jboss.jca.adapters.jdbc.WrapperDataSource, org.springframework.jdbc.datasource.SingleConnectionDataSource, org.springframework.jdbc.datasource.DriverManagerDataSource, org.springframework.jdbc.datasource.SimpleDriverDataSource`
 
 ***
 
@@ -463,6 +582,6 @@ If set to true, a timer for each cache will be created which measures the time t
 
 Key: `stagemonitor.ehcache.get.timer`
 
-Default Value: `true`
+Default Value: `false`
 
 ***
