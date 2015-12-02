@@ -15,7 +15,8 @@
  * [[Collect Operating System Metrics ]]
  * [[Integrate stagemonitor into non servlet based applications]]
 * [[Alerting]]
-* [[Configuration]]
+* Configuration
+ * [[Configuration Sources]]
  * [[Defining Java System Properties]]
  * [[Configuration Options]]
 * [[Dashboards]]
