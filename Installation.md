@@ -1,7 +1,7 @@
-# Live Demo
+# Option 1: Live Demo
 If you just want to play with the in browser widget you can visit http://stagemonitor-demo.isys-software.de. Currently, there is no live demo for the Kibana and Grafana dashboards.
 
-# Quick Start with Demo Application
+# Option 2: Quick Start with Demo Application
 ## Set up environment with docker
  * [Install docker](https://docs.docker.com/)
  * Follow the getting started instructions of the [stagemonitor docker image](https://github.com/stagemonitor/stagemonitor-docker#getting-started-with-dockerhub)
@@ -16,7 +16,7 @@ Execute the 3 easy commands explained [here](https://github.com/stagemonitor/spr
 
 `*` if you are using boot2docker, you have to replace localhost with `192.168.59.103` (or the ip returned by the command `boot2docker ip`)
 
-# Set up stagemonitor with your own Application
+# Option 3: Set up stagemonitor with your own Application
 You can also view the commits of the example integration of stagemonitor into the demo application Spring PetClinic: https://github.com/stagemonitor/spring-petclinic/commits/master
 
  * [Step 1: Prerequisites](https://github.com/stagemonitor/stagemonitor/wiki/Step-1:-Prerequisites)
