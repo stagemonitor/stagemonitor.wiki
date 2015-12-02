@@ -5,7 +5,7 @@ perfectly with [elasticsearch](http://www.elasticsearch.org/) and [Kibana](http:
 to search and display request information and call stacks.
 
 # Versions 0.19.0 onwards
-Version 0.19.0+ brings support for Kibana 4. Kibana 3 is still supported, but deprecated.
+Stagemonitor needs a database (Elasticsearch) to store the details of requests your server has processed (request traces) in order for you to analyze historical requests. You also need to install a front end that visualizes the request traces and lets you create custom dashboards (Kibana). Version 0.19.0+ brings support for Kibana 4. Kibana 3 is still supported, but deprecated.
 
 ## Install Elasticsearch and Kibana
 ### Set up manually
@@ -25,16 +25,16 @@ elasticsearch:
    - "9200:9200"
    - "9300:9300"
   volumes:
-   - /var/data/docker/elasticsearch:/usr/share/elasticsearch/data # adjust the path before the colon to some local directory  
+   - /var/data/docker/elasticsearch:/usr/share/elasticsearch/data # adjust the path before the colon to some local directory where the data should be stored at
 environment:
     - ES_HEAP_SIZE=6g # adjust heap size, should be half of your nodes RAM (max 30g)
   command: elasticsearch
     --cluster.name monitoring-cluster
-    --node.box_type hot # hot for your beefy nodes with SSDs which hold the new indices, cold for historical nodes (see https://github.com/stagemonitor/stagemonitor/wiki/Elasticsearch#hot-cold-architecture)
+    --node.box_type hot # 'hot' for your beefy nodes with SSDs which hold the new indices, 'cold' for historical nodes (see https://github.com/stagemonitor/stagemonitor/wiki/Elasticsearch#hot-cold-architecture)
     --index.number_of_replicas 0 # increase if you want backups (needs more disk space)
     --network.publish_host <ip of docker host> # optional if you only have one Elasticsearch node
     --network.bind_host _non_loopback:ipv4_
-    --discovery.zen.ping.unicast.hosts <ip of other es hosts> # optional if you only have one Elasticsearch node
+    --discovery.zen.ping.unicast.hosts <ip of other ES hosts> # optional if you only have one Elasticsearch node
     --node.name es-monitoring-01 # change for other nodes
     --http.cors.enabled true # optional, needed for browser tools like head or bigdesk
     --http.cors.allow-origin * # optional, needed for browser tools like head or bigdesk
@@ -60,13 +60,15 @@ Add the following line in `stagemonitor.properties`:
 stagemonitor.elasticsearch.url = {elasticsearch url}
 ```
 
-The following table shows some examples for the {elasticsearch url}:
+The following table shows some examples for {elasticsearch url}:
 
 | Type of Elasticsearch installation    | Elasticsearch URL         |
 |---------------------------------------|---------------------------|
 | local installation of elasticsearch   | [http://localhost:9200](http://localhost:9200) |
 | docker-compose on local linux machine | [http://localhost:9200](http://localhost:9200) |
-| docker-compose with docker toolbox    | http://192.168.99.100:9200|
+| docker-compose with docker toolbox    | http://192.168.99.100:9200 *|
+
+`*` The IP can vary. Execute `docker-machine ip default` to see the actual IP if the default one doesn't work
 
 ## Using the Kibana Dashboard
 Restart your monitored server and you should be able to open the automatically added 'Request Analysis' dashboard in Kibana.
@@ -76,6 +78,8 @@ Restart your monitored server and you should be able to open the automatically a
 | local installation of Kibana          | [http://localhost:5601](http://localhost:5601) |
 | docker-compose on local linux machine | [http://localhost:5601](http://localhost:5601) |
 | docker-compose with docker toolbox    | http://192.168.99.100:5601|
+
+`*` The IP can vary. Execute `docker-machine ip default` to see the actual IP if the default one doesn't work
 
 After the first start, you are asked to configure the default index pattern for Kibana. You don't have to change the default index if you have already configured it.
 
