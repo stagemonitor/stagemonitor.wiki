@@ -43,7 +43,7 @@ environment:
     max-size: "10m"
     max-file: "20"
 kibana:
-  image: kibana:4.2.1
+  image: kibana:4.3.0
   ports:
    - "5601:5601"
   links:
