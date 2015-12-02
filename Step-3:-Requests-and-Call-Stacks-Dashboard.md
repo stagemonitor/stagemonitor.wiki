@@ -26,18 +26,18 @@ elasticsearch:
    - "9300:9300"
   volumes:
    - /var/data/docker/elasticsearch:/usr/share/elasticsearch/data # adjust the path before the colon to some local directory where the data should be stored at
-environment:
+  environment:
     - ES_HEAP_SIZE=6g # adjust heap size, should be half of your nodes RAM (max 30g)
   command: elasticsearch
     --cluster.name monitoring-cluster
-    --node.box_type hot # 'hot' for your beefy nodes with SSDs which hold the new indices, 'cold' for historical nodes (see https://github.com/stagemonitor/stagemonitor/wiki/Elasticsearch#hot-cold-architecture)
-    --index.number_of_replicas 0 # increase if you want backups (needs more disk space)
-    --network.publish_host <ip of docker host> # remove if you only have one Elasticsearch node
+    --node.box_type hot
+    --index.number_of_replicas 0
+    --network.publish_host <ip of docker host>
     --network.bind_host _non_loopback:ipv4_
-    --discovery.zen.ping.unicast.hosts <ip of other ES hosts> # remove if you only have one Elasticsearch node
-    --node.name es-monitoring-01 # change for other nodes
-    --http.cors.enabled true # optional, needed for browser tools like head or bigdesk
-    --http.cors.allow-origin * # optional, needed for browser tools like head or bigdesk
+    --discovery.zen.ping.unicast.hosts <ip of other ES hosts>
+    --node.name es-monitoring-01
+    --http.cors.enabled true
+    --http.cors.allow-origin *
   log_driver: "json-file"
   log_opt: # log rotation
     max-size: "10m"
@@ -54,7 +54,20 @@ kibana:
     max-file: "20"
 ```
 
-You may now run the containers via `docker-compose up`.
+Explanation of the arguments:
+
+| Argument                      | Value description
+|-------------------------------|--------------------|
+| node.box_type _hot_             | '**hot**' for your beefy nodes with SSDs which hold the new indices, '**cold**' for historical nodes (see https://github.com/stagemonitor/stagemonitor/wiki/Elasticsearch#hot-cold-architecture)
+| index.number_of_replicas _0_    | increase if you want backups (needs more disk space)
+| network.publish_host _<ip of docker host>_ | **remove this whole line if you only have one Elasticsearch node**
+| discovery.zen.ping.unicast.hosts _<ip of other ES hosts>_ | **remove this whole line if you only have one Elasticsearch node**
+| node.name _es-monitoring-01_ | change for other nodes
+| http.cors.enabled _true_ | optional, needed for browser tools like head or bigdesk
+| http.cors.allow-origin _*_ | optional, needed for browser tools like head or bigdesk
+
+### Run the containers
+You may now run the containers via `docker-compose up` in the directory of `docker-compose.yml`.
 To start the containers in the background run `docker-compose up -d`.
 
 ## Stagemonitor configuration
