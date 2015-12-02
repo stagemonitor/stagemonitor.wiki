@@ -60,8 +60,8 @@ Explanation of the arguments:
 |-------------------------------|--------------------|
 | node.box_type _hot_             | '**hot**' for your beefy nodes with SSDs which hold the new indices, '**cold**' for historical nodes (see https://github.com/stagemonitor/stagemonitor/wiki/Elasticsearch#hot-cold-architecture)
 | index.number_of_replicas _0_    | increase if you want backups (needs more disk space)
-| network.publish_host _<ip of docker host>_ | **remove this whole line if you only have one Elasticsearch node**
-| discovery.zen.ping.unicast.hosts _<ip of other ES hosts>_ | **remove this whole line if you only have one Elasticsearch node**
+| network.publish_host _ip of docker host_ | **remove this whole line if you only have one Elasticsearch node**
+| discovery.zen.ping.unicast.hosts _ip of other ES hosts_ | **remove this whole line if you only have one Elasticsearch node**
 | node.name _es-monitoring-01_ | change for other nodes
 | http.cors.enabled _true_ | optional, needed for browser tools like head or bigdesk
 | http.cors.allow-origin _*_ | optional, needed for browser tools like head or bigdesk
