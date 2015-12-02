@@ -32,9 +32,9 @@ environment:
     --cluster.name monitoring-cluster
     --node.box_type hot # 'hot' for your beefy nodes with SSDs which hold the new indices, 'cold' for historical nodes (see https://github.com/stagemonitor/stagemonitor/wiki/Elasticsearch#hot-cold-architecture)
     --index.number_of_replicas 0 # increase if you want backups (needs more disk space)
-    --network.publish_host <ip of docker host> # optional if you only have one Elasticsearch node
+    --network.publish_host <ip of docker host> # remove if you only have one Elasticsearch node
     --network.bind_host _non_loopback:ipv4_
-    --discovery.zen.ping.unicast.hosts <ip of other ES hosts> # optional if you only have one Elasticsearch node
+    --discovery.zen.ping.unicast.hosts <ip of other ES hosts> # remove if you only have one Elasticsearch node
     --node.name es-monitoring-01 # change for other nodes
     --http.cors.enabled true # optional, needed for browser tools like head or bigdesk
     --http.cors.allow-origin * # optional, needed for browser tools like head or bigdesk
