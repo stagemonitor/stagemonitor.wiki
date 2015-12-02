@@ -32,9 +32,9 @@ elasticsearch:
     --cluster.name monitoring-cluster
     --node.box_type hot
     --index.number_of_replicas 0
-    --network.publish_host <ip of docker host>
+    --network.publish_host &lt;ip of docker host&gt;
     --network.bind_host _non_loopback:ipv4_
-    --discovery.zen.ping.unicast.hosts <ip of other ES hosts>
+    --discovery.zen.ping.unicast.hosts &lt;ip of other ES hosts&gt;
     --node.name es-monitoring-01
     --http.cors.enabled true
     --http.cors.allow-origin *
