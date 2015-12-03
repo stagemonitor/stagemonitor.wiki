@@ -1,4 +1,4 @@
-The in browser widget is good for development, but what if I want to get historical metrics of my clustered application?
+The in browser widget is good for development, but what if I want to analyze production requests or get historical metrics of my clustered application?
 
 There is no need to parse logs to get information about your requests if you are using stagemonitor, as it integrates
 perfectly with [elasticsearch](http://www.elasticsearch.org/) and [Kibana](http://www.elasticsearch.org/overview/kibana/)
