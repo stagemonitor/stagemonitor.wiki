@@ -19,7 +19,7 @@
  * [[Defining Java System Properties]]
  * [[Configuration Options]]
 * [[Dashboards]]
- * [[Request and Call Stack Dashboard]]
+ * [[Request Analysis Dashboard]]
  * [[Request Dashboard]]
  * [[JVM Dashboards]]
  * [[Server Dashboard]]
