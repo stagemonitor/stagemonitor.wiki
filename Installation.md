@@ -15,11 +15,11 @@ mvn tomcat7:run
 ```
 
 ## Explore the Dashboards
- * Go to `http://localhost:8888/kibana/`* for the Requests and Call Stacks dashboard ([screenshot](https://github.com/stagemonitor/stagemonitor#analyze-requests-and-call-stacks))
- * Go to `http://localhost:8888/grafana/`* for the metric dashboards ([screenshot](https://github.com/stagemonitor/stagemonitor#http-request-metrics))
+ * Go to `http://localhost:5601/`* for the Requests and Call Stacks dashboard ([screenshot](https://github.com/stagemonitor/stagemonitor#analyze-requests-and-call-stacks))
+ * Go to `http://localhost:3000/`* for the metric dashboards. The default credentials are admin/admin ([screenshot](https://github.com/stagemonitor/stagemonitor#http-request-metrics))
   * Due to a bug in grafana, you have to activate the filters manually as explained [here](https://github.com/stagemonitor/stagemonitor/wiki/Dashboards#filtering) for the dashboards to work.
 
-`*` if you are using boot2docker, you have to replace localhost with `192.168.59.103` (or the ip returned by the command `boot2docker ip`)
+`*` if you are using docker toolbox, you have to replace localhost with `192.168.99.100` (or the ip returned by the command `docker-machine ip default`)
 
 # Option 3: Set up stagemonitor with your own Application
 You can also view the commits of the example integration of stagemonitor into the demo application Spring PetClinic: https://github.com/stagemonitor/spring-petclinic/commits/master
