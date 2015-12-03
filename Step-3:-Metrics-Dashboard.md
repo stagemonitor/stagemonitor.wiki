@@ -14,7 +14,7 @@ Stagemonitor also offers preconfigured [Grafana](www.grafana.org) dashboards. Th
  * [Manually](http://docs.grafana.org/installation/)
  * If you are already using the `docker-compose.yml` file from step 2, you can just add this:
 
-```
+```yaml
 grafana:
   image: grafana/grafana:2.5.0
   ports:
