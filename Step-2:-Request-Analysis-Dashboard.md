@@ -25,46 +25,33 @@ elasticsearch:
    - "9200:9200"
    - "9300:9300"
   volumes:
-   - /var/data/docker/elasticsearch:/usr/share/elasticsearch/data # adjust the path before the colon to some local directory where the data should be stored at
+  # adjust the path before the colon to some local directory where the data should be stored at
+   - /var/data/docker/elasticsearch:/usr/share/elasticsearch/data
   environment:
-    - ES_HEAP_SIZE=6g # adjust heap size, should be half of your nodes RAM (max 30g)
+  # - ES_HEAP_SIZE=6g # adjust heap size, should be half of your nodes RAM (max 30g)
   command: elasticsearch
     --cluster.name monitoring-cluster
     --node.box_type hot
     --index.number_of_replicas 0
-    --network.publish_host <ip of docker host>
     --network.bind_host _non_loopback:ipv4_
-    --discovery.zen.ping.unicast.hosts <ip of other ES hosts>
     --node.name es-monitoring-01
-    --http.cors.enabled true
-    --http.cors.allow-origin *
-  log_driver: "json-file"
-  log_opt: # log rotation
-    max-size: "10m"
-    max-file: "20"
-kibana:
-  image: kibana:4.3.0
-  ports:
-   - "5601:5601"
-  links:
-   - elasticsearch:elasticsearch
+    ##  optional, needed for browser tools like head or bigdesk
+    #--http.cors.enabled true
+    #--http.cors.allow-origin *
+
+    ##  only needed if you want to cluster elasticsearch across multiple hosts
+    #--network.publish_host <ip of docker host>
+    #--discovery.zen.ping.unicast.hosts <ip of other ES hosts>
+
+    ##  Note:
+    #   set 'node.box_type hot' for your beefy nodes with SSDs which hold the new indices and 'node.box_type cold' for historical nodes (see https://github.com/stagemonitor/stagemonitor/wiki/Elasticsearch#hot-cold-architecture)
+    #   increase 'index.number_of_replicas' if you want backups (needs more disk space)
+    #   don't forget to change the 'node.name' if you want multiple instances
   log_driver: "json-file"
   log_opt: # log rotation
     max-size: "10m"
     max-file: "20"
 ```
-
-Explanation of the arguments:
-
-| Argument                      | Value description
-|-------------------------------|--------------------|
-| node.box_type _hot_             | '**hot**' for your beefy nodes with SSDs which hold the new indices, '**cold**' for historical nodes (see https://github.com/stagemonitor/stagemonitor/wiki/Elasticsearch#hot-cold-architecture)
-| index.number_of_replicas _0_    | increase if you want backups (needs more disk space)
-| network.publish_host _ip of docker host_ | **remove this whole line if you only have one Elasticsearch node**
-| discovery.zen.ping.unicast.hosts _ip of other ES hosts_ | **remove this whole line if you only have one Elasticsearch node**
-| node.name _es-monitoring-01_ | change for other nodes
-| http.cors.enabled _true_ | optional, needed for browser tools like head or bigdesk
-| http.cors.allow-origin _*_ | optional, needed for browser tools like head or bigdesk
 
 ### Run the containers
 You may now run the containers via `docker-compose up` in the directory of `docker-compose.yml`.
@@ -93,9 +80,9 @@ Restart your monitored server and you should be able to open the automatically a
 |---------------------------------------|---------------------------|
 | local installation of Kibana          | [http://localhost:5601](http://localhost:5601) |
 | docker-compose on local linux machine | [http://localhost:5601](http://localhost:5601) |
-| docker-compose with docker toolbox    | http://192.168.99.100:5601|
+| docker-compose with docker toolbox    | http://192.168.99.100:5601 *|
 
-`*` The IP can vary. Execute `docker-machine ip default` to see the actual IP if the default one doesn't work
+`*` The IP may vary. Execute `docker-machine ip default` to see the actual IP if the default one doesn't work
 
 After the first start, you are asked to configure the default index pattern for Kibana. You don't have to change the default index if you have already configured it.
 
