@@ -18,7 +18,7 @@ mvn tomcat7:run
  * Go to [http://localhost:9966/petclinic](http://localhost:9966/petclinic) to visit some pages in PetClinic and to inspect the application with stagemonitor's in browser widget.
  * Go to [http://localhost:5601](http://localhost:5601)/http://192.168.99.100:5601 * for the Requests and Call Stacks dashboard ([screenshot](https://github.com/stagemonitor/stagemonitor#analyze-requests-and-call-stacks))
  * Go to [http://localhost:3000](http://localhost:3000)/http://192.168.99.100:3000 * for the metric dashboards. The default credentials are admin/admin ([screenshot](https://github.com/stagemonitor/stagemonitor#http-request-metrics))
-  * Due to a bug in grafana, you have to activate the filters manually as explained [here](https://github.com/stagemonitor/stagemonitor/wiki/Dashboards#filtering) for the dashboards to work.
+  * You have to [create an API token](https://github.com/stagemonitor/stagemonitor/wiki/Step-3:-Metrics-Dashboard#create-api-token) in order for stagemonitor to configure the dashboards for you.
 
 `*` if you are using docker toolbox, you have to replace localhost with `192.168.99.100` (or the ip returned by the command `docker-machine ip default`)
 
