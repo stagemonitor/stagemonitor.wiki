@@ -20,7 +20,7 @@ mvn tomcat7:run
  * Go to [http://localhost:3000](http://localhost:3000)/http://192.168.99.100:3000 * for the metric dashboards. The default credentials are admin/admin ([screenshot](https://github.com/stagemonitor/stagemonitor#http-request-metrics))
   * You have to [create an API token](https://github.com/stagemonitor/stagemonitor/wiki/Step-3:-Metrics-Dashboard#create-api-token) in order for stagemonitor to configure the dashboards for you.
 
-`*` if you are using docker toolbox, you have to replace localhost with `192.168.99.100` (or the ip returned by the command `docker-machine ip default`)
+`*` Your docker IP may be different. Execute the command `docker-machine ip default` to get the actual IP.
 
 # Option 3: Set up stagemonitor with your own Application
 You can also view the commits of the example integration of stagemonitor into the demo application Spring PetClinic: https://github.com/stagemonitor/spring-petclinic/commits/master
