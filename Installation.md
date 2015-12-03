@@ -10,7 +10,7 @@ Just execute these simple commands in a terminal
 ```
 git clone https://github.com/stagemonitor/spring-petclinic.git
 cd spring-petclinic
-docker-compose up # spins up the stagemonitor backend and dashboards, requires docker and docker-compose
+docker-compose up -d # spins up the stagemonitor backend and dashboards, requires docker and docker-compose
 mvn tomcat7:run
 ```
 
