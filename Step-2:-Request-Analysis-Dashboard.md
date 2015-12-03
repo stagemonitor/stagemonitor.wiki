@@ -13,8 +13,7 @@ Stagemonitor needs a database (Elasticsearch) to store the details of requests y
 * Install [Kibana](https://www.elastic.co/downloads/kibana)
 
 ### Set up with Docker Compose
-* Install [Docker](https://docs.docker.com/engine/installation/)
-* Install [docker-compose](https://docs.docker.com/compose/install/)
+* Install [Docker](https://docs.docker.com/engine/installation/) and [docker-compose](https://docs.docker.com/compose/install/)
 
 Create `docker-compose.yml`:
 
