@@ -3,11 +3,16 @@ If you just want to play with the in browser widget you can visit http://stagemo
 
 # Option 2: Quick Start with Demo Application
 ## Set up environment with docker
- * [Install docker](https://docs.docker.com/)
- * Follow the getting started instructions of the [stagemonitor docker image](https://github.com/stagemonitor/stagemonitor-docker#getting-started-with-dockerhub)
+* Install [Docker](https://docs.docker.com/engine/installation/) and [docker-compose](https://docs.docker.com/compose/install/)
 
-## Set up Spring PetClinic 
-Execute the 3 easy commands explained [here](https://github.com/stagemonitor/spring-petclinic#running-petclinic-locally-with-stagemonitor-enabled).
+## Set up Spring PetClinic
+Just execute these simple commands in a terminal 
+```
+git clone https://github.com/stagemonitor/spring-petclinic.git
+cd spring-petclinic
+docker-compose up # spins up the stagemonitor backend and dashboards, requires docker and docker-compose
+mvn tomcat7:run
+```
 
 ## Explore the Dashboards
  * Go to `http://localhost:8888/kibana/`* for the Requests and Call Stacks dashboard ([screenshot](https://github.com/stagemonitor/stagemonitor#analyze-requests-and-call-stacks))
