@@ -84,7 +84,7 @@ Restart your monitored server and you should be able to open the automatically a
 
 `*` The IP may vary. Execute `docker-machine ip default` to see the actual IP if the default one doesn't work
 
-After the first start, you are asked to configure the default index pattern for Kibana. You don't have to change the default index if you have already configured it.
+After the first start, you are asked to configure the default index pattern for Kibana (it does not really matter which one you choose). You don't have to change the default index if you have already configured it.
 
 <img width="755" alt="default index pattern" src="https://cloud.githubusercontent.com/assets/2163464/10999563/11a1416c-849d-11e5-87a3-e4be9e71838a.png">
 
