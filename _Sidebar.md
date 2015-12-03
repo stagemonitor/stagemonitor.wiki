@@ -1,9 +1,8 @@
 * [Home](https://github.com/stagemonitor/stagemonitor/wiki)
 * [[Installation]]
- * [[Step 1: Prerequisites]]
- * [[Step 2: In Browser Widget]]
- * [[Step 3: Requests and Call Stacks Dashboard]]
- * [[Step 4: Metrics Dashboard]]
+ * [[Step 1: In Browser Widget]]
+ * [[Step 2: Request Analysis Dashboard]]
+ * [[Step 3: Metrics Dashboard]]
  * [[Next Steps]]
 * Time Series Database Support
  * [[Elasticsearch]]
