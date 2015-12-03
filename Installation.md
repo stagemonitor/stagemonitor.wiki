@@ -15,6 +15,7 @@ mvn tomcat7:run
 ```
 
 ## Explore the Dashboards
+ * Go to `http://localhost:9966/` to visit some pages in PetClinic and to inspect the application with stagemonitor's in browser widget.
  * Go to `http://localhost:5601/`* for the Requests and Call Stacks dashboard ([screenshot](https://github.com/stagemonitor/stagemonitor#analyze-requests-and-call-stacks))
  * Go to `http://localhost:3000/`* for the metric dashboards. The default credentials are admin/admin ([screenshot](https://github.com/stagemonitor/stagemonitor#http-request-metrics))
   * Due to a bug in grafana, you have to activate the filters manually as explained [here](https://github.com/stagemonitor/stagemonitor/wiki/Dashboards#filtering) for the dashboards to work.
