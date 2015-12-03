@@ -140,4 +140,4 @@ Restart your monitored server and you should be able to open the automatically a
 
 ***
 
-Continue with [Step 4: Metrics Dashboard](https://github.com/stagemonitor/stagemonitor/wiki/Step-4:-Metrics-Dashboard)
+Continue with [[Step 3: Metrics Dashboard]]
