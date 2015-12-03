@@ -6,7 +6,7 @@ If you just want to play with the in browser widget you can visit http://stagemo
 * Install [Docker](https://docs.docker.com/engine/installation/) and [docker-compose](https://docs.docker.com/compose/install/)
 
 ## Set up Spring PetClinic
-Just execute these simple commands in a terminal 
+Just execute these simple commands in a terminal (if you are using docker toolbox, use the 'Docker Quickstart Terminal')
 ```
 git clone https://github.com/stagemonitor/spring-petclinic.git
 cd spring-petclinic
