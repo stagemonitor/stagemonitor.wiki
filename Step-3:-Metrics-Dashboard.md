@@ -30,7 +30,7 @@ grafana:
     max-file: "20"
 ```
 ### Open Grafana
-Grafana is now accessible at [http://localhost:3000](http://localhost:3000) (docker on linux or non-docker installation) or http://192.168.99.100:3000 `*` (docker toolbox). The default credentials are admin/admin
+Grafana is now accessible at [http://localhost:3000](http://localhost:3000) (docker on linux or non-docker installation) or http://192.168.99.100:3000 `*` (docker toolbox). The default credentials are admin/admin. You probably don't see any dashboards yet, because you have to create an API token for stagemonitor for it to configure Grafana.
 
 `*` Your docker IP may be different. Execute the command `docker-machine ip default` to get the actual IP.
 
