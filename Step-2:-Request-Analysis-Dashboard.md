@@ -87,7 +87,7 @@ After the first start, you are asked to configure the default index pattern for 
 
 <img width="755" alt="default index pattern" src="https://cloud.githubusercontent.com/assets/2163464/10999563/11a1416c-849d-11e5-87a3-e4be9e71838a.png">
 
-See [[Request and Call Stack Dashboard]] for how to open and use the Dashboard.
+See [[Request Analysis Dashboard]] for how to open and use the Dashboard.
 
 ## Customizing the Dashboards
 If you want to customize a dashboard or a visualization, please save it under a different name. Otherwise stagemonitor cant't replace the dashboards with updated and improved versions.
