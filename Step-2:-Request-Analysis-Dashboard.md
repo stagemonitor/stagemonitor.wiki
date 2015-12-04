@@ -50,6 +50,16 @@ elasticsearch:
   log_opt: # log rotation
     max-size: "10m"
     max-file: "20"
+kibana:
+  image: kibana:4.3.0
+  ports:
+   - "5601:5601"
+  links:
+   - elasticsearch:elasticsearch
+  log_driver: "json-file"
+  log_opt: # log rotation
+    max-size: "10m"
+    max-file: "20"
 ```
 
 ### Run the containers
