@@ -16,11 +16,8 @@ mvn tomcat7:run
 
 ## Explore the Dashboards
  * Go to [http://localhost:9966/petclinic](http://localhost:9966/petclinic) to visit some pages in PetClinic and to inspect the application with stagemonitor's in browser widget.
- * Go to [http://localhost:5601](http://localhost:5601)/http://192.168.99.100:5601 * (if using docker toolbox) for the [Kibana dashboards](https://github.com/stagemonitor/stagemonitor/wiki/Request-Analysis-Dashboard)
- * Go to [http://localhost:3000](http://localhost:3000)/http://192.168.99.100:3000 * (if using docker toolbox) for the Grafana dashboards. The default credentials are admin/admin
-  * You have to [create an API token](https://github.com/stagemonitor/stagemonitor/wiki/Step-3:-Metrics-Dashboard#create-api-token) in order for stagemonitor to configure the dashboards for you.
-
-`*` Your docker IP may be different. Execute the command `docker-machine ip default` to get the actual IP.
+ * Explore the [Kibana Dashboards](https://github.com/stagemonitor/stagemonitor/wiki/Step-2:-Request-Analysis-Dashboard#using-the-kibana-dashboard)
+ * Explore the [Grafana Dashboards](https://github.com/stagemonitor/stagemonitor/wiki/Step-3:-Metrics-Dashboard#open-grafana)
 
 # Option 3: Set up stagemonitor with your own Application
 You can also view the commits of the example integration of stagemonitor into the demo application Spring PetClinic: https://github.com/stagemonitor/spring-petclinic/commits/master
