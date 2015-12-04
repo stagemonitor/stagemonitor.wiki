@@ -26,7 +26,7 @@ elasticsearch:
   volumes:
   # adjust the path before the colon to some local directory where the data should be stored at
    - /var/data/docker/elasticsearch:/usr/share/elasticsearch/data
-  environment:
+  #environment:
   # - ES_HEAP_SIZE=6g # adjust heap size, should be half of your nodes RAM (max 30g)
   command: elasticsearch
     --cluster.name monitoring-cluster
