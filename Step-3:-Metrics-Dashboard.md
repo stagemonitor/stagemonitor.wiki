@@ -30,7 +30,9 @@ grafana:
     max-file: "20"
 ```
 ### Open Grafana
-Grafana is now accessible at [http://localhost:3000](http://localhost:3000) (docker on linux or non-docker installation) or http://192.168.99.100:3000 (docker toolbox). The default credentials are admin/admin
+Grafana is now accessible at [http://localhost:3000](http://localhost:3000) (docker on linux or non-docker installation) or http://192.168.99.100:3000 `*` (docker toolbox). The default credentials are admin/admin
+
+`*` Your docker IP may be different. Execute the command `docker-machine ip default` to get the actual IP.
 
 ### Create API Token
 * [Create an API token](http://docs.grafana.org/reference/http_api/#create-api-token) which has admin privileges. Stagemonitor needs this key in order to automatically configure the Datasource and to populate the dashboards for you. Set the Token with the configuration key `stagemonitor.grafana.apiKey`.
