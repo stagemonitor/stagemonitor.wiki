@@ -10,7 +10,7 @@ The only thing you have to do is to set the reporting interval, i.e. how often y
 ## Grafana
 Stagemonitor also offers preconfigured [Grafana](www.grafana.org) dashboards. The Grafana dashboards come with some nice extra features like snapshot sharing, authentication, multi tenancy, correct formatting of axis (bytes, percent, ...) and more. See http://grafana.org/features/ for more details. The Grafana team also is currently working on a alerting feature. So in the future you will also be able to set alerting rules within the Grafana dashboards.
 
-* Install Grafana
+### Install Grafana
  * [Manually](http://docs.grafana.org/installation/)
  * If you are already using the `docker-compose.yml` file from step 2, you can just add this:
 
@@ -29,7 +29,8 @@ grafana:
     max-size: "10m"
     max-file: "20"
 ```
-* Grafana is now accessible at http://localhost:3000 (docker on linux or non-docker installation) or http://192.168.99.100:3000 (docker toolbox). The default credentials are admin/admin
+### Open Grafana
+Grafana is now accessible at [http://localhost:3000](http://localhost:3000) (docker on linux or non-docker installation) or http://192.168.99.100:3000 (docker toolbox). The default credentials are admin/admin
 
 ### Create API Token
 * [Create an API token](http://docs.grafana.org/reference/http_api/#create-api-token) which has admin privileges. Stagemonitor needs this key in order to automatically configure the Datasource and to populate the dashboards for you. Set the Token with the configuration key `stagemonitor.grafana.apiKey`.
