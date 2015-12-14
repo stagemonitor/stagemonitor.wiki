@@ -16,7 +16,7 @@ Stagemonitor also offers preconfigured [Grafana](www.grafana.org) dashboards. Th
 
 ```yaml
 grafana:
-  image: grafana/grafana:2.5.0
+  image: grafana/grafana:2.6.0
   ports:
     - "3000:3000"
   links:
