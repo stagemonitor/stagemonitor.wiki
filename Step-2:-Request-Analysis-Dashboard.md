@@ -10,6 +10,7 @@ Stagemonitor needs a database (Elasticsearch) to store the details of requests y
 ## Install Elasticsearch and Kibana
 ### Set up manually
 * Install [Elasticsearch](https://www.elastic.co/downloads/elasticsearch)
+ * Due to a bug in 0.19.x you have to set `node.box_type: hot` in `elasticsearch.yml`
 * Install [Kibana](https://www.elastic.co/downloads/kibana)
 
 ### Set up with Docker Compose
