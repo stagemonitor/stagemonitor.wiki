@@ -8,6 +8,7 @@
  * [[Elasticsearch]]
  * [[InfluxDB]]
  * [[Graphite]]
+* [[FAQs]]
 * How to...
  * [[Track your own metrics]]
  * [[Write your own Plugin]]
