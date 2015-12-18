@@ -1,4 +1,3 @@
-# Versions 0.19.0 onwards
 As you have already installed Elasticsearch and Kibana and stagemonitor also uses Elasticsearch as a time series database, there is nothing more you have to install to get started with the metics dashboards. 
 
 ## Customizing the Kibana Dashboards
