@@ -16,13 +16,12 @@ stagemonitor.elasticsearch.url=<your-es-url>
 ```properties
 stagemonitor.web.widget.enabled=false # we don’t want customers to see the widget
 stagemonitor.password= <some random string for example an uuid> # activate the widget in production for authorized people
-stagemonitor.requestmonitor.reportRequestTracesToElasticsearch=false # coming soon
+stagemonitor.requestmonitor.onlyReportNRequestsPerMinuteToElasticsearch=-1 # coming soon in 0.20.0
 stagemonitor.reporting.interval.elasticsearch= # Controls how often metrics should be reported. Thus it controls the network and disk space overhead of stagemonitor.
 ```
-* If you also want to collect request traces from production but are not sure how much network and disk space that will consume, you can limit how much is sent to Elasticsearch
+* If you also want to collect request traces from production but are not sure how much network and disk space that will consume, you can limit how many request traces are sent to Elasticsearch per minute.
 ```properties
-stagemonitor.requestmonitor.onlyReportRequestsWithNameToElasticsearch
-# other rate limiting options are coming soon
+stagemonitor.requestmonitor.onlyReportNRequestsPerMinuteToElasticsearch
 ```
 
 Of course, you can activate other/more features in production or use stagemonitor in production more quickly. This is just the most conservative and risk free approach I could come up with. See [[Configuration Sources]] on how to handle different configurations for different environments.
