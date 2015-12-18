@@ -8,7 +8,7 @@ If you want to customize a dashboard or a visualization, please save it under a 
 The only thing you have to do is to set the reporting interval, i.e. how often you want to send metrics to Elasticsearch. This greatly influences the disk space needed to store the metrics. It's hard to exactly estimate how much space will be consumed as this depends on your application, but a rough approximation is 500MB/week if you report every 60 seconds. The config key is `stagemonitor.reporting.interval.elasticsearch`.
 
 ## Grafana
-Stagemonitor also offers preconfigured [Grafana](www.grafana.org) dashboards. The Grafana dashboards come with some nice extra features like snapshot sharing, authentication, multi tenancy, correct formatting of axis (bytes, percent, ...) and more. See http://grafana.org/features/ for more details. The Grafana team also is currently working on a alerting feature. So in the future you will also be able to set alerting rules within the Grafana dashboards.
+Stagemonitor also offers preconfigured [Grafana](www.grafana.org) dashboards. The Grafana dashboards come with some nice extra features like snapshot sharing, authentication, multi tenancy, support for derivatives (e.g. Network I/O per second instead of total bytes sent/received), correct formatting of axis (bytes, percent, ...) and more. See http://grafana.org/features/ for more details. The Grafana team also is currently working on a alerting feature. So in the future you will also be able to set alerting rules within the Grafana dashboards.
 
 ### Install Grafana
  * [Manually](http://docs.grafana.org/installation/)
