@@ -14,7 +14,7 @@
  * [[Write your own Plugin]]
  * [[Collect Operating System Metrics ]]
  * [[Integrate stagemonitor into non servlet based applications]]
- * [[Only show the widget for authorized people]]
+ * [[Only show the widget for authorized users]]
 * [[Alerting]]
 * Configuration
  * [[Configuration Sources]]
