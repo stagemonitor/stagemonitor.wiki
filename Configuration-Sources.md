@@ -1,4 +1,6 @@
-Stagemonitor allows you to use many different configuration sources. It is even possible to provide your own configuration sources.
+Stagemonitor allows you to use many different configuration sources. It is even possible to provide your own configuration sources. The in browser widget helps you to manage the configuration and the different configuration sources. It includes a configuration tab in which you can dynamically update stagemonitor's configuration and view the available configuration sources.
+
+For each configuration option, you can view documentation, find out about the configuration source of the current value, see validation errors and save a new value to a arbitrary configuration source.
 
 # Properties file
 To configure stagemonitor, create a `stagemonitor.properties` file. It must be located at the root of the classpath. For example, if you are using maven project layout conventions, place the file under `src/main/resources`. In the end it has to be under `WEB-INF/classes`, if you have a web application.
