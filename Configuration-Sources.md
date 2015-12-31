@@ -2,6 +2,8 @@ Stagemonitor allows you to use many different configuration sources. It is even 
 
 For each configuration option, you can view documentation, find out about the configuration source of the current value, see validation errors and save a new value to a arbitrary configuration source.
 
+![configuration](https://cloud.githubusercontent.com/assets/2163464/12064169/713b0cbc-afbc-11e5-8ff3-ed93b2349bc4.png)
+
 # Properties file
 To configure stagemonitor, create a `stagemonitor.properties` file. It must be located at the root of the classpath. For example, if you are using maven project layout conventions, place the file under `src/main/resources`. In the end it has to be under `WEB-INF/classes`, if you have a web application.
 
