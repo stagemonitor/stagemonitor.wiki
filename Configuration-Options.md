@@ -1,5 +1,8 @@
 See [[Configuration Sources]] on where to configure these options.
 
+* [Web Plugin](#web-plugin)
+* [Spring MVC Plugin](#spring-mvc-plugin)
+
 # Web Plugin
 
 ## Confidential request parameters (regex)
