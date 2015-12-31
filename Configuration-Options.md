@@ -2,6 +2,11 @@ See [[Configuration Sources]] on where to configure these options.
 
 * [Web Plugin](#web-plugin)
 * [Spring MVC Plugin](#spring-mvc-plugin)
+* [Resteasy Plugin](#resteasy-plugin)
+* [Request Monitor Plugin](#request-monitor-plugin)
+* [Core](#core)
+* [JDBC Plugin](#jdbc-plugin)
+* [EhCache Plugin](#ehcache-plugin)
 
 # Web Plugin
 
