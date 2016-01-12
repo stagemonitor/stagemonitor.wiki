@@ -1,4 +1,11 @@
 stagemonitor is using Grafana and Kibana to present the collected data to you. To get familiar with those dashboards, refer to their documentation.
+ * [[Request Analysis Dashboard]]
+ * [[Request Dashboard]]
+ * [[JVM Dashboards]]
+ * [[Server Dashboard]]
+ * [[JDBC Connections Dashboard]]
+ * [[EhCache Dashboard]]
+ * [[Logging Dashboard]]
 
 # Grafana
  * Feature guide: [[http://grafana.org/docs/features/intro/]]
