@@ -3,10 +3,10 @@ See [[Configuration Sources]] on where to configure these options.
 * [Web Plugin](#web-plugin)
 * [Spring MVC Plugin](#spring-mvc-plugin)
 * [Resteasy Plugin](#resteasy-plugin)
-* [Request Monitor Plugin](#request-monitor-plugin)
-* [Core](#core)
-* [JDBC Plugin](#jdbc-plugin)
 * [EhCache Plugin](#ehcache-plugin)
+* [Request Monitor Plugin](#request-monitor-plugin)
+* [JDBC Plugin](#jdbc-plugin)
+* [Core](#core)
 
 # Web Plugin
 
@@ -19,7 +19,7 @@ Key: `stagemonitor.requestmonitor.http.requestparams.confidential.regex`
 
 Default Value: `(?i).*pass.*, (?i).*credit.*, (?i).*pwd.*`
 
-Tags: `security-relevant`
+Tags: `security-relevant` 
 
 ## Collect HTTP headers
 
@@ -29,7 +29,7 @@ Key: `stagemonitor.requestmonitor.http.collectHeaders`
 
 Default Value: `true`
 
-Tags: `security-relevant`
+Tags: `security-relevant` 
 
 ## Analyze user agent
 
@@ -47,11 +47,11 @@ Key: `stagemonitor.requestmonitor.http.headers.excluded`
 
 Default Value: `cookie, authorization, X-Stagemonitor-Show-Widget`
 
-Tags: `security-relevant`
+Tags: `security-relevant` 
 
 ## In browser widget enabled
 
-If active, stagemonitor will inject a widget in the web site containing the calltrace metrics.
+If active, stagemonitor will inject a widget in the web site containing the call tree. If disabled, you can still enable it for authorized users by sending the HTTP header `X-Stagemonitor-Show-Widget: <stagemonitor.password>`. You can use browser plugins like Modify Headers for this. Note: if `stagemonitor.password` is set to an empty string, you can't disable the widget.
 Requires Servlet-Api >= 3.0
 
 Key: `stagemonitor.web.widget.enabled`
@@ -122,7 +122,7 @@ Default Value: `null`
 
 ## Request Exception Attributes
 
-Defines the list of attribute names to check on the HttpServletRequest when searching for an exception.
+Defines the list of attribute names to check on the HttpServletRequest when searching for an exception. 
 
 Stagemonitor searches this list in order to see if any of these attributes are set on the request with an Exception object and then records that information on the request trace. If your web framework sets a different attribute outside of the defaults, you can add that attribute to this list to properly record the exception on the trace.
 
@@ -153,6 +153,26 @@ Whether or not requests should be ignored, if they will not be handled by a Rest
 This is handy, if you are not interested in the performance of serving static files. Setting this to true can also significantly reduce the amount of files (and thus storing space) Graphite will allocate.
 
 Key: `stagemonitor.requestmonitor.resteasy.monitorOnlyResteasyRequests`
+
+Default Value: `false`
+
+***
+
+# EhCache Plugin
+
+## EhCache cache name
+
+The name of the ehcache to instrument (the value of the `name` attribute of the `ehcache` tag in ehcache.xml)
+
+Key: `stagemonitor.ehcache.name`
+
+Default Value: `null`
+
+## Create timer for cache gets
+
+If set to true, a timer for each cache will be created which measures the time to get a element from the cache. If you have a lot of caches, that could lead to a increased network and disk utilisation. If set to false, only a meter (which measures the rate) will be created
+
+Key: `stagemonitor.ehcache.get.timer`
 
 Default Value: `false`
 
@@ -224,6 +244,8 @@ Key: `stagemonitor.profiler.callStackEveryXRequestsToGroup`
 
 Default Value: `1`
 
+Tags: `deprecated` 
+
 ## Log call tree
 
 Whether or not call stacks should be logged.
@@ -251,7 +273,7 @@ Default Value: `false`
 
 ## Business Transaction naming strategy
 
-Defines how to name a business transaction that was detected by a method call. For example a Spring-MVC controller method or a method that is annotated with @MonitorRequests. METHOD_NAME_SPLIT_CAMEL_CASE: Say Hello CLASS_NAME_DOT_METHOD_NAME: HelloController.sayHello CLASS_NAME_HASH_METHOD_NAME: HelloController#sayHello
+Defines how to name a business transaction that was detected by a method call. For example a Spring-MVC controller method or a method that is annotated with @MonitorRequests. METHOD_NAME_SPLIT_CAMEL_CASE: Say Hello CLASS_NAME_DOT_METHOD_NAME: HelloController.sayHello CLASS_NAME_HASH_METHOD_NAME: HelloController#sayHello 
 
 Key: `stagemonitor.businessTransaction.namingStrategy`
 
@@ -272,6 +294,52 @@ Limits the reporting of request traces to Elasticsearch to requests with a certa
 Key: `stagemonitor.requestmonitor.onlyReportRequestsWithNameToElasticsearch`
 
 Default Value: ``
+
+## Only report N requests per minute to ES
+
+Limits the rate at which request traces are reported to Elasticsearch. Set to a value below 1 to deactivate ES reporting and to Integer.MAX_VALUE to always report.
+
+Key: `stagemonitor.requestmonitor.onlyReportNRequestsPerMinuteToElasticsearch`
+
+Default Value: `2147483647`
+
+## Only log Elasticsearch request trace reports
+
+If set to true, the request traces won't be reported to elasticsearch but instead logged in bulk format. The name of the logger is ElasticsearchRequestTraces. That way you can redirect the reporting to a separate log file and                                                                                       use logstash or a different external process to send the request traces to elasticsearch.
+
+Key: `stagemonitor.requestmonitor.elasticsearch.onlyLogElasticsearchRequestTraceReports`
+
+Default Value: `false`
+
+***
+
+# JDBC Plugin
+
+## Collect SQLs in call tree
+
+Whether or not sql statements should be included in the call stack.
+
+Key: `stagemonitor.profiler.jdbc.collectSql`
+
+Default Value: `true`
+
+## Collect prepared statement parameters
+
+Whether or not the prepared statement placeholders (?) should be replaced with the actual parameters.
+
+Key: `stagemonitor.profiler.jdbc.collectPreparedStatementParameters`
+
+Default Value: `true`
+
+Tags: `security-relevant` 
+
+## Class name of DataSource implementations
+
+The class name of all known javax.sql.DataSource implementations. If your favourite implementation is not listed here, just add it to the list.
+
+Key: `stagemonitor.instrument.jdbc.dataSource.implementations`
+
+Default Value: `org.apache.tomcat.jdbc.pool.DataSource, org.apache.tomcat.dbcp.dbcp.PoolingDataSource, org.apache.commons.dbcp2.PoolingDataSource, org.apache.commons.dbcp.PoolingDataSource, com.mchange.v2.c3p0.AbstractPoolBackedDataSource, com.mchange.v2.c3p0.PoolBackedDataSource, com.mchange.v2.c3p0.ComboPooledDataSource, com.jolbox.bonecp.BoneCPDataSource, snaq.db.DBPoolDataSource, com.zaxxer.hikari.HikariDataSource, org.jboss.jca.adapters.jdbc.WrapperDataSource, org.springframework.jdbc.datasource.SingleConnectionDataSource, org.springframework.jdbc.datasource.DriverManagerDataSource, org.springframework.jdbc.datasource.SimpleDriverDataSource`
 
 ***
 
@@ -326,7 +394,7 @@ Key: `stagemonitor.reporting.interval.graphite`
 
 Default Value: `60`
 
-Tags: `metrics-store` `graphite`
+Tags: `metrics-store` `graphite` 
 
 ## Graphite host name
 
@@ -336,7 +404,7 @@ Key: `stagemonitor.reporting.graphite.hostName`
 
 Default Value: `null`
 
-Tags: `metrics-store` `graphite`
+Tags: `metrics-store` `graphite` 
 
 ## Carbon port
 
@@ -346,7 +414,7 @@ Key: `stagemonitor.reporting.graphite.port`
 
 Default Value: `2003`
 
-Tags: `metrics-store` `graphite`
+Tags: `metrics-store` `graphite` 
 
 ## InfluxDB URL
 
@@ -356,7 +424,7 @@ Key: `stagemonitor.reporting.influxdb.url`
 
 Default Value: `null`
 
-Tags: `metrics-store` `influx-db`
+Tags: `metrics-store` `influx-db` 
 
 ## InfluxDB database
 
@@ -366,7 +434,7 @@ Key: `stagemonitor.reporting.influxdb.db`
 
 Default Value: `stagemonitor`
 
-Tags: `metrics-store` `influx-db`
+Tags: `metrics-store` `influx-db` 
 
 ## Reporting interval InfluxDb
 
@@ -376,7 +444,7 @@ Key: `stagemonitor.reporting.interval.influxdb`
 
 Default Value: `60`
 
-Tags: `metrics-store` `influx-db`
+Tags: `metrics-store` `influx-db` 
 
 ## Reporting interval Elasticsearch
 
@@ -386,7 +454,17 @@ Key: `stagemonitor.reporting.interval.elasticsearch`
 
 Default Value: `60`
 
-Tags: `metrics-store` `elasticsearch`
+Tags: `metrics-store` `elasticsearch` 
+
+## Only log Elasticsearch metric reports
+
+If set to true, the metrics won't be reported to elasticsearch but instead logged in bulk format. The name of the logger is ElasticsearchMetrics. That way you can redirect the reporting to a separate log file and use logstash or a different external process to send the metrics to elasticsearch.
+
+Key: `stagemonitor.reporting.elasticsearch.onlyLogElasticsearchMetricReports`
+
+Default Value: `false`
+
+Tags: `metrics-store` `elasticsearch` 
 
 ## Delete ES metrics after (days)
 
@@ -396,7 +474,17 @@ Key: `stagemonitor.reporting.elasticsearch.deleteMetricsAfterDays`
 
 Default Value: `-1`
 
-Tags: `metrics-store` `elasticsearch`
+Tags: `metrics-store` `elasticsearch` 
+
+## Activate Hot-Cold Architecture
+
+Setting this to a value > 1 activates the hot-cold architecture described in https://www.elastic.co/blog/hot-warm-architecture where new data that is more frequently queried and updated is stored on beefy nodes (SSDs, more RAM and CPU). When the indexes reach a certain age, they are allocated on cold nodes. For this to work, you have to tag your beefy nodes with node.box_type: hot (either in elasticsearch.yml or start the node using ./bin/elasticsearch --node.box_type hot)and your historical nodes with node.box_type: cold.
+
+Key: `stagemonitor.elasticsearch.hotColdArchitecture.moveToColdNodesAfterDays`
+
+Default Value: `-1`
+
+Tags: `metrics-store` `elasticsearch` 
 
 ## Application name
 
@@ -407,7 +495,7 @@ Key: `stagemonitor.applicationName`
 
 Default Value: `null`
 
-Tags: `important`
+Tags: `important` 
 
 ## Instance name
 
@@ -419,7 +507,7 @@ Key: `stagemonitor.instanceName`
 
 Default Value: `null`
 
-Tags: `important`
+Tags: `important` 
 
 ## Elasticsearch URL
 
@@ -475,7 +563,7 @@ Exclude packages and their sub-packages from the instrumentation (for example th
 
 Key: `stagemonitor.instrument.exclude`
 
-Default Value: `antlr, aopalliance, asm, c3p0, ch.qos, com.amazon, com.codahale, com.fasterxml, com.github, com.google, com.maxmind, com.oracle, com.p6spy, com.rome, com.spartial, com.sun, com.thoughtworks, com.vaadin, commons-, dom4j, eclipse, java., javax., junit, net.java, net.sf, net.sourceforge, nz.net, ognl, oracle, org.antlr, org.apache, org.aspectj, org.codehaus, org.eclipse, org.freemarker, org.glassfish, org.groovy, org.hibernate, org.hsqldb, org.jadira, org.javassist, org.jboss, org.jdom, org.joda, org.jsoup, org.json, org.unbescape, org.elasticsearch, org.slf4j, org.springframework, org.stagemonitor, org.thymeleaf, org.yaml, org.wildfly, org.zeroturnaround, org.xml, io.dropwizard, freemarker, javassist, uadetector, p6spy, rome, sun, xerces, xml, xmpp`
+Default Value: `antlr, aopalliance, asm, c3p0, ch.qos, com.amazon, com.codahale, com.fasterxml, com.github, com.google, com.maxmind, com.oracle, com.p6spy, com.rome, com.spartial, com.sun, c                                                                                                                         om.thoughtworks, com.vaadin, commons-, dom4j, eclipse, java., javax., junit, net.java, net.sf, net.sourceforge, nz.net, ognl, oracle, org.antlr, org.apache, org.aspectj, org.codehaus, org.eclipse, org.freemarker, org.glassfish, org.groovy, org.hibernate, org.hsqldb, org.jadira, org.javassist, org.jboss, org.jdom, org.joda, org.jsoup, org.json, org.unbescape, org.elasticsearch, org.slf4j, org.springframework, org.stagemonitor, org.thymeleaf, org.yaml, org.wildfly, org.zeroturnaround, org.xml, io.dropwizard, freemarker, javassist, uadetector, p6spy, rome, sun, xerces, xml, xmpp`
 
 ## Exclude containing
 
@@ -517,7 +605,7 @@ Key: `stagemonitor.grafana.url`
 
 Default Value: `null`
 
-Tags: `grafana`
+Tags: `grafana` 
 
 ## Grafana API Key
 
@@ -527,66 +615,16 @@ Key: `stagemonitor.grafana.apiKey`
 
 Default Value: `null`
 
-Tags: `grafana`
+Tags: `grafana` 
 
 ## Thread Pool Queue Capacity Limit
 
-Sets a limit to the number of pending tasks in the ExecutorServices stagemonitor uses. These are thread pools that are used for example to report request traces to elasticsearch. If elasticsearch is unreachable or your application encounters a spike in incoming requests this limit could be reached. It is used to prevent the queue from growing indefinitely.
+Sets a limit to the number of pending tasks in the ExecutorServices stagemonitor uses. These are thread pools that are used for example to report request traces to elasticsearch. If elasticsearch is unreachable or your application encounters a spike in incoming requests this limit could be reached. It is used to prevent the queue from growing indefinitely. 
 
 Key: `stagemonitor.threadPools.queueCapacityLimit`
 
 Default Value: `1000`
 
-Tags: `advanced`
-
-***
-
-# JDBC Plugin
-
-## Collect SQLs in call tree
-
-Whether or not sql statements should be included in the call stack.
-
-Key: `stagemonitor.profiler.jdbc.collectSql`
-
-Default Value: `true`
-
-## Collect prepared statement parameters
-
-Whether or not the prepared statement placeholders (?) should be replaced with the actual parameters.
-
-Key: `stagemonitor.profiler.jdbc.collectPreparedStatementParameters`
-
-Default Value: `true`
-
-Tags: `security-relevant`
-
-## Class name of DataSource implementations
-
-The class name of all known javax.sql.DataSource implementations. If your favourite implementation is not listed here, just add it to the list.
-
-Key: `stagemonitor.instrument.jdbc.dataSource.implementations`
-
-Default Value: `org.apache.tomcat.jdbc.pool.DataSource, org.apache.tomcat.dbcp.dbcp.PoolingDataSource, org.apache.commons.dbcp2.PoolingDataSource, org.apache.commons.dbcp.PoolingDataSource, com.mchange.v2.c3p0.AbstractPoolBackedDataSource, com.mchange.v2.c3p0.PoolBackedDataSource, com.mchange.v2.c3p0.ComboPooledDataSource, com.jolbox.bonecp.BoneCPDataSource, snaq.db.DBPoolDataSource, com.zaxxer.hikari.HikariDataSource, org.jboss.jca.adapters.jdbc.WrapperDataSource, org.springframework.jdbc.datasource.SingleConnectionDataSource, org.springframework.jdbc.datasource.DriverManagerDataSource, org.springframework.jdbc.datasource.SimpleDriverDataSource`
-
-***
-
-# EhCache Plugin
-
-## EhCache cache name
-
-The name of the ehcache to instrument (the value of the `name` attribute of the `ehcache` tag in ehcache.xml)
-
-Key: `stagemonitor.ehcache.name`
-
-Default Value: `null`
-
-## Create timer for cache gets
-
-If set to true, a timer for each cache will be created which measures the time to get a element from the cache. If you have a lot of caches, that could lead to a increased network and disk utilisation. If set to false, only a meter (which measures the rate) will be created
-
-Key: `stagemonitor.ehcache.get.timer`
-
-Default Value: `false`
+Tags: `advanced` 
 
 ***
