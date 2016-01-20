@@ -4,6 +4,8 @@
  * [[Step 2: Request Analysis Dashboard]]
  * [[Step 3: Metrics Dashboard]]
  * [[Next Steps]]
+* [[Troubleshooting]]
+* [[Blogs/Articles]]
 * Time Series Database Support
  * [[Elasticsearch]]
  * [[InfluxDB]]
