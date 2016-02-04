@@ -6,7 +6,7 @@ The first option is to include the stagemonitor-os plugin to your application. T
 ## stagemonitor-os as stadalone application
 That's why it is possible to run stagemonitor-os as a standalone application.
 
-Go to http://search.maven.org/#search%7Cgav%7C1%7Cg%3A%22org.stagemonitor%22%20AND%20a%3A%22stagemonitor-os%22 to download the latest release as tar or zip and unpack the archive. The distribution contains executable scripts for Unix based (`bin/stagemonitor-os`) and for Windows operating systems (`bin\stagemonitor-os.bat`).
+Go to [![Maven Central](https://maven-badges.herokuapp.com/maven-central/org.stagemonitor/stagemonitor-os/badge.svg)](https://maven-badges.herokuapp.com/maven-central/org.stagemonitor/stagemonitor-os) to download the latest release as tar or zip and unpack the archive. The distribution contains executable scripts for Unix based operating systems (`bin/stagemonitor-os`) and for Windows (`bin\stagemonitor-os.bat`).
 
 To tell stagemonitor where to report the metrics to, you have to provide the graphite hostname and the elasticsearch url. There are several ways to specify the configuration options (see [[Configuration]]). The easiest way is to add arguments to the start script. Example:
 
