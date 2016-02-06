@@ -4,3 +4,6 @@ Stagemonitor has its own thread pool to send request traces asynchronously to El
 # How can get started with stagemonitor with minimal risk and overhead and which settings should I choose for production, QA and development?
 
 See [[How should I configure stagemonitor?]]
+
+# It's not working. What should I do?
+See [[Troubleshooting]]
