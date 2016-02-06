@@ -18,7 +18,7 @@ stagemonitor.elasticsearch.url=<your-es-url>
 ```
 
 # Production settings
-Now we’re ready for prime time. To impose the lowest overhead possible, we’ll deactivate the profiler and the reporting of request traces. So we’ll only be able to see performance graphs in the Kibana or Grafana dashboards (http://www.stagemonitor.org/#grafana-dashboards). Stagemonitor now periodically reports metrics to Elasticsearch. The overhead is negligible because only a few timestamps are collected. Stagemonitor uses the metrics (http://metrics.dropwizard.io) library to track the performance of each individual use case/business transaction like 'Search' or 'View Item Detail‘. The metrics library has a very low memory overhead as it just holds a representative sample of about 1000 response times (a double[]) per time to compute the relevant statistics (percentiles, avg, std, mean, ...)
+Now we’re ready for prime time. To impose the lowest overhead possible, we’ll deactivate the profiler and the reporting of request traces. So we’ll only be able to see performance graphs in the Kibana or Grafana dashboards (http://www.stagemonitor.org/#grafana-dashboards). Stagemonitor now periodically reports metrics to Elasticsearch. The overhead is negligible because only a few timestamps are collected. Stagemonitor uses the metrics (http://metrics.dropwizard.io) library to track the performance of each individual use case/business transaction like 'Search' or 'View Item Detail‘. The metrics library has a very low memory overhead as it just holds a representative sample of about 1000 response times (a double[]) per time to compute the relevant statistics (percentiles, avg, std, mean, ...).
 
 `stagemonitor-prod.properties`:
 ```properties
@@ -30,6 +30,8 @@ stagemonitor.requestmonitor.onlyReportNRequestsPerMinuteToElasticsearch=-1
 # Controls how often metrics should be reported. Thus it controls the network and disk space overhead of stagemonitor.
 stagemonitor.reporting.interval.elasticsearch= 
 ```
+
+If you still have doubts about the performance of a specific feature or stagemonitor in general, consider starting to activate that feature on only one cluster node and compare the performance of the different nodes.
 
 ## Collecting request traces in production
 If you also want to collect request traces from production but are not sure how much network and disk space that will consume, you can limit how many request traces are sent to Elasticsearch per minute. 
