@@ -1,4 +1,4 @@
-This is my advice to keep the risk of failure as low as possible
+This is my advice to keep the risk of failure as low as possible. Of course, you can activate other/more features in or use stagemonitor in production more quickly. This is just the most conservative and risk free approach I could come up with. See [[Configuration Sources]] on how to handle different configurations for different environments.
 
 # Development settings
 Start out using stagemonitor in development, use the in browser widget to get a better understanding of where time is spent to fix performance bugs before they reach production.
@@ -30,5 +30,3 @@ If you also want to collect request traces from production but are not sure how 
 ```properties
 stagemonitor.requestmonitor.onlyReportNRequestsPerMinuteToElasticsearch
 ```
-
-Of course, you can activate other/more features in production or use stagemonitor in production more quickly. This is just the most conservative and risk free approach I could come up with. See [[Configuration Sources]] on how to handle different configurations for different environments.
