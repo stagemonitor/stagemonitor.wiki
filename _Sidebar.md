@@ -22,6 +22,7 @@
  * [[Configuration Sources]]
  * [[Defining Java System Properties]]
  * [[Configuration Options]]
+ * [[How should I configure stagemonitor?]]
 * [[Dashboards]]
  * [[Request Analysis Dashboard]]
  * [[Request Dashboard]]
