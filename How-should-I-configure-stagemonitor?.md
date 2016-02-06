@@ -1,4 +1,4 @@
-This is my advice to keep the risk of failure as low as possible. Of course, you can activate other/more features in or use stagemonitor in production more quickly. This is just the most conservative and risk free approach I could come up with. See [[Configuration Sources]] on how to handle different configurations for different environments.
+This describes a conservative and risk free approach to introduce stagemonitor into your application. The approach is to first enable stagemonitor in development, then in QA and finally in production. See [[Configuration Sources]] on how to handle different configurations for different environments.
 
 # Development settings
 Start out using stagemonitor in development, use the in browser widget to get a better understanding of where time is spent to fix performance bugs before they reach production.
