@@ -25,8 +25,11 @@ stagemonitor.requestmonitor.onlyReportNRequestsPerMinuteToElasticsearch=-1
 stagemonitor.reporting.interval.elasticsearch= 
 ```
 
-## Collecting request traces from production
-If you also want to collect request traces from production but are not sure how much network and disk space that will consume, you can limit how many request traces are sent to Elasticsearch per minute.
+## Collecting request traces in production
+If you also want to collect request traces from production but are not sure how much network and disk space that will consume, you can limit how many request traces are sent to Elasticsearch per minute. 
 ```properties
 stagemonitor.requestmonitor.onlyReportNRequestsPerMinuteToElasticsearch
 ```
+
+## Collecting Call Trees in production
+`TODO`
