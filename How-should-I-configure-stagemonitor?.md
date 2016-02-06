@@ -2,6 +2,8 @@ This describes a conservative and risk free approach to introduce stagemonitor i
 
 # Development settings
 Start out using stagemonitor in development, use the in browser widget to get a better understanding of where time is spent to fix performance bugs before they reach production.
+
+`stagemonitor-dev.properties`:
 ```properties
 stagemonitor.profiler.active = true # default value
 stagemonitor.web.widget.enabled=true # default value
@@ -9,12 +11,16 @@ stagemonitor.web.widget.enabled=true # default value
 
 # QA settings
 If everything runs smoothly, proceed with monitoring your QA environment. Now Elasticsearch comes into play as you’ll want to store and analyze request traces and server metrics. The Kibana Request Analysis dashboard will help you to detect, diagnose and fix application errors and performance issues. You’ll probably want to have the profiler activated to be able to analyze the call tree of particular requests in Kibana.
+
+`stagemonitor-qa.properties`:
 ```properties
 stagemonitor.elasticsearch.url=<your-es-url>
 ```
 
 # Production settings
 Now we’re ready for prime time. To impose the lowest overhead possible, we’ll deactivate the profiler and the reporting of request traces. So we’ll only be able to see performance graphs in the Kibana or Grafana dashboards (http://www.stagemonitor.org/#grafana-dashboards). Stagemonitor now periodically reports metrics to Elasticsearch. The overhead is negligible because only a few timestamps are collected. Stagemonitor uses the metrics (http://metrics.dropwizard.io) library to track the performance of each individual use case/business transaction like 'Search' or 'View Item Detail‘. The metrics library has a very low memory overhead as it just holds a representative sample of about 1000 response times (a double[]) per time to compute the relevant statistics (percentiles, avg, std, mean, ...)
+
+`stagemonitor-prod.properties`:
 ```properties
 # we don’t want customers to see the widget
 stagemonitor.web.widget.enabled=false 
