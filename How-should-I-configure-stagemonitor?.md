@@ -1,3 +1,5 @@
+Stagemonitor has a lot of configuration options that help you to manage the overhead in a very fine grained way.
+
 This describes a conservative and risk free approach to introduce stagemonitor into your application. The approach is to first enable stagemonitor in development, then in QA and finally in production. See [[Configuration Sources]] on how to handle different configurations for different environments.
 
 # Development settings
