@@ -36,7 +36,8 @@ stagemonitor.reporting.interval.elasticsearch=
 If you still have doubts about the performance of a specific feature or stagemonitor in general, consider starting to activate that feature on only one cluster node and compare the performance of the different nodes.
 
 ## Collecting request traces in production
-If you also want to collect request traces from production but are not sure how much network and disk space that will consume, you can limit how many request traces are sent to Elasticsearch per minute. 
+If you have a low to medium traffic site, you probably get away with collecting and storing each individual request trace. But on high traffic sites, you might want to report only a fraction of request traces. This technique is called sampling. With stagemonitor, you can limit how many request traces are sent to Elasticsearch per minute. 
+
 ```properties
 stagemonitor.requestmonitor.onlyReportNRequestsPerMinuteToElasticsearch
 ```
