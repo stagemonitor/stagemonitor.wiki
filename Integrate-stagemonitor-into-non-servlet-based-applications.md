@@ -35,3 +35,6 @@ public Object myEntryPoint(String arg1, Integer arg2) {
     }
 }
 ````
+
+# Example Project
+https://github.com/felixbarny/stagemonitor-standalone-test
