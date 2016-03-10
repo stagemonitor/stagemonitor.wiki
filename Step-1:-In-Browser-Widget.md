@@ -1,6 +1,6 @@
 # Dependencies
 ## stagemonitor
-This section uses the [VERSION] placeholder to refer to the latest version. Check [[https://github.com/stagemonitor/stagemonitor/releases]] for the latest version.
+This section uses the [VERSION] placeholder to refer to the latest version: [![Maven Central](https://maven-badges.herokuapp.com/maven-central/org.stagemonitor/stagemonitor-core/badge.svg)](https://maven-badges.herokuapp.com/maven-central/org.stagemonitor/stagemonitor-core)
 
 ### Gradle
 ```
