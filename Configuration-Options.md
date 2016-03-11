@@ -1,5 +1,7 @@
 See [[Configuration Sources]] on where to configure these options.
 
+# Overview
+## All Plugins
 * [Web Plugin](#web-plugin)
 * [Spring MVC Plugin](#spring-mvc-plugin)
 * [Resteasy Plugin](#resteasy-plugin)
@@ -7,6 +9,135 @@ See [[Configuration Sources]] on where to configure these options.
 * [Request Monitor Plugin](#request-monitor-plugin)
 * [JDBC Plugin](#jdbc-plugin)
 * [Core](#core)
+
+## Available Tags
+`security-relevant` `privacy` `metrics-store` `graphite` `influx-db` `elasticsearch` `important` `grafana` `advanced` 
+# Options by Plugin
+* [Web Plugin](#web-plugin)
+ * [Confidential request parameters (regex)](#confidential-request-parameters-(regex))
+ * [Collect HTTP headers](#collect-http-headers)
+ * [Analyze user agent](#analyze-user-agent)
+ * [Do not collect headers](#do-not-collect-headers)
+ * [In browser widget enabled](#in-browser-widget-enabled)
+ * [Group URLs regex](#group-urls-regex)
+ * [Enable Real User Monitoring](#enable-real-user-monitoring)
+ * [Collect Page Load Time data per request group](#collect-page-load-time-data-per-request-group)
+ * [Excluded paths](#excluded-paths)
+ * [Monitor only forwarded requests](#monitor-only-forwarded-requests)
+ * [Allowed origin](#allowed-origin)
+ * [The Jsonp callback parameter name](#the-jsonp-callback-parameter-name)
+ * [Request Exception Attributes](#request-exception-attributes)
+ * [Honor do not track header](#honor-do-not-track-header)
+* [Spring MVC Plugin](#spring-mvc-plugin)
+ * [Monitor only SpringMVC requests](#monitor-only-springmvc-requests)
+* [Resteasy Plugin](#resteasy-plugin)
+ * [Monitor only Resteasy reqeusts](#monitor-only-resteasy-reqeusts)
+* [EhCache Plugin](#ehcache-plugin)
+ * [EhCache cache name](#ehcache-cache-name)
+ * [Create timer for cache gets](#create-timer-for-cache-gets)
+* [Request Monitor Plugin](#request-monitor-plugin)
+ * [Number of warmup requests](#number-of-warmup-requests)
+ * [Number of warmup seconds](#number-of-warmup-seconds)
+ * [Collect request stats](#collect-request-stats)
+ * [Collect CPU time](#collect-cpu-time)
+ * [Activate Profiler](#activate-profiler)
+ * [Min execution time (nanos)](#min-execution-time-(nanos))
+ * [Min execution time (%)](#min-execution-time-(%))
+ * [Only report N requests per minute to ES](#only-report-n-requests-per-minute-to-es)
+ * [Log call tree](#log-call-tree)
+ * [Delete request traces after (days)](#delete-request-traces-after-(days))
+ * [Collect db time per request group](#collect-db-time-per-request-group)
+ * [Business Transaction naming strategy](#business-transaction-naming-strategy)
+ * [Anonymize IP Addresses](#anonymize-ip-addresses)
+ * [Pseudonymize Usernames](#pseudonymize-usernames)
+ * [Disclose users](#disclose-users)
+ * [Only report request traces with name to ES](#only-report-request-traces-with-name-to-es)
+ * [Only report N requests per minute to ES](#only-report-n-requests-per-minute-to-es)
+ * [Only log Elasticsearch request trace reports](#only-log-elasticsearch-request-trace-reports)
+ * [Exclude the Call Tree from Elasticsearch reports on x% of the fastest requests](#exclude-the-call-tree-from-elasticsearch-reports-on-x%-of-the-fastest-requests)
+ * [Unnest Exceptions](#unnest-exceptions)
+* [JDBC Plugin](#jdbc-plugin)
+ * [Collect SQLs in call tree](#collect-sqls-in-call-tree)
+ * [Collect prepared statement parameters](#collect-prepared-statement-parameters)
+ * [Class name of DataSource implementations](#class-name-of-datasource-implementations)
+* [Core](#core)
+ * [Activate stagemonitor](#activate-stagemonitor)
+ * [Internal monitoring](#internal-monitoring)
+ * [Reporting interval console](#reporting-interval-console)
+ * [Metrics aggregation interval](#metrics-aggregation-interval)
+ * [Expose MBeans](#expose-mbeans)
+ * [Reporting interval graphite](#reporting-interval-graphite)
+ * [Graphite host name](#graphite-host-name)
+ * [Carbon port](#carbon-port)
+ * [InfluxDB URL](#influxdb-url)
+ * [InfluxDB database](#influxdb-database)
+ * [Reporting interval InfluxDb](#reporting-interval-influxdb)
+ * [Reporting interval Elasticsearch](#reporting-interval-elasticsearch)
+ * [Only log Elasticsearch metric reports](#only-log-elasticsearch-metric-reports)
+ * [Delete ES metrics after (days)](#delete-es-metrics-after-(days))
+ * [Activate Hot-Cold Architecture](#activate-hot-cold-architecture)
+ * [Application name](#application-name)
+ * [Instance name](#instance-name)
+ * [Host name](#host-name)
+ * [Elasticsearch URL](#elasticsearch-url)
+ * [Elasticsearch configuration source profiles](#elasticsearch-configuration-source-profiles)
+ * [Deactivate stagemonitor if elasticsearch configuration source is down](#deactivate-stagemonitor-if-elasticsearch-configuration-source-is-down)
+ * [Excluded metrics (regex)](#excluded-metrics-(regex))
+ * [Disabled plugins](#disabled-plugins)
+ * [Configuration reload interval](#configuration-reload-interval)
+ * [Excluded packages](#excluded-packages)
+ * [Exclude containing](#exclude-containing)
+ * [Included packages](#included-packages)
+ * [Attach agent at runtime](#attach-agent-at-runtime)
+ * [Excluded Instrumenters](#excluded-instrumenters)
+ * [Grafana URL](#grafana-url)
+ * [Grafana API Key](#grafana-api-key)
+ * [Thread Pool Queue Capacity Limit](#thread-pool-queue-capacity-limit)
+
+# Options by Tag
+
+* `security-relevant` 
+ * [Confidential request parameters (regex)](#confidential-request-parameters-(regex))
+ * [Collect HTTP headers](#collect-http-headers)
+ * [Do not collect headers](#do-not-collect-headers)
+ * [Collect prepared statement parameters](#collect-prepared-statement-parameters)
+* `privacy` 
+ * [Honor do not track header](#honor-do-not-track-header)
+ * [Anonymize IP Addresses](#anonymize-ip-addresses)
+ * [Pseudonymize Usernames](#pseudonymize-usernames)
+ * [Disclose users](#disclose-users)
+* `metrics-store` 
+ * [Reporting interval graphite](#reporting-interval-graphite)
+ * [Graphite host name](#graphite-host-name)
+ * [Carbon port](#carbon-port)
+ * [InfluxDB URL](#influxdb-url)
+ * [InfluxDB database](#influxdb-database)
+ * [Reporting interval InfluxDb](#reporting-interval-influxdb)
+ * [Reporting interval Elasticsearch](#reporting-interval-elasticsearch)
+ * [Only log Elasticsearch metric reports](#only-log-elasticsearch-metric-reports)
+ * [Delete ES metrics after (days)](#delete-es-metrics-after-(days))
+ * [Activate Hot-Cold Architecture](#activate-hot-cold-architecture)
+* `graphite` 
+ * [Reporting interval graphite](#reporting-interval-graphite)
+ * [Graphite host name](#graphite-host-name)
+ * [Carbon port](#carbon-port)
+* `influx-db` 
+ * [InfluxDB URL](#influxdb-url)
+ * [InfluxDB database](#influxdb-database)
+ * [Reporting interval InfluxDb](#reporting-interval-influxdb)
+* `elasticsearch` 
+ * [Reporting interval Elasticsearch](#reporting-interval-elasticsearch)
+ * [Only log Elasticsearch metric reports](#only-log-elasticsearch-metric-reports)
+ * [Delete ES metrics after (days)](#delete-es-metrics-after-(days))
+ * [Activate Hot-Cold Architecture](#activate-hot-cold-architecture)
+* `important` 
+ * [Application name](#application-name)
+ * [Instance name](#instance-name)
+* `grafana` 
+ * [Grafana URL](#grafana-url)
+ * [Grafana API Key](#grafana-api-key)
+* `advanced` 
+ * [Thread Pool Queue Capacity Limit](#thread-pool-queue-capacity-limit)
 
 # Web Plugin
 
@@ -130,6 +261,16 @@ Key: `stagemonitor.requestmonitor.requestExceptionAttributes`
 
 Default Value: `javax.servlet.error.exception, exception, org.springframework.web.servlet.DispatcherServlet.EXCEPTION`
 
+## Honor do not track header
+
+When set to true, requests that include the dnt header won't be reported. Depending on your use case you might not be required to stop reporting request traces even if dnt is set. See https://tools.ietf.org/html/draft-mayer-do-not-track-00#section-9.3
+
+Key: `stagemonitor.web.honorDoNotTrackHeader`
+
+Default Value: `false`
+
+Tags: `privacy` 
+
 ***
 
 # Spring MVC Plugin
@@ -236,15 +377,13 @@ Key: `stagemonitor.profiler.minExecutionTimePercent`
 
 Default Value: `0.5`
 
-## Gather call tree every x requests to URL group
+## Only report N requests per minute to ES
 
-Defines after how many requests to a URL group a call tree should be collected.
+Limits the rate at which call trees are collected. Set to a value below 1 to deactivate call tree recording and to 1,000,000 or higher to always collect.
 
-Key: `stagemonitor.profiler.callStackEveryXRequestsToGroup`
+Key: `stagemonitor.requestmonitor.onlyReportNRequestsPerMinuteToElasticsearch`
 
-Default Value: `1`
-
-Tags: `deprecated` 
+Default Value: `1000000.0`
 
 ## Log call tree
 
@@ -287,6 +426,28 @@ Key: `stagemonitor.anonymizeIPs`
 
 Default Value: `true`
 
+Tags: `privacy` 
+
+## Pseudonymize Usernames
+
+Stagemonitor collects the user names which may be a privacy issue. If set to true, the user name will be pseudonymized (SHA1 hashed).
+
+Key: `stagemonitor.pseudonymize.username`
+
+Default Value: `false`
+
+Tags: `privacy` 
+
+## Disclose users
+
+When you pseudonymize user names and detect that a specific user seems malicious, you can disclose their real user name to make further investigations. Also, the IP won't be anonymized anymore for these users. If pseudonymizing user names is active you can specify a list of user name pseudonyms to disclose. If not, just use the plain user names to disclose their IP address.
+
+Key: `stagemonitor.disclose.users`
+
+Default Value: ``
+
+Tags: `privacy` 
+
 ## Only report request traces with name to ES
 
 Limits the reporting of request traces to Elasticsearch to requests with a certain name.
@@ -297,19 +458,35 @@ Default Value: ``
 
 ## Only report N requests per minute to ES
 
-Limits the rate at which request traces are reported to Elasticsearch. Set to a value below 1 to deactivate ES reporting and to Integer.MAX_VALUE to always report.
+Limits the rate at which request traces are reported to Elasticsearch. Set to a value below 1 to deactivate ES reporting and to 1,000,000 or higher to always report.
 
 Key: `stagemonitor.requestmonitor.onlyReportNRequestsPerMinuteToElasticsearch`
 
-Default Value: `2147483647`
+Default Value: `1000000.0`
 
 ## Only log Elasticsearch request trace reports
 
-If set to true, the request traces won't be reported to elasticsearch but instead logged in bulk format. The name of the logger is ElasticsearchRequestTraces. That way you can redirect the reporting to a separate log file and                                                                                       use logstash or a different external process to send the request traces to elasticsearch.
+If set to true, the request traces won't be reported to elasticsearch but instead logged in bulk format. The name of the logger is ElasticsearchRequestTraces. That way you can redirect the reporting to a separate log file and use logstash or a different external process to send the request traces to elasticsearch.
 
 Key: `stagemonitor.requestmonitor.elasticsearch.onlyLogElasticsearchRequestTraceReports`
 
 Default Value: `false`
+
+## Exclude the Call Tree from Elasticsearch reports on x% of the fastest requests
+
+Exclude the Call Tree from Elasticsearch report when the request was faster faster than x percent of requests with the same request name. This helps to reduce the network and disk overhead as uninteresting Call Trees (those which are comparatively fast) are excluded.Example: set to 1 to always exclude the Call Tree and to 0 to always include it. With a setting of 0.85, the Call Tree will only be reported for the slowest 25% of the requests.
+
+Key: `stagemonitor.requestmonitor.elasticsearch.excludeCallTreeFromElasticsearchReportWhenFasterThanXPercentOfRequests`
+
+Default Value: `0.0`
+
+## Unnest Exceptions
+
+Some Exceptions are so called 'nested exceptions' which wrap the actual cause of the exception. A prominent example is Spring's NestedServletException. In those cases it makes sense to unnest the exception to see the actual cause in the request analysis dashboard.
+
+Key: `stagemonitor.requestmonitor.unnestExeptions`
+
+Default Value: `org.springframework.web.util.NestedServletException`
 
 ***
 
@@ -383,7 +560,7 @@ Whether or not to expose all metrics as MBeans.
 
 Key: `stagemonitor.reporting.jmx`
 
-Default Value: `true`
+Default Value: `false`
 
 ## Reporting interval graphite
 
@@ -509,13 +686,22 @@ Default Value: `null`
 
 Tags: `important` 
 
+## Host name
+
+The host name.
+If this property is not set, the host name will default to resolving the host name for localhost, if this fails it will be loaded from the environment, either from COMPUTERNAME or HOSTNAME.
+
+Key: `stagemonitor.hostName`
+
+Default Value: `N51.isys-software.de`
+
 ## Elasticsearch URL
 
-The URL of the elasticsearch server that stores the call stacks. If the URL is not provided, the call stacks won't get stored.
+A comma separated list of the Elasticsearch URLs that store the request traces and metrics.
 
 Key: `stagemonitor.elasticsearch.url`
 
-Default Value: `null`
+Default Value: ``
 
 ## Elasticsearch configuration source profiles
 
@@ -563,7 +749,7 @@ Exclude packages and their sub-packages from the instrumentation (for example th
 
 Key: `stagemonitor.instrument.exclude`
 
-Default Value: `antlr, aopalliance, asm, c3p0, ch.qos, com.amazon, com.codahale, com.fasterxml, com.github, com.google, com.maxmind, com.oracle, com.p6spy, com.rome, com.spartial, com.sun, c                                                                                                                         om.thoughtworks, com.vaadin, commons-, dom4j, eclipse, java., javax., junit, net.java, net.sf, net.sourceforge, nz.net, ognl, oracle, org.antlr, org.apache, org.aspectj, org.codehaus, org.eclipse, org.freemarker, org.glassfish, org.groovy, org.hibernate, org.hsqldb, org.jadira, org.javassist, org.jboss, org.jdom, org.joda, org.jsoup, org.json, org.unbescape, org.elasticsearch, org.slf4j, org.springframework, org.stagemonitor, org.thymeleaf, org.yaml, org.wildfly, org.zeroturnaround, org.xml, io.dropwizard, freemarker, javassist, uadetector, p6spy, rome, sun, xerces, xml, xmpp`
+Default Value: `antlr, aopalliance, asm, c3p0, ch.qos, com.amazon, com.codahale, com.fasterxml, com.github, com.google, com.maxmind, com.oracle, com.p6spy, com.rome, com.spartial, com.sun, com.thoughtworks, com.vaadin, commons-, dom4j, eclipse, java., javax., junit, net.java, net.sf, net.sourceforge, nz.net, ognl, oracle, org.antlr, org.apache, org.aspectj, org.codehaus, org.eclipse, org.freemarker, org.glassfish, org.groovy, org.hibernate, org.hsqldb, org.jadira, org.javassist, org.jboss, org.jdom, org.joda, org.jsoup, org.json, org.unbescape, org.elasticsearch, org.slf4j, org.springframework, org.stagemonitor, org.thymeleaf, org.yaml, org.wildfly, org.zeroturnaround, org.xml, io.dropwizard, freemarker, javassist, uadetector, p6spy, rome, sun, xerces, xml, xmpp`
 
 ## Exclude containing
 
