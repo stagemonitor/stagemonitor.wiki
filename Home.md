@@ -6,14 +6,15 @@ To get started with stagemonitor, check out the [installation](https://github.co
 ## Architecture
 ```
 ,-----------------.      ,-------------.     ,---------------------------.
-|Your application |      |Elasticsearch|     | Kibana/Grafana            |
-|                 |      |(or Graphite/|     | The Kibana and Grafana    |
+| Your Java       |      |Elasticsearch|     | Kibana/Grafana            |
+| application     |      |(or Graphite/|     | The Kibana and Grafana    |
 | ,-------------. |      | InfluxDB)   |     | dashboards visualize      |
 | |stagemonitor |-------->             <-----| metrics and let you       |
 | '-----+-------' |  |   |             |     | analyze captured requests |
 `-------|---------'  |   `-------------'     `---------------------------'
         |            |
-        |      Stagemonitor sends metrics and details
+        |      The sagemonitor agent sits inside your 
+        |      application and sends metrics and details
         |      about requests (request traces)
         |      to Elasticsearch. Metrics can optionally
         |      be sent to Graphite or InfluxDB.
