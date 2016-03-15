@@ -10,29 +10,29 @@ Stagemonitor includes an agent that sits inside your Java application and sends 
 
 # Architecture
 ```
-,-----------------.      ,-------------.     ,---------------------------.
-| Your Java       |      |Elasticsearch|     | Kibana/Grafana            |
-| application     |      |(or Graphite/|     | The Kibana and Grafana    |
-| ,-------------. |      | InfluxDB)   |     | dashboards visualize      |
-| |stagemonitor |-------->             <-----| metrics and let you       |
-| '-----+-------' |  |   |             |     | analyze captured requests |
-`-------|---------'  |   `-------------'     `---------------------------'
-        |            |
-        |      The sagemonitor agent sits inside your 
-        |      application and sends metrics and details
-        |      about requests (request traces)
-        |      to Elasticsearch. Metrics can optionally
-        |      be sent to Graphite or InfluxDB.
-,-------v-----------.
-| In browser widget |
-|                   |
-| Lets you analyze  |
-| metrics and call  |
-| trees in your     |
-| browser without   |
-| installing a      |
-| backend           |
-`-------------------'
+┌─────────────────┐      ┌─────────────┐     ┌───────────────────────────┐
+│ Your Java       │      │Elasticsearch│     │ Kibana/Grafana            │
+│ application     │      │(or Graphite/│     │ The Kibana and Grafana    │
+│ ┌─────────────┐ │      │ InfluxDB)   │     │ dashboards visualize      │
+│ │stagemonitor │────────>             <─────│ metrics and let you       │
+│ ┘─────+───────┘ │  │   │             │     │ analyze captured requests │
+└───────│─────────┘  │   └─────────────┘     └───────────────────────────┘
+        │            │
+        │      The sagemonitor agent sits inside your 
+        │      application and sends metrics and details
+        │      about requests (request traces)
+        │      to Elasticsearch. Metrics can optionally
+        │      be sent to Graphite or InfluxDB.
+┌───────v───────────┐
+│ In browser widget │
+│                   │
+│ Lets you analyze  │
+│ metrics and call  │
+│ trees in your     │
+│ browser without   │
+│ installing a      │
+│ backend           │
+└───────────────────┘
 ```
 
 # What are the main Features and use cases?
