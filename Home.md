@@ -14,8 +14,8 @@ Stagemonitor includes an agent that sits inside your Java application and sends 
 │ Your Java       │      │Elasticsearch│     │ Kibana/Grafana            │
 │ application     │      │(or Graphite/│     │ The Kibana and Grafana    │
 │ ┌─────────────┐ │      │ InfluxDB)   │     │ dashboards visualize      │
-│ │stagemonitor │────────>             <─────│ metrics and let you       │
-│ ┘─────+───────┘ │  │   │             │     │ analyze captured requests │
+│ │stagemonitor │────┬───>             <─────│ metrics and let you       │
+│ └─────┬───────┘ │  │   │             │     │ analyze captured requests │
 └───────│─────────┘  │   └─────────────┘     └───────────────────────────┘
         │            │
         │      The sagemonitor agent sits inside your 
