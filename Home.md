@@ -6,7 +6,7 @@ To get started with stagemonitor, check out the [installation](https://github.co
 # What is stagemonitor?
 Stagemonitor is an open source java application performance monitoring solution which gives you all the tools you need in development, quality assurance and production to monitor the performance of your Java web app. Stagemonitor was built with clustered application stacks in mind and it is possible to view historical as well as live data from your cluster or your developer server.
 
-Stagemonitor includes an agent that sits inside your Java application an sends metrics and request traces to a central database. It also includes dashboards to visualize and analyze the metrics and requests. While it is specialized in web applications, stagemonitor also has support for [other types of applications](https://github.com/stagemonitor/stagemonitor/wiki/Integrate-stagemonitor-into-non-servlet-based-applications).
+Stagemonitor includes an agent that sits inside your Java application and sends metrics and request traces to a central database. It also includes dashboards to visualize and analyze the metrics and requests. While it is specialized in web applications, stagemonitor also has support for [other types of applications](https://github.com/stagemonitor/stagemonitor/wiki/Integrate-stagemonitor-into-non-servlet-based-applications).
 
 # Architecture
 ```
