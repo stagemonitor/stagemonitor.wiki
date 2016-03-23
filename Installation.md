@@ -22,9 +22,7 @@ mvn tomcat7:run
 # Option 3: Set up stagemonitor with your own Application
 You can also view the commits of the example integration of stagemonitor into the demo application Spring PetClinic: https://github.com/stagemonitor/spring-petclinic/commits/master
 
- * [Step 1: Prerequisites](https://github.com/stagemonitor/stagemonitor/wiki/Step-1:-Prerequisites)
- * [Step 2: Log Only Monitoring/In Browser Widget](https://github.com/stagemonitor/stagemonitor/wiki/Step-2%3A-In-Browser-Widget)
- * [Step 3: Requests and Call Stacks Dashboard](https://github.com/stagemonitor/stagemonitor/wiki/Step-3:-Requests-and-Call-Stacks-Dashboard)
- * [Step 4: Metrics Dashboard](https://github.com/stagemonitor/stagemonitor/wiki/Step-4:-Metrics-Dashboard)
- * [Next Steps](Next-Steps)
-
+ * [[Step 1: In Browser Widget]]
+ * [[Step 2: Request Analysis Dashboard]]
+ * [[Step 3: Metrics Dashboard]]
+ * [[Next Steps]]
