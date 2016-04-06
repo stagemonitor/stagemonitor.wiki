@@ -11,7 +11,7 @@ See [[Configuration Sources]] on where to configure these options.
 * [Core](#core)
 
 ## Available Tags
-`security-relevant` `privacy` `metrics-store` `graphite` `influx-db` `elasticsearch` `important` `grafana` `advanced` 
+`security-relevant` `privacy` `experimental` `metrics-store` `graphite` `influx-db` `elasticsearch` `important` `grafana` `advanced` 
 # Options by Plugin
 * [Web Plugin](#web-plugin)
  * [Confidential request parameters (regex)](#confidential-request-parameters-regex)
@@ -43,6 +43,7 @@ See [[Configuration Sources]] on where to configure these options.
  * [Activate Profiler](#activate-profiler)
  * [Min execution time (nanos)](#min-execution-time-nanos)
  * [Min execution time (%)](#min-execution-time-)
+ * [Activate Profiler Object Pooling](#activate-profiler-object-pooling)
  * [Only report N requests per minute to ES](#only-report-n-requests-per-minute-to-es)
  * [Log call tree](#log-call-tree)
  * [Delete request traces after (days)](#delete-request-traces-after-days)
@@ -82,7 +83,7 @@ See [[Configuration Sources]] on where to configure these options.
  * [Elasticsearch URL](#elasticsearch-url)
  * [Elasticsearch configuration source profiles](#elasticsearch-configuration-source-profiles)
  * [Deactivate stagemonitor if elasticsearch configuration source is down](#deactivate-stagemonitor-if-elasticsearch-configuration-source-is-down)
- * [Excluded metrics (regex)](#excluded-metrics-regex)
+ * [Excluded metric names](#excluded-metric-names)
  * [Disabled plugins](#disabled-plugins)
  * [Configuration reload interval](#configuration-reload-interval)
  * [Excluded packages](#excluded-packages)
@@ -106,6 +107,8 @@ See [[Configuration Sources]] on where to configure these options.
  * [Anonymize IP Addresses](#anonymize-ip-addresses)
  * [Pseudonymize Usernames](#pseudonymize-usernames)
  * [Disclose users](#disclose-users)
+* `experimental` 
+ * [Activate Profiler Object Pooling](#activate-profiler-object-pooling)
 * `metrics-store` 
  * [Reporting interval graphite](#reporting-interval-graphite)
  * [Graphite host name](#graphite-host-name)
@@ -376,6 +379,16 @@ Don't show methods that executed faster than this value in the call tree (0.5 or
 Key: `stagemonitor.profiler.minExecutionTimePercent`
 
 Default Value: `0.5`
+
+## Activate Profiler Object Pooling
+
+Activates the experimental object pooling feature for the profiler. When enabled, instances of CallStackElement are not garbage collected but put into an object pool when not needed anymore. When we need a new instance of CallStackElement, it is not created with `new CallStackElement()` but taken from the pool instead. This aims to reduce heap usage and garbage collections caused by stagemonitor.
+
+Key: `stagemonitor.profiler.objectPooling`
+
+Default Value: `false`
+
+Tags: `experimental` 
 
 ## Only report N requests per minute to ES
 
@@ -693,7 +706,7 @@ If this property is not set, the host name will default to resolving the host na
 
 Key: `stagemonitor.hostName`
 
-Default Value: `N51.isys-software.de`
+Default Value: `N51.local`
 
 ## Elasticsearch URL
 
@@ -719,7 +732,7 @@ Key: `stagemonitor.elasticsearch.configurationSource.deactivateStagemonitorIfEsI
 
 Default Value: `true`
 
-## Excluded metrics (regex)
+## Excluded metric names
 
 A comma separated list of metric names that should not be collected.
 
@@ -749,7 +762,7 @@ Exclude packages and their sub-packages from the instrumentation (for example th
 
 Key: `stagemonitor.instrument.exclude`
 
-Default Value: `antlr, aopalliance, asm, c3p0, ch.qos, com.amazon, com.codahale, com.fasterxml, com.github, com.google, com.maxmind, com.oracle, com.p6spy, com.rome, com.spartial, com.sun, com.thoughtworks, com.vaadin, commons-, dom4j, eclipse, java., javax., junit, net.java, net.sf, net.sourceforge, nz.net, ognl, oracle, org.antlr, org.apache, org.aspectj, org.codehaus, org.eclipse, org.freemarker, org.glassfish, org.groovy, org.hibernate, org.hsqldb, org.jadira, org.javassist, org.jboss, org.jdom, org.joda, org.jsoup, org.json, org.unbescape, org.elasticsearch, org.slf4j, org.springframework, org.stagemonitor, org.thymeleaf, org.yaml, org.wildfly, org.zeroturnaround, org.xml, io.dropwizard, freemarker, javassist, uadetector, p6spy, rome, sun, xerces, xml, xmpp`
+Default Value: ``
 
 ## Exclude containing
 
@@ -814,3 +827,4 @@ Default Value: `1000`
 Tags: `advanced` 
 
 ***
+
