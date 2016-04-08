@@ -14,30 +14,7 @@ on that node the index will be optimized for storage efficiency, faster querying
 This process is triggered every night.
 
 # Configuration
-## Reporting interval Elasticsearch
-
-The amount of time between the metrics are reported to Elasticsearch (in seconds).
-
-Key: `stagemonitor.reporting.interval.elasticsearch`
-
-Default Value: `60`
-
-Tags: `metrics-store` `elasticsearch` 
-
-## Delete ES metrics after (days)
-
-The number of days after the metrics stored in elasticsearch should be deleted. Set below 1 to deactivate.
-
-Key: `stagemonitor.reporting.elasticsearch.deleteMetricsAfterDays`
-
-Default Value: `-1`
-
-Tags: `metrics-store` `elasticsearch` 
-
-## Elasticsearch URL
-
-The URL of the elasticsearch server that stores the metrics.
-
-Key: `stagemonitor.elasticsearch.url`
-
-Default Value: `null`
+ * [Reporting interval Elasticsearch](#reporting-interval-elasticsearch)
+ * [Only log Elasticsearch metric reports](#only-log-elasticsearch-metric-reports)
+ * [Delete ES metrics after (days)](#delete-es-metrics-after-days)
+ * [Activate Hot-Cold Architecture](#activate-hotcold-architecture)
