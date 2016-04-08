@@ -43,4 +43,10 @@ stagemonitor.requestmonitor.onlyReportNRequestsPerMinuteToElasticsearch
 ```
 
 ## Collecting Call Trees in production
-`TODO`
+Collecting call trees yield different types of overhead. Stagemonitor lets you fine tune the impact of it. 
+
+The most obvious overhead is the time and memory it takes to collect the call tree. With the option
+[Only report N call trees per minute](https://github.com/stagemonitor/stagemonitor/wiki/Configuration-Options#only-report-n-call-trees-per-minute) you can control the sampling interval of the profiler.
+
+
+Another type of overhead is the network utilization for the transmission and the disk space to store the request traces. To make the call trees smaller, you can define the [Min execution time (%)](https://github.com/stagemonitor/stagemonitor/wiki/Configuration-Options#min-execution-time-) - a relative threshold for the execution time. If an entry of the tree is faster (and thus probably not interesting) than the threshold, it is excluded from the call tree. Another interesting option is to [Exclude the Call Tree from Elasticsearch reports on x% of the fastest requests](https://github.com/stagemonitor/stagemonitor/wiki/Configuration-Options#exclude-the-call-tree-from-elasticsearch-reports-on-x-of-the-fastest-requests). That way, call trees are only transmitted and stored on requests that are performing poorly in comparison to others of the same type. 
