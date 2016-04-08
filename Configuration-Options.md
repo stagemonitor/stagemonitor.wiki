@@ -1,3 +1,5 @@
+Stagemonitor has a lot of configuration options which let you customize the behavior and tune the overhead stagemonitor imposes for different environments. If you are overwhelmed, look at the [[How should I configure stagemonitor?]] guide. All configuration options are categorized by their [plugin](#options-by-plugin) and some options are also associated with a [tag](#options-by-tag).
+
 See [[Configuration Sources]] on where to configure these options.
 
 # Overview
@@ -44,7 +46,7 @@ See [[Configuration Sources]] on where to configure these options.
  * [Min execution time (nanos)](#min-execution-time-nanos)
  * [Min execution time (%)](#min-execution-time-)
  * [Activate Profiler Object Pooling](#activate-profiler-object-pooling)
- * [Only report N requests per minute to ES](#only-report-n-requests-per-minute-to-es)
+ * [Only report N call trees per minute](#only-report-n-call-trees-per-minute)
  * [Log call tree](#log-call-tree)
  * [Delete request traces after (days)](#delete-request-traces-after-days)
  * [Collect db time per request group](#collect-db-time-per-request-group)
@@ -390,11 +392,11 @@ Default Value: `false`
 
 Tags: `experimental` 
 
-## Only report N requests per minute to ES
+## Only report N call trees per minute
 
 Limits the rate at which call trees are collected. Set to a value below 1 to deactivate call tree recording and to 1,000,000 or higher to always collect.
 
-Key: `stagemonitor.requestmonitor.onlyReportNRequestsPerMinuteToElasticsearch`
+Key: `stagemonitor.requestmonitor.onlyCollectNCallTreesPerMinute`
 
 Default Value: `1000000.0`
 
@@ -827,4 +829,3 @@ Default Value: `1000`
 Tags: `advanced` 
 
 ***
-
