@@ -1,10 +1,6 @@
 # Initialize stagemonitor
-The first thing is to make sure stagemonitor's ClassFileTransformer gets initialized. There are two ways to do that.
+The first thing is to make sure stagemonitor's ClassFileTransformer gets initialized.
 
-## Initialize via javaagent
-Start your application with the -javaagent option: ` -javaagent:/path/to/stagemonitor-javaagent-<version>.jar`
-
-## Programatic initialization
 Just call `Stagemonitor.init()` as early as possible in the lifecycle of your application. Ideally call it in the first line of your `main` method. The earlier stagemonitor is initialized the less files have to be retransformend, which is a expensive operation.
 
 # Monitor your methods
