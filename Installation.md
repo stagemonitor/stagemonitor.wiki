@@ -1,5 +1,13 @@
 # Requirements
-JVM: At least Java 6. A JDK is strongly recommended. If you want to use stagemonitor with a JRE, you have to add the following command line argument to the start of the JVM: `-javaagent:/path/to/byte-buddy-agent-<version>.jar`
+|   |   |
+|---|---|
+|JVM | >= Java 6. A JDK is strongly recommended. If you want to use stagemonitor with a JRE, you have to add the following command line argument to the start of the JVM: `-javaagent:/path/to/byte-buddy-agent-<version>.jar`|
+| Servlet API | >=3 |
+| Elasticsearch | >= 2 |
+| Grafana | >= 2 |
+| Kibana | >= 4 |
+
+
 
 # Option 1: Live Demo
 If you just want to play with the in browser widget you can visit http://stagemonitor-demo.isys-software.de. Currently, there is no live demo for the Kibana and Grafana dashboards.
