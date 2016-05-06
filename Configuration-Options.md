@@ -13,10 +13,10 @@ See [[Configuration Sources]] on where to configure these options.
 * [Core](#core)
 
 ## Available Tags
-`security-relevant` `privacy` `experimental` `metrics-store` `graphite` `influx-db` `elasticsearch` `important` `grafana` `advanced` 
+`security-relevant` `deprecated` `privacy` `experimental` `elasticsearch` `metrics-store` `graphite` `influx-db` `important` `grafana` `advanced` 
 # Options by Plugin
 * [Web Plugin](#web-plugin)
- * [Confidential request parameters (regex)](#confidential-request-parameters-regex)
+ * [Deprecated: Confidential request parameters (regex)](#deprecated-confidential-request-parameters-regex)
  * [Collect HTTP headers](#collect-http-headers)
  * [Analyze user agent](#analyze-user-agent)
  * [Do not collect headers](#do-not-collect-headers)
@@ -59,6 +59,9 @@ See [[Configuration Sources]] on where to configure these options.
  * [Only log Elasticsearch request trace reports](#only-log-elasticsearch-request-trace-reports)
  * [Exclude the Call Tree from Elasticsearch reports on x% of the fastest requests](#exclude-the-call-tree-from-elasticsearch-reports-on-x-of-the-fastest-requests)
  * [Unnest Exceptions](#unnest-exceptions)
+ * [Ignore Exceptions](#ignore-exceptions)
+ * [Confidential parameters (regex)](#confidential-parameters-regex)
+ * [ES Request Index Template](#es-request-index-template)
 * [JDBC Plugin](#jdbc-plugin)
  * [Collect SQLs in call tree](#collect-sqls-in-call-tree)
  * [Collect prepared statement parameters](#collect-prepared-statement-parameters)
@@ -93,17 +96,22 @@ See [[Configuration Sources]] on where to configure these options.
  * [Included packages](#included-packages)
  * [Attach agent at runtime](#attach-agent-at-runtime)
  * [Excluded Instrumenters](#excluded-instrumenters)
+ * [Debug instrumentation](#debug-instrumentation)
  * [Grafana URL](#grafana-url)
  * [Grafana API Key](#grafana-api-key)
  * [Thread Pool Queue Capacity Limit](#thread-pool-queue-capacity-limit)
+ * [ES Metrics Index Template](#es-metrics-index-template)
 
 # Options by Tag
 
 * `security-relevant` 
- * [Confidential request parameters (regex)](#confidential-request-parameters-regex)
+ * [Deprecated: Confidential request parameters (regex)](#deprecated-confidential-request-parameters-regex)
  * [Collect HTTP headers](#collect-http-headers)
  * [Do not collect headers](#do-not-collect-headers)
+ * [Confidential parameters (regex)](#confidential-parameters-regex)
  * [Collect prepared statement parameters](#collect-prepared-statement-parameters)
+* `deprecated` 
+ * [Deprecated: Confidential request parameters (regex)](#deprecated-confidential-request-parameters-regex)
 * `privacy` 
  * [Honor do not track header](#honor-do-not-track-header)
  * [Anonymize IP Addresses](#anonymize-ip-addresses)
@@ -111,6 +119,14 @@ See [[Configuration Sources]] on where to configure these options.
  * [Disclose users](#disclose-users)
 * `experimental` 
  * [Activate Profiler Object Pooling](#activate-profiler-object-pooling)
+* `elasticsearch` 
+ * [ES Request Index Template](#es-request-index-template)
+ * [Reporting interval Elasticsearch](#reporting-interval-elasticsearch)
+ * [Only log Elasticsearch metric reports](#only-log-elasticsearch-metric-reports)
+ * [Delete ES metrics after (days)](#delete-es-metrics-after-days)
+ * [Activate Hot-Cold Architecture](#activate-hotcold-architecture)
+ * [Elasticsearch URL](#elasticsearch-url)
+ * [ES Metrics Index Template](#es-metrics-index-template)
 * `metrics-store` 
  * [Reporting interval graphite](#reporting-interval-graphite)
  * [Graphite host name](#graphite-host-name)
@@ -122,6 +138,7 @@ See [[Configuration Sources]] on where to configure these options.
  * [Only log Elasticsearch metric reports](#only-log-elasticsearch-metric-reports)
  * [Delete ES metrics after (days)](#delete-es-metrics-after-days)
  * [Activate Hot-Cold Architecture](#activate-hotcold-architecture)
+ * [ES Metrics Index Template](#es-metrics-index-template)
 * `graphite` 
  * [Reporting interval graphite](#reporting-interval-graphite)
  * [Graphite host name](#graphite-host-name)
@@ -130,11 +147,6 @@ See [[Configuration Sources]] on where to configure these options.
  * [InfluxDB URL](#influxdb-url)
  * [InfluxDB database](#influxdb-database)
  * [Reporting interval InfluxDb](#reporting-interval-influxdb)
-* `elasticsearch` 
- * [Reporting interval Elasticsearch](#reporting-interval-elasticsearch)
- * [Only log Elasticsearch metric reports](#only-log-elasticsearch-metric-reports)
- * [Delete ES metrics after (days)](#delete-es-metrics-after-days)
- * [Activate Hot-Cold Architecture](#activate-hotcold-architecture)
 * `important` 
  * [Application name](#application-name)
  * [Instance name](#instance-name)
@@ -146,16 +158,16 @@ See [[Configuration Sources]] on where to configure these options.
 
 # Web Plugin
 
-## Confidential request parameters (regex)
+## Deprecated: Confidential request parameters (regex)
 
-A list of request parameter name patterns that should not be collected.
+Deprecated, use stagemonitor.requestmonitor.requestparams.confidential.regex instead.A list of request parameter name patterns that should not be collected.
 A request parameter is either a query string or a application/x-www-form-urlencoded request body (POST form content)
 
 Key: `stagemonitor.requestmonitor.http.requestparams.confidential.regex`
 
 Default Value: `(?i).*pass.*, (?i).*credit.*, (?i).*pwd.*`
 
-Tags: `security-relevant` 
+Tags: `security-relevant` `deprecated` 
 
 ## Collect HTTP headers
 
@@ -503,6 +515,35 @@ Key: `stagemonitor.requestmonitor.unnestExeptions`
 
 Default Value: `org.springframework.web.util.NestedServletException`
 
+## Ignore Exceptions
+
+The class names of exception to ignore. These exceptions won't show up in the request trace and won't cause the error flag of the request trace to be set to true.
+
+Key: `stagemonitor.requestmonitor.ignoreExeptions`
+
+Default Value: ``
+
+## Confidential parameters (regex)
+
+A list of request parameter name patterns that should not be collected.
+In the context of a HTTP request, a request parameter is either a query string or a application/x-www-form-urlencoded request body (POST form content). In the context of a method invocation monitored with @MonitorRequests,this refers to the parameter name of the monitored method. Note that you have to compile your classeswith 'vars' debug information.
+
+Key: `stagemonitor.requestmonitor.params.confidential.regex`
+
+Default Value: `(?i).*pass.*, (?i).*credit.*, (?i).*pwd.*, (?i)pw`
+
+Tags: `security-relevant` 
+
+## ES Request Index Template
+
+The classpath location of the index template that is used for the stagemonitor-requests-* indices. By specifying the location to your own template, you can fully customize the index template.
+
+Key: `stagemonitor.requestmonitor.elasticsearch.requestIndexTemplate`
+
+Default Value: `stagemonitor-elasticsearch-request-index-template.json`
+
+Tags: `elasticsearch` 
+
 ***
 
 # JDBC Plugin
@@ -531,7 +572,7 @@ The class name of all known javax.sql.DataSource implementations. If your favour
 
 Key: `stagemonitor.instrument.jdbc.dataSource.implementations`
 
-Default Value: `org.apache.tomcat.jdbc.pool.DataSource, org.apache.tomcat.dbcp.dbcp.PoolingDataSource, org.apache.commons.dbcp2.PoolingDataSource, org.apache.commons.dbcp.PoolingDataSource, com.mchange.v2.c3p0.AbstractPoolBackedDataSource, com.mchange.v2.c3p0.PoolBackedDataSource, com.mchange.v2.c3p0.ComboPooledDataSource, com.jolbox.bonecp.BoneCPDataSource, snaq.db.DBPoolDataSource, com.zaxxer.hikari.HikariDataSource, org.jboss.jca.adapters.jdbc.WrapperDataSource, org.springframework.jdbc.datasource.SingleConnectionDataSource, org.springframework.jdbc.datasource.DriverManagerDataSource, org.springframework.jdbc.datasource.SimpleDriverDataSource`
+Default Value: `org.apache.tomcat.jdbc.pool.DataSource, org.apache.tomcat.dbcp.dbcp.PoolingDataSource, org.apache.tomcat.jdbc.pool.DataSourceProxy, org.apache.commons.dbcp2.PoolingDataSource, org.apache.commons.dbcp.PoolingDataSource, com.mchange.v2.c3p0.AbstractPoolBackedDataSource, com.mchange.v2.c3p0.PoolBackedDataSource, com.mchange.v2.c3p0.ComboPooledDataSource, com.jolbox.bonecp.BoneCPDataSource, snaq.db.DBPoolDataSource, com.zaxxer.hikari.HikariDataSource, org.jboss.jca.adapters.jdbc.WrapperDataSource, org.springframework.jdbc.datasource.AbstractDriverBasedDataSource`
 
 ***
 
@@ -708,7 +749,7 @@ If this property is not set, the host name will default to resolving the host na
 
 Key: `stagemonitor.hostName`
 
-Default Value: `N51.local`
+Default Value: `N51.fritz.box`
 
 ## Elasticsearch URL
 
@@ -717,6 +758,8 @@ A comma separated list of the Elasticsearch URLs that store the request traces a
 Key: `stagemonitor.elasticsearch.url`
 
 Default Value: ``
+
+Tags: `elasticsearch` 
 
 ## Elasticsearch configuration source profiles
 
@@ -792,11 +835,19 @@ Default Value: `true`
 
 ## Excluded Instrumenters
 
-A list of the simple class names of StagemonitorJavassistInstrumenters that should not be applied
+A list of the simple class names of StagemonitorByteBuddyTransformers that should not be applied
 
 Key: `stagemonitor.instrument.excludedInstrumenter`
 
 Default Value: ``
+
+## Debug instrumentation
+
+Set to true to log additional information and warnings during the instrumentation process.
+
+Key: `stagemonitor.instrument.debug`
+
+Default Value: `false`
 
 ## Grafana URL
 
@@ -827,5 +878,15 @@ Key: `stagemonitor.threadPools.queueCapacityLimit`
 Default Value: `1000`
 
 Tags: `advanced` 
+
+## ES Metrics Index Template
+
+The classpath location of the index template that is used for the stagemonitor-metrics-* indices. By specifying the location to your own template, you can fully customize the index template.
+
+Key: `stagemonitor.reporting.elasticsearch.metricsIndexTemplate`
+
+Default Value: `stagemonitor-elasticsearch-metrics-index-template.json`
+
+Tags: `metrics-store` `elasticsearch` 
 
 ***
