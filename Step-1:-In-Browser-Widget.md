@@ -42,6 +42,9 @@ Make sure, that you have set the `display-name`. Alternatively, you can use the 
 <display-name>name of your application</display-name>
 ```
 
+# Installing the agent
+Stagemonitor uses bytecode manipulation to instrument certain classes. In order to do so, a java agent has to be attached. In case your application runs on a JDK, stagemonitor uses [runtime attachment](https://docs.oracle.com/javase/8/docs/jdk/api/attach/spec/com/sun/tools/attach/VirtualMachine.html#loadAgent-java.lang.String-) to install the agent. That means you don't have to do anything as stagemonitor can take care of it. However, if you want to use stagemonitor with a JRE, you have to add the following command line argument to the start of the JVM: `-javaagent:/path/to/byte-buddy-agent-<version>.jar`. It's highly recommended to use the same byte buddy agent version as specified in the `pom.xml` file of [`stagemonitor-core`](https://maven-badges.herokuapp.com/maven-central/org.stagemonitor/stagemonitor-core).
+
 # Create stagemonitor configuration file
 
 To configure stagemonitor, create a `stagemonitor.properties` file at `src/main/resources`. If you are not using a maven-style project layout just make sure that the file is located at the root of the classpath. In the end it has to be under `WEB-INF/classes`, if you have a web application.
