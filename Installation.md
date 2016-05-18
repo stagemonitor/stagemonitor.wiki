@@ -38,4 +38,4 @@ You can also view the commits of the example integration of stagemonitor into th
  * [[Step 3: Metrics Dashboard]]
  * [[Next Steps]]
 
-If you want to include stagemonitor into a non servlet based environment, look [here](https://github.com/stagemonitor/stagemonitor/wiki/Integrate-stagemonitor-into-non-servlet-based-applications)
+If you want to include stagemonitor into a non servlet based application, look [here](https://github.com/stagemonitor/stagemonitor/wiki/Integrate-stagemonitor-into-non-servlet-based-applications)
