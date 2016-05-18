@@ -73,6 +73,15 @@ Please do read the [configuration options](https://github.com/stagemonitor/stage
 # Embedded Servlet Containers
 Most embedded servlet containers require manual initialization because they typically disable class path scanning to increase startup times.
 
+You should always initialize stagemonitor preferably in the first line of your main method:
+
+```java
+public static void main(String[] args) {
+    Stagemonitor.init();
+    ...
+}
+```
+
 ## Spring Boot
 If you are using spring boot and are not creating a war that is deployed on a servlet container, you need to add a little workaround:
 
