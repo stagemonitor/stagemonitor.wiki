@@ -59,7 +59,52 @@ public Object myEntryPoint(String arg1, Integer arg2) {
         requestMonitor.monitorStop();
     }
 }
-````
+```
+
+## Custom Instrumentation
+
+You can write your own bytecode transformers to monitor certain classes and methods. This is way easier than it sounds as stagemonitor already comes with base classes to make your life easier. 
+
+### 1. Step: Implement class extending AbstractMonitorRequestsTransformer
+
+Example
+
+```
+import org.stagemonitor.requestmonitor.AbstractMonitorRequestsTransformer;
+
+import net.bytebuddy.description.method.MethodDescription.InDefinedShape;
+import net.bytebuddy.description.type.TypeDescription;
+import net.bytebuddy.matcher.ElementMatcher.Junction;
+
+import static net.bytebuddy.matcher.ElementMatchers.*;
+
+public class DelegatesRequestMonitorTransformer extends AbstractMonitorRequestsTransformer {
+
+	@Override
+	protected Junction<TypeDescription> getIncludeTypeMatcher() {
+		return super.getIncludeTypeMatcher().and(
+				nameEndsWith("Delegate")
+				.and(nameContains(".delegates."))
+				.and(not(nameEndsWith("GlobalBusinessDelegate")))
+				.and(not(nameEndsWith("BaseBusinessDelegate"))));
+	}
+
+	@Override
+	protected Junction<InDefinedShape> getExtraMethodElementMatcher() {
+		return not(named("getInstance")).and(isPublic());
+	}		
+}
+
+```
+
+You can also look at the following classes for inspirations: [RemoteEjbMonitorTransformer](https://github.com/stagemonitor/stagemonitor/blob/master/stagemonitor-requestmonitor/src/main/java/org/stagemonitor/requestmonitor/ejb/RemoteEjbMonitorTransformer.java), [ClassLevelMonitorRequestsTransformer](https://github.com/stagemonitor/stagemonitor/blob/master/stagemonitor-requestmonitor/src/main/java/org/stagemonitor/requestmonitor/ClassLevelMonitorRequestsTransformer.java) and [MethodLevelMonitorRequestsTransformer](https://github.com/stagemonitor/stagemonitor/blob/master/stagemonitor-requestmonitor/src/main/java/org/stagemonitor/requestmonitor/MethodLevelMonitorRequestsTransformer.java).
+
+### 2. Step: Register service
+Create file `src/main/resources/META-INF/services/org.stagemonitor.core.instrument.StagemonitorByteBuddyTransformer` and add the qualified class name of your transformer:
+
+```
+com.example.DelegatesRequestMonitorTransformer
+```
 
 # Example Project
 https://github.com/felixbarny/stagemonitor-standalone-test
