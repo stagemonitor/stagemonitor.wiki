@@ -3,7 +3,7 @@
 This section uses the [VERSION] placeholder to refer to the latest version: [![Maven Central](https://maven-badges.herokuapp.com/maven-central/org.stagemonitor/stagemonitor-core/badge.svg)](https://maven-badges.herokuapp.com/maven-central/org.stagemonitor/stagemonitor-core)
 
 ### Gradle
-```
+```gradle
 dependencies {
 	...
 	compile 'org.stagemonitor:stagemonitor-web:[VERSION]'
@@ -11,7 +11,7 @@ dependencies {
 }
 ```
 ### Maven
-```
+```xml
 <project>
   ...
   <dependencies>
@@ -47,7 +47,7 @@ stagemonitor-web requires at least servlet-api 3.0.
 
 # `web.xml`
 Make sure, that you have set the `display-name`. Alternatively, you can use the [`stagemonitor.applicationName`](https://github.com/stagemonitor/stagemonitor/wiki/Configuration-Options#application-name) property of the `stagemonitor.properties` configuration file.
-```
+```xml
 <display-name>name of your application</display-name>
 ```
 
@@ -60,7 +60,7 @@ To configure stagemonitor, create a `stagemonitor.properties` file at `src/main/
 
 All configuration options are listed [here](https://github.com/stagemonitor/stagemonitor/wiki/Configuration).
 To tell the profiler which packages to instrument, add the following line:
-```
+```properties
 stagemonitor.instrument.include=org.example.app
 ```
 
