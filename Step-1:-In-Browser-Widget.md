@@ -76,7 +76,7 @@ If you are using spring boot and are not creating a war that is deployed on a se
  * First, implement the `EmbeddedServletContainerCustomizer` interface
  * Override the `customize` method as shown below
 
-```
+```java
 @SpringBootApplication
 public class Application {
 
@@ -98,6 +98,21 @@ public class Application {
         }
     }
 }
+```
+
+# Embedded Servlet Containers
+Most embedded servlet containers require manual initialization because they typically disable class path scanning to increase startup times.
+
+## Jetty
+
+Add the following life cycle listener:
+```java
+contextHandler.addLifeCycleListener(new AbstractLifeCycle.AbstractLifeCycleListener() {
+    @Override
+    public void lifeCycleStarting(LifeCycle event) {
+        new WebPlugin().onStartup(null, contextHandler.getServletContext());
+    }
+});
 ```
 
 # In Browser Widget
