@@ -20,7 +20,7 @@ stagemonitor.elasticsearch.url=<your-es-url>
 ```
 
 # Production settings
-Now we’re ready for prime time. To impose the lowest overhead possible, we’ll deactivate the profiler and the reporting of request traces. So we’ll only be able to see performance graphs in the Kibana or Grafana dashboards (http://www.stagemonitor.org/#grafana-dashboards). Stagemonitor now periodically reports metrics to Elasticsearch. The overhead is negligible because only a few timestamps are collected. Stagemonitor uses the metrics (http://metrics.dropwizard.io) library to track the performance of each individual use case/business transaction like 'Search' or 'View Item Detail‘. The metrics library has a very low memory overhead as it just holds a representative sample of about 1000 response times (a double[]) per time to compute the relevant statistics (percentiles, avg, std, mean, ...).
+Now we’re ready for prime time. To impose the lowest overhead possible, we’ll deactivate the profiler and the reporting of request traces. So we’ll only be able to see performance graphs in the Kibana or Grafana dashboards (http://www.stagemonitor.org/#grafana-dashboards). Stagemonitor now periodically reports metrics to Elasticsearch. The overhead is negligible because only a few timestamps are collected. Stagemonitor uses the metrics (http://metrics.dropwizard.io) library to track the performance of each individual use case/business transaction like 'Search' or 'View Item Detail‘. The metrics library has a very low memory overhead as it just holds a representative sample of about 1000 response times (in a double[]) per timer to compute the relevant statistics (percentiles, avg, std, mean, ...).
 
 `stagemonitor-prod.properties`:
 ```properties
