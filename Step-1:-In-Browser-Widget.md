@@ -30,11 +30,19 @@ dependencies {
 ### No dependency management
 If you are not using maven or gradle, this project helps you to get all necessary dependencies: https://github.com/felixbarny/stagemonitor-get-all-libs
 
+### Install stagemonitor without modifying the application
+Use this method if you are a ops guy and you don't want to require your devs to integrate stagemonitor into the application.
+
+ * Get all necessary dependencies via https://github.com/felixbarny/stagemonitor-get-all-libs
+ * Unpack the war file
+ * Add the dependencies in WEB-INF/lib
+ * Instead of configuring stagemonitor with a `stagemonitor.properties` file, use the other available [[Configuration Options]] like Java system properties or environment variables.
+
 ## slf4j binding
 Also make sure, that you have the appropriate [slf4j binding](http://search.maven.org/#search%7Cga%7C1%7Cg%3A%22org.slf4j%22) in your classpath. For example, if you are using `log4j 1.2` for your logging, check if you have [`slf4j-log4j12`](http://search.maven.org/#artifactdetails%7Corg.slf4j%7Cslf4j-log4j12%7C1.7.7%7Cjar) in your classpath. Otherwise you won't be able to see logs from stagemonitor. 
 
 ## servlet-api
-Stagemonitor requires at least servlet-api 3.0 and your `web.xml` must not contain `metadata-complete="true"`. If your usecase requires `metadata-complete="true"`, please create an issue.
+stagemonitor-web requires at least servlet-api 3.0.
 
 # `web.xml`
 Make sure, that you have set the `display-name`. Alternatively, you can use the [`stagemonitor.applicationName`](https://github.com/stagemonitor/stagemonitor/wiki/Configuration-Options#application-name) property of the `stagemonitor.properties` configuration file.
