@@ -70,7 +70,10 @@ If you want different configuration for different environments, check out the [E
 
 Please do read the [configuration options](https://github.com/stagemonitor/stagemonitor/wiki/Configuration-Options) tagged with `security-relevant` before using stagemonitor in production!
 
-# Spring Boot
+# Embedded Servlet Containers
+Most embedded servlet containers require manual initialization because they typically disable class path scanning to increase startup times.
+
+## Spring Boot
 If you are using spring boot and are not creating a war that is deployed on a servlet container, you need to add a little workaround:
 
  * First, implement the `EmbeddedServletContainerCustomizer` interface
@@ -99,9 +102,6 @@ public class Application {
     }
 }
 ```
-
-# Embedded Servlet Containers
-Most embedded servlet containers require manual initialization because they typically disable class path scanning to increase startup times.
 
 ## Jetty
 
