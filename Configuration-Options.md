@@ -4,39 +4,17 @@ See [[Configuration Sources]] on where to configure these options.
 
 # Overview
 ## All Plugins
-* [Web Plugin](#web-plugin)
-* [Spring MVC Plugin](#spring-mvc-plugin)
-* [Resteasy Plugin](#resteasy-plugin)
-* [EhCache Plugin](#ehcache-plugin)
 * [Request Monitor Plugin](#request-monitor-plugin)
 * [JDBC Plugin](#jdbc-plugin)
 * [Core](#core)
+* [Web Plugin](#web-plugin)
+* [Spring MVC Plugin](#spring-mvc-plugin)
+* [Resteasy Plugin](#resteasy-plugin)
+* [EhCache Plugin](#ehcache-plugin)
 
 ## Available Tags
-`security-relevant` `deprecated` `privacy` `experimental` `elasticsearch` `metrics-store` `graphite` `influx-db` `important` `grafana` `advanced` 
+`experimental` `privacy` `security-relevant` `elasticsearch` `external-requests` `metrics-store` `graphite` `influx-db` `important` `grafana` `advanced` `deprecated` 
 # Options by Plugin
-* [Web Plugin](#web-plugin)
- * [Deprecated: Confidential request parameters (regex)](#deprecated-confidential-request-parameters-regex)
- * [Collect HTTP headers](#collect-http-headers)
- * [Analyze user agent](#analyze-user-agent)
- * [Do not collect headers](#do-not-collect-headers)
- * [In browser widget enabled](#in-browser-widget-enabled)
- * [Group URLs regex](#group-urls-regex)
- * [Enable Real User Monitoring](#enable-real-user-monitoring)
- * [Collect Page Load Time data per request group](#collect-page-load-time-data-per-request-group)
- * [Excluded paths](#excluded-paths)
- * [Monitor only forwarded requests](#monitor-only-forwarded-requests)
- * [Allowed origin](#allowed-origin)
- * [The Jsonp callback parameter name](#the-jsonp-callback-parameter-name)
- * [Request Exception Attributes](#request-exception-attributes)
- * [Honor do not track header](#honor-do-not-track-header)
-* [Spring MVC Plugin](#spring-mvc-plugin)
- * [Monitor only SpringMVC requests](#monitor-only-springmvc-requests)
-* [Resteasy Plugin](#resteasy-plugin)
- * [Monitor only Resteasy reqeusts](#monitor-only-resteasy-reqeusts)
-* [EhCache Plugin](#ehcache-plugin)
- * [EhCache cache name](#ehcache-cache-name)
- * [Create timer for cache gets](#create-timer-for-cache-gets)
 * [Request Monitor Plugin](#request-monitor-plugin)
  * [Number of warmup requests](#number-of-warmup-requests)
  * [Number of warmup seconds](#number-of-warmup-seconds)
@@ -49,7 +27,7 @@ See [[Configuration Sources]] on where to configure these options.
  * [Only report N call trees per minute](#only-report-n-call-trees-per-minute)
  * [Log call tree](#log-call-tree)
  * [Delete request traces after (days)](#delete-request-traces-after-days)
- * [Collect db time per request group](#collect-db-time-per-request-group)
+ * [Collect external request time per request group](#collect-external-request-time-per-request-group)
  * [Business Transaction naming strategy](#business-transaction-naming-strategy)
  * [Anonymize IP Addresses](#anonymize-ip-addresses)
  * [Pseudonymize Usernames](#pseudonymize-usernames)
@@ -62,6 +40,11 @@ See [[Configuration Sources]] on where to configure these options.
  * [Ignore Exceptions](#ignore-exceptions)
  * [Confidential parameters (regex)](#confidential-parameters-regex)
  * [ES Request Index Template](#es-request-index-template)
+ * [ES External Requests Index Template](#es-external-requests-index-template)
+ * [Only report N external requests per minute to ES](#only-report-n-external-requests-per-minute-to-es)
+ * [Exclude external requests from reporting on x% of the fastest external requests](#exclude-external-requests-from-reporting-on-x-of-the-fastest-external-requests)
+ * [Exclude external requests from reporting when faster than x ms](#exclude-external-requests-from-reporting-when-faster-than-x-ms)
+Disconnected from the target VM, address: '127.0.0.1:52023', transport: 'socket'
 * [JDBC Plugin](#jdbc-plugin)
  * [Collect SQLs in call tree](#collect-sqls-in-call-tree)
  * [Collect prepared statement parameters](#collect-prepared-statement-parameters)
@@ -101,32 +84,57 @@ See [[Configuration Sources]] on where to configure these options.
  * [Grafana API Key](#grafana-api-key)
  * [Thread Pool Queue Capacity Limit](#thread-pool-queue-capacity-limit)
  * [ES Metrics Index Template](#es-metrics-index-template)
+* [Web Plugin](#web-plugin)
+ * [Deprecated: Confidential request parameters (regex)](#deprecated-confidential-request-parameters-regex)
+ * [Collect HTTP headers](#collect-http-headers)
+ * [Analyze user agent](#analyze-user-agent)
+ * [Do not collect headers](#do-not-collect-headers)
+ * [In browser widget enabled](#in-browser-widget-enabled)
+ * [Group URLs regex](#group-urls-regex)
+ * [Enable Real User Monitoring](#enable-real-user-monitoring)
+ * [Collect Page Load Time data per request group](#collect-page-load-time-data-per-request-group)
+ * [Excluded paths](#excluded-paths)
+ * [Monitor only forwarded requests](#monitor-only-forwarded-requests)
+ * [Allowed origin](#allowed-origin)
+ * [The Jsonp callback parameter name](#the-jsonp-callback-parameter-name)
+ * [Request Exception Attributes](#request-exception-attributes)
+ * [Honor do not track header](#honor-do-not-track-header)
+* [Spring MVC Plugin](#spring-mvc-plugin)
+ * [Monitor only SpringMVC requests](#monitor-only-springmvc-requests)
+* [Resteasy Plugin](#resteasy-plugin)
+ * [Monitor only Resteasy reqeusts](#monitor-only-resteasy-reqeusts)
+* [EhCache Plugin](#ehcache-plugin)
+ * [EhCache cache name](#ehcache-cache-name)
+ * [Create timer for cache gets](#create-timer-for-cache-gets)
 
 # Options by Tag
 
-* `security-relevant` 
- * [Deprecated: Confidential request parameters (regex)](#deprecated-confidential-request-parameters-regex)
- * [Collect HTTP headers](#collect-http-headers)
- * [Do not collect headers](#do-not-collect-headers)
- * [Confidential parameters (regex)](#confidential-parameters-regex)
- * [Collect prepared statement parameters](#collect-prepared-statement-parameters)
-* `deprecated` 
- * [Deprecated: Confidential request parameters (regex)](#deprecated-confidential-request-parameters-regex)
+* `experimental` 
+ * [Activate Profiler Object Pooling](#activate-profiler-object-pooling)
 * `privacy` 
- * [Honor do not track header](#honor-do-not-track-header)
  * [Anonymize IP Addresses](#anonymize-ip-addresses)
  * [Pseudonymize Usernames](#pseudonymize-usernames)
  * [Disclose users](#disclose-users)
-* `experimental` 
- * [Activate Profiler Object Pooling](#activate-profiler-object-pooling)
+ * [Honor do not track header](#honor-do-not-track-header)
+* `security-relevant` 
+ * [Confidential parameters (regex)](#confidential-parameters-regex)
+ * [Collect prepared statement parameters](#collect-prepared-statement-parameters)
+ * [Deprecated: Confidential request parameters (regex)](#deprecated-confidential-request-parameters-regex)
+ * [Collect HTTP headers](#collect-http-headers)
+ * [Do not collect headers](#do-not-collect-headers)
 * `elasticsearch` 
  * [ES Request Index Template](#es-request-index-template)
+ * [ES External Requests Index Template](#es-external-requests-index-template)
  * [Reporting interval Elasticsearch](#reporting-interval-elasticsearch)
  * [Only log Elasticsearch metric reports](#only-log-elasticsearch-metric-reports)
  * [Delete ES metrics after (days)](#delete-es-metrics-after-days)
  * [Activate Hot-Cold Architecture](#activate-hotcold-architecture)
  * [Elasticsearch URL](#elasticsearch-url)
  * [ES Metrics Index Template](#es-metrics-index-template)
+* `external-requests` 
+ * [Only report N external requests per minute to ES](#only-report-n-external-requests-per-minute-to-es)
+ * [Exclude external requests from reporting on x% of the fastest external requests](#exclude-external-requests-from-reporting-on-x-of-the-fastest-external-requests)
+ * [Exclude external requests from reporting when faster than x ms](#exclude-external-requests-from-reporting-when-faster-than-x-ms)
 * `metrics-store` 
  * [Reporting interval graphite](#reporting-interval-graphite)
  * [Graphite host name](#graphite-host-name)
@@ -155,186 +163,8 @@ See [[Configuration Sources]] on where to configure these options.
  * [Grafana API Key](#grafana-api-key)
 * `advanced` 
  * [Thread Pool Queue Capacity Limit](#thread-pool-queue-capacity-limit)
-
-# Web Plugin
-
-## Deprecated: Confidential request parameters (regex)
-
-Deprecated, use stagemonitor.requestmonitor.requestparams.confidential.regex instead.A list of request parameter name patterns that should not be collected.
-A request parameter is either a query string or a application/x-www-form-urlencoded request body (POST form content)
-
-Key: `stagemonitor.requestmonitor.http.requestparams.confidential.regex`
-
-Default Value: `(?i).*pass.*, (?i).*credit.*, (?i).*pwd.*`
-
-Tags: `security-relevant` `deprecated` 
-
-## Collect HTTP headers
-
-Whether or not HTTP headers should be collected with a call stack.
-
-Key: `stagemonitor.requestmonitor.http.collectHeaders`
-
-Default Value: `true`
-
-Tags: `security-relevant` 
-
-## Analyze user agent
-
-Whether or not the user-agent header should be parsed and analyzed to get information about the browser, device type and operating system.
-
-Key: `stagemonitor.requestmonitor.http.parseUserAgent`
-
-Default Value: `true`
-
-## Do not collect headers
-
-A list of (case insensitive) header names that should not be collected.
-
-Key: `stagemonitor.requestmonitor.http.headers.excluded`
-
-Default Value: `cookie, authorization, X-Stagemonitor-Show-Widget`
-
-Tags: `security-relevant` 
-
-## In browser widget enabled
-
-If active, stagemonitor will inject a widget in the web site containing the call tree. If disabled, you can still enable it for authorized users by sending the HTTP header `X-Stagemonitor-Show-Widget: <stagemonitor.password>`. You can use browser plugins like Modify Headers for this. Note: if `stagemonitor.password` is set to an empty string, you can't disable the widget.
-Requires Servlet-Api >= 3.0
-
-Key: `stagemonitor.web.widget.enabled`
-
-Default Value: `true`
-
-## Group URLs regex
-
-Combine url paths by regex to a single url group.
-E.g. `(.*).js: *.js` combines all URLs that end with `.js` to a group named `*.js`. The metrics for all URLs matching the pattern are consolidated and shown in one row in the request table. The syntax is `<regex>: <group name>[, <regex>: <group name>]*`
-
-Key: `stagemonitor.groupUrls`
-
-Default Value: `(.*).js$: *.js,
-(.*).css$: *.css,
-(.*).jpg$: *.jpg,
-(.*).jpeg$: *.jpeg,
-(.*).png$: *.png`
-
-## Enable Real User Monitoring
-
-The Real User Monitoring feature collects the browser, network and overall percieved execution time from the user's perspective. When activated, a piece of javascript will be injected to each html page that collects the data from real users and sends it back to the server. Servlet API 3.0 or higher is required for this.
-
-Key: `stagemonitor.web.rum.enabled`
-
-Default Value: `true`
-
-## Collect Page Load Time data per request group
-
-Whether or not browser, network and overall execution time should be collected per request group.
-If set to true, four additional timers will be created for each request group to record the page rendering time, dom processing time, network time and overall time per request. If set to false, the times of all requests will be aggregated.
-
-Key: `stagemonitor.web.collectPageLoadTimesPerRequest`
-
-Default Value: `false`
-
-## Excluded paths
-
-Request paths that should not be monitored. A value of `/aaa` means, that all paths starting with `/aaa` should not be monitored. It's recommended to not monitor static resources, as they are typically not interesting to monitor but consume resources when you do.
-
-Key: `stagemonitor.web.paths.excluded`
-
-Default Value: `/VAADIN/, /HEARTBEAT/`
-
-## Monitor only forwarded requests
-
-Sometimes you only want to monitor forwarded requests, for example if you have a rewrite filter that translates a external URI (/a) to a internal URI (/b). If only /b should be monitored,set the value to true.
-
-Key: `stagemonitor.web.monitorOnlyForwardedRequests`
-
-Default Value: `false`
-
-## Allowed origin
-
-The Access-Control-Allow-Origin header value for the metrics servlet.
-
-Key: `stagemonitor.web.metricsServlet.allowedOrigin`
-
-Default Value: `null`
-
-## The Jsonp callback parameter name
-
-The name of the parameter used to specify the jsonp callback.
-
-Key: `stagemonitor.web.metricsServlet.jsonpParameter`
-
-Default Value: `null`
-
-## Request Exception Attributes
-
-Defines the list of attribute names to check on the HttpServletRequest when searching for an exception. 
-
-Stagemonitor searches this list in order to see if any of these attributes are set on the request with an Exception object and then records that information on the request trace. If your web framework sets a different attribute outside of the defaults, you can add that attribute to this list to properly record the exception on the trace.
-
-Key: `stagemonitor.requestmonitor.requestExceptionAttributes`
-
-Default Value: `javax.servlet.error.exception, exception, org.springframework.web.servlet.DispatcherServlet.EXCEPTION`
-
-## Honor do not track header
-
-When set to true, requests that include the dnt header won't be reported. Depending on your use case you might not be required to stop reporting request traces even if dnt is set. See https://tools.ietf.org/html/draft-mayer-do-not-track-00#section-9.3
-
-Key: `stagemonitor.web.honorDoNotTrackHeader`
-
-Default Value: `false`
-
-Tags: `privacy` 
-
-***
-
-# Spring MVC Plugin
-
-## Monitor only SpringMVC requests
-
-Whether or not requests should be ignored, if they will not be handled by a Spring MVC controller method.
-This is handy, if you are not interested in the performance of serving static files. Setting this to true can also significantly reduce the amount of files (and thus storing space) Graphite will allocate.
-
-Key: `stagemonitor.requestmonitor.spring.monitorOnlySpringMvcRequests`
-
-Default Value: `false`
-
-***
-
-# Resteasy Plugin
-
-## Monitor only Resteasy reqeusts
-
-Whether or not requests should be ignored, if they will not be handled by a Resteasy resource method.
-This is handy, if you are not interested in the performance of serving static files. Setting this to true can also significantly reduce the amount of files (and thus storing space) Graphite will allocate.
-
-Key: `stagemonitor.requestmonitor.resteasy.monitorOnlyResteasyRequests`
-
-Default Value: `false`
-
-***
-
-# EhCache Plugin
-
-## EhCache cache name
-
-The name of the ehcache to instrument (the value of the `name` attribute of the `ehcache` tag in ehcache.xml)
-
-Key: `stagemonitor.ehcache.name`
-
-Default Value: `null`
-
-## Create timer for cache gets
-
-If set to true, a timer for each cache will be created which measures the time to get a element from the cache. If you have a lot of caches, that could lead to a increased network and disk utilisation. If set to false, only a meter (which measures the rate) will be created
-
-Key: `stagemonitor.ehcache.get.timer`
-
-Default Value: `false`
-
-***
+* `deprecated` 
+ * [Deprecated: Confidential request parameters (regex)](#deprecated-confidential-request-parameters-regex)
 
 # Request Monitor Plugin
 
@@ -428,12 +258,12 @@ Key: `stagemonitor.requestmonitor.deleteRequestTracesAfterDays`
 
 Default Value: `7`
 
-## Collect db time per request group
+## Collect external request time per request group
 
-Whether or not db execution time should be collected per request group
+Whether or not the execution time of external should be collected per request group
 If set to true, a timer will be created for each request to record the total db time per request.
 
-Key: `stagemonitor.jdbc.collectDbTimePerRequest`
+Key: `stagemonitor.requestmonitor.collectExternalRequestTimePerRequest`
 
 Default Value: `false`
 
@@ -543,6 +373,46 @@ Key: `stagemonitor.requestmonitor.elasticsearch.requestIndexTemplate`
 Default Value: `stagemonitor-elasticsearch-request-index-template.json`
 
 Tags: `elasticsearch` 
+
+## ES External Requests Index Template
+
+The classpath location of the index template that is used for the stagemonitor-external-requests-* indices. By specifying the location to your own template, you can fully customize the index template.
+
+Key: `stagemonitor.requestmonitor.elasticsearch.externalRequestsIndexTemplate`
+
+Default Value: `stagemonitor-elasticsearch-external-requests-index-template.json`
+
+Tags: `elasticsearch` 
+
+## Only report N external requests per minute to ES
+
+Limits the rate at which external request traces are reported to Elasticsearch. Set to a value below 1 to deactivate ES reporting and to 1,000,000 or higher to always report.
+
+Key: `stagemonitor.requestmonitor.external.onlyReportNExternalRequestsPerMinute`
+
+Default Value: `1000000.0`
+
+Tags: `external-requests` 
+
+## Exclude external requests from reporting on x% of the fastest external requests
+
+Exclude the external request from Elasticsearch report when the request was faster faster than x percent of external requests with the same initiator (executedBy). This helps to reduce the network and disk overhead as uninteresting external requests (those which are comparatively fast) are excluded.Example: set to 1 to always exclude the external request and to 0 to always include it. With a setting of 0.85, the external request will only be reported for the slowest 25% of the requests.
+
+Key: `stagemonitor.requestmonitor.external.excludeExternalRequestsWhenFasterThanXPercent`
+
+Default Value: `0.0`
+
+Tags: `external-requests` 
+
+## Exclude external requests from reporting when faster than x ms
+
+Exclude the external request from Elasticsearch report when the request was faster faster than x ms.
+
+Key: `stagemonitor.requestmonitor.external.excludeExternalRequestsFasterThan`
+
+Default Value: `0.0`
+
+Tags: `external-requests` 
 
 ***
 
@@ -749,7 +619,7 @@ If this property is not set, the host name will default to resolving the host na
 
 Key: `stagemonitor.hostName`
 
-Default Value: `N51.fritz.box`
+Default Value: `N51.local`
 
 ## Elasticsearch URL
 
@@ -890,3 +760,184 @@ Default Value: `stagemonitor-elasticsearch-metrics-index-template.json`
 Tags: `metrics-store` `elasticsearch` 
 
 ***
+
+# Web Plugin
+
+## Deprecated: Confidential request parameters (regex)
+
+Deprecated, use stagemonitor.requestmonitor.requestparams.confidential.regex instead.A list of request parameter name patterns that should not be collected.
+A request parameter is either a query string or a application/x-www-form-urlencoded request body (POST form content)
+
+Key: `stagemonitor.requestmonitor.http.requestparams.confidential.regex`
+
+Default Value: `(?i).*pass.*, (?i).*credit.*, (?i).*pwd.*`
+
+Tags: `security-relevant` `deprecated` 
+
+## Collect HTTP headers
+
+Whether or not HTTP headers should be collected with a call stack.
+
+Key: `stagemonitor.requestmonitor.http.collectHeaders`
+
+Default Value: `true`
+
+Tags: `security-relevant` 
+
+## Analyze user agent
+
+Whether or not the user-agent header should be parsed and analyzed to get information about the browser, device type and operating system.
+
+Key: `stagemonitor.requestmonitor.http.parseUserAgent`
+
+Default Value: `true`
+
+## Do not collect headers
+
+A list of (case insensitive) header names that should not be collected.
+
+Key: `stagemonitor.requestmonitor.http.headers.excluded`
+
+Default Value: `cookie, authorization, X-Stagemonitor-Show-Widget`
+
+Tags: `security-relevant` 
+
+## In browser widget enabled
+
+If active, stagemonitor will inject a widget in the web site containing the call tree. If disabled, you can still enable it for authorized users by sending the HTTP header `X-Stagemonitor-Show-Widget: <stagemonitor.password>`. You can use browser plugins like Modify Headers for this. Note: if `stagemonitor.password` is set to an empty string, you can't disable the widget.
+Requires Servlet-Api >= 3.0
+
+Key: `stagemonitor.web.widget.enabled`
+
+Default Value: `true`
+
+## Group URLs regex
+
+Combine url paths by regex to a single url group.
+E.g. `(.*).js: *.js` combines all URLs that end with `.js` to a group named `*.js`. The metrics for all URLs matching the pattern are consolidated and shown in one row in the request table. The syntax is `<regex>: <group name>[, <regex>: <group name>]*`
+
+Key: `stagemonitor.groupUrls`
+
+Default Value: `(.*).js$: *.js,
+(.*).css$: *.css,
+(.*).jpg$: *.jpg,
+(.*).jpeg$: *.jpeg,
+(.*).png$: *.png`
+
+## Enable Real User Monitoring
+
+The Real User Monitoring feature collects the browser, network and overall percieved execution time from the user's perspective. When activated, a piece of javascript will be injected to each html page that collects the data from real users and sends it back to the server. Servlet API 3.0 or higher is required for this.
+
+Key: `stagemonitor.web.rum.enabled`
+
+Default Value: `true`
+
+## Collect Page Load Time data per request group
+
+Whether or not browser, network and overall execution time should be collected per request group.
+If set to true, four additional timers will be created for each request group to record the page rendering time, dom processing time, network time and overall time per request. If set to false, the times of all requests will be aggregated.
+
+Key: `stagemonitor.web.collectPageLoadTimesPerRequest`
+
+Default Value: `false`
+
+## Excluded paths
+
+Request paths that should not be monitored. A value of `/aaa` means, that all paths starting with `/aaa` should not be monitored. It's recommended to not monitor static resources, as they are typically not interesting to monitor but consume resources when you do.
+
+Key: `stagemonitor.web.paths.excluded`
+
+Default Value: `/VAADIN/, /HEARTBEAT/`
+
+## Monitor only forwarded requests
+
+Sometimes you only want to monitor forwarded requests, for example if you have a rewrite filter that translates a external URI (/a) to a internal URI (/b). If only /b should be monitored,set the value to true.
+
+Key: `stagemonitor.web.monitorOnlyForwardedRequests`
+
+Default Value: `false`
+
+## Allowed origin
+
+The Access-Control-Allow-Origin header value for the metrics servlet.
+
+Key: `stagemonitor.web.metricsServlet.allowedOrigin`
+
+Default Value: `null`
+
+## The Jsonp callback parameter name
+
+The name of the parameter used to specify the jsonp callback.
+
+Key: `stagemonitor.web.metricsServlet.jsonpParameter`
+
+Default Value: `null`
+
+## Request Exception Attributes
+
+Defines the list of attribute names to check on the HttpServletRequest when searching for an exception. 
+
+Stagemonitor searches this list in order to see if any of these attributes are set on the request with an Exception object and then records that information on the request trace. If your web framework sets a different attribute outside of the defaults, you can add that attribute to this list to properly record the exception on the trace.
+
+Key: `stagemonitor.requestmonitor.requestExceptionAttributes`
+
+Default Value: `javax.servlet.error.exception, exception, org.springframework.web.servlet.DispatcherServlet.EXCEPTION`
+
+## Honor do not track header
+
+When set to true, requests that include the dnt header won't be reported. Depending on your use case you might not be required to stop reporting request traces even if dnt is set. See https://tools.ietf.org/html/draft-mayer-do-not-track-00#section-9.3
+
+Key: `stagemonitor.web.honorDoNotTrackHeader`
+
+Default Value: `false`
+
+Tags: `privacy` 
+
+***
+
+# Spring MVC Plugin
+
+## Monitor only SpringMVC requests
+
+Whether or not requests should be ignored, if they will not be handled by a Spring MVC controller method.
+This is handy, if you are not interested in the performance of serving static files. Setting this to true can also significantly reduce the amount of files (and thus storing space) Graphite will allocate.
+
+Key: `stagemonitor.requestmonitor.spring.monitorOnlySpringMvcRequests`
+
+Default Value: `false`
+
+***
+
+# Resteasy Plugin
+
+## Monitor only Resteasy reqeusts
+
+Whether or not requests should be ignored, if they will not be handled by a Resteasy resource method.
+This is handy, if you are not interested in the performance of serving static files. Setting this to true can also significantly reduce the amount of files (and thus storing space) Graphite will allocate.
+
+Key: `stagemonitor.requestmonitor.resteasy.monitorOnlyResteasyRequests`
+
+Default Value: `false`
+
+***
+
+# EhCache Plugin
+
+## EhCache cache name
+
+The name of the ehcache to instrument (the value of the `name` attribute of the `ehcache` tag in ehcache.xml)
+
+Key: `stagemonitor.ehcache.name`
+
+Default Value: `null`
+
+## Create timer for cache gets
+
+If set to true, a timer for each cache will be created which measures the time to get a element from the cache. If you have a lot of caches, that could lead to a increased network and disk utilisation. If set to false, only a meter (which measures the rate) will be created
+
+Key: `stagemonitor.ehcache.get.timer`
+
+Default Value: `false`
+
+***
+
