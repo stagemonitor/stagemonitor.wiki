@@ -44,7 +44,6 @@ See [[Configuration Sources]] on where to configure these options.
  * [Only report N external requests per minute to ES](#only-report-n-external-requests-per-minute-to-es)
  * [Exclude external requests from reporting on x% of the fastest external requests](#exclude-external-requests-from-reporting-on-x-of-the-fastest-external-requests)
  * [Exclude external requests from reporting when faster than x ms](#exclude-external-requests-from-reporting-when-faster-than-x-ms)
-Disconnected from the target VM, address: '127.0.0.1:52023', transport: 'socket'
 * [JDBC Plugin](#jdbc-plugin)
  * [Collect SQLs in call tree](#collect-sqls-in-call-tree)
  * [Collect prepared statement parameters](#collect-prepared-statement-parameters)
