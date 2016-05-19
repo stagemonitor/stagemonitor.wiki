@@ -389,7 +389,7 @@ Limits the rate at which external request traces are reported to Elasticsearch. 
 
 Key: `stagemonitor.requestmonitor.external.onlyReportNExternalRequestsPerMinute`
 
-Default Value: `1000000.0`
+Default Value: `0.0`
 
 Tags: `external-requests` 
 
