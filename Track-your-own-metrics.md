@@ -38,7 +38,7 @@ public class Queue {
 Use the following snippet to get a reference to the `MetricRegistry`
 
 ```
-MetricRegistry registry = StageMonitor.getMetricRegistry();
+Metric2Registry registry = StageMonitor.getMetric2Registry();
 ```
 
 Refer to the [metrics documentation](https://dropwizard.github.io/metrics/3.1.0/manual/core/) on how to add Gauges, Counters, Histograms, Meters, and Timers.
