@@ -37,8 +37,9 @@ public class Queue {
 # Programmatic
 Use the following snippet to get a reference to the `MetricRegistry`
 
-```
+```java
 Metric2Registry registry = StageMonitor.getMetric2Registry();
+registry.timer(name("api_request_duration").tag("stage", requestName).build()).update(duration, NANOSECONDS)
 ```
 
 Refer to the [metrics documentation](https://dropwizard.github.io/metrics/3.1.0/manual/core/) on how to add Gauges, Counters, Histograms, Meters, and Timers.
@@ -47,3 +48,6 @@ Refer to the [metrics documentation](https://dropwizard.github.io/metrics/3.1.0/
 # Display the metrics
 Stagemonitor already contains a preconfigured "Custom Metrics" dashboard that contains all metrics created by the annotations.
 This dashboard can also be customized or you could create a completely custom one.
+
+# Best Practices
+The Prometheus documentation includes useful best practices about [what to measure](https://prometheus.io/docs/practices/instrumentation/) and how to name [metrics](https://prometheus.io/docs/practices/naming/).
