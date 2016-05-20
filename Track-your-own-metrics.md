@@ -39,7 +39,7 @@ Use the following snippet to get a reference to the `MetricRegistry`
 
 ```java
 Metric2Registry registry = StageMonitor.getMetric2Registry();
-registry.timer(name("api_request_duration").tag("stage", requestName).build()).update(duration, NANOSECONDS)
+registry.timer(name("api_request_duration").tag("stage", "transform").build()).update(duration, NANOSECONDS)
 ```
 
 Refer to the [metrics documentation](https://dropwizard.github.io/metrics/3.1.0/manual/core/) on how to add Gauges, Counters, Histograms, Meters, and Timers.
