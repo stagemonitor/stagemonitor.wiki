@@ -21,8 +21,7 @@ Stagemonitor includes an agent that sits inside your Java application and sends 
         │      The sagemonitor agent sits inside your 
         │      application and sends metrics and details
         │      about requests (request traces)
-        │      to Elasticsearch. Metrics can optionally
-        │      be sent to Graphite or InfluxDB.
+        │      to Elasticsearch. Metrics can be used with Graphite, InfluxDB, and Prometheus.
 ┌───────v───────────┐
 │ In browser widget │
 │                   │
