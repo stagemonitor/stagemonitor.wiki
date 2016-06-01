@@ -1,4 +1,4 @@
-As you have already installed Elasticsearch and Kibana and stagemonitor also uses Elasticsearch as a time series database, there is nothing more you have to install to get started with the metics dashboards. 
+As you have already installed Elasticsearch and Kibana and stagemonitor also uses Elasticsearch as a time series database, there is nothing more you have to install to get started with the metrics dashboards. 
 
 ## Customizing the Kibana Dashboards
 If you want to customize a dashboard or a visualization, please save it under a different name. Otherwise stagemonitor can't replace the dashboards with updated and improved versions.
