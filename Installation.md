@@ -4,7 +4,7 @@
 |Java | 6 | A JDK is strongly recommended. If you want to use stagemonitor with a JRE (< 9), you have to add the following command line argument to the start of the JVM: `-javaagent:/path/to/byte-buddy-agent-<version>.jar`|
 | Servlet API | 3 | |
 | Elasticsearch | 2 | |
-| Grafana | 2 | |
+| Grafana | 3 | |
 | Kibana | 4 | |
 
 
