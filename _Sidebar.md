@@ -26,6 +26,7 @@
 * [[Dashboards]]
  * [[Request Analysis Dashboard]]
  * [[Request Dashboard]]
+ * [[External Requests]]
  * [[JVM Dashboards]]
  * [[Server Dashboard]]
  * [[JDBC Connections Dashboard]]
