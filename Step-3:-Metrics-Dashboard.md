@@ -15,7 +15,7 @@ Stagemonitor also offers preconfigured [Grafana](www.grafana.org) dashboards. Th
 
 ```yaml
 grafana:
-  image: grafana/grafana:2.6.0
+  image: grafana/grafana:3.0.4
   ports:
     - "3000:3000"
   links:
@@ -33,7 +33,9 @@ Grafana is now accessible at [http://localhost:3000](http://localhost:3000) (doc
 
 `*` Your docker IP may be different. Execute the command `docker-machine ip default` to get the actual IP.
 
-### Create API Token
+## Import dashboards
+
+### Automatically import dashboards on application start
 * Create an API token which has admin privileges. Stagemonitor needs this key in order to automatically configure the Datasource and to populate the dashboards for you. 
 
 ![api_keys](https://cloud.githubusercontent.com/assets/2163464/11586235/f821a566-9a71-11e5-88b4-7124f848158b.png)
@@ -42,6 +44,10 @@ Grafana is now accessible at [http://localhost:3000](http://localhost:3000) (doc
 * Tell stagemonitor where your Grafana installation is running and set the API key (set the `stagemonitor.grafana.url` and `stagemonitor.grafana.apiKey` configuration keys in `stagemonitor.properties`)
 * Restart and access your application. Now the stagemonitor dashboards and the Elasticsearch datasource are available.
 
+Note that by using this method, the dashboards are overridden every time you start your application. That's why the dashboards are not editable by default. If you want to customize the dashboards, its recommended to save them under a different name. 
+
+### Grafana app
+If you don't want to give stagemonitor admin privileges to your Grafana installation, you can use the [stagemonitor Grafana app](https://grafana.net/plugins/stagemonitor-elasticsearch-app). That way you also have more control over when and which dashboards to update. 
 
 ---
 
