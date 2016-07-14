@@ -20,25 +20,22 @@ Create `docker-compose.yml`:
 
 ```yaml
 elasticsearch:
-  image: elasticsearch:2.1.0
+  image: elasticsearch:2.3.3
   ports:
    - "9200:9200"
    - "9300:9300"
   volumes:
   # adjust the path before the colon to some local directory where the data should be stored at
    - /var/data/docker/elasticsearch:/usr/share/elasticsearch/data
-  #environment:
+  # environment:
   # - ES_HEAP_SIZE=6g # adjust heap size, should be half of your nodes RAM (max 30g)
   command: elasticsearch
     --cluster.name monitoring-cluster
-    --node.box_type hot
     --index.number_of_replicas 0
     --network.bind_host _non_loopback:ipv4_
     --node.name es-monitoring-01
-    ##  optional, needed for browser tools like head or bigdesk
-    #--http.cors.enabled true
-    #--http.cors.allow-origin *
-
+    --http.cors.enabled true
+    --http.cors.allow-origin *
     ##  only needed if you want to cluster elasticsearch across multiple hosts
     #--network.publish_host <ip of docker host>
     #--discovery.zen.ping.unicast.hosts <ip of other ES hosts>
@@ -52,7 +49,7 @@ elasticsearch:
     max-size: "10m"
     max-file: "20"
 kibana:
-  image: kibana:4.3.0
+  image: kibana:4.5.1
   ports:
    - "5601:5601"
   links:
