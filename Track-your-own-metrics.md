@@ -38,7 +38,7 @@ public class Queue {
 Use the following snippet to get a reference to the `MetricRegistry`
 
 ```java
-Metric2Registry registry = StageMonitor.getMetric2Registry();
+Metric2Registry registry = Stagemonitor.getMetric2Registry();
 registry.timer(name("api_request_duration").tag("stage", "transform").build()).update(duration, NANOSECONDS)
 ```
 
