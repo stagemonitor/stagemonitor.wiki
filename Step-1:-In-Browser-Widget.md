@@ -58,7 +58,7 @@ Stagemonitor uses bytecode manipulation to instrument certain classes. In order 
 
 To configure stagemonitor, create a `stagemonitor.properties` file at `src/main/resources`. If you are not using a maven-style project layout just make sure that the file is located at the root of the classpath. In the end it has to be under `WEB-INF/classes`, if you have a web application.
 
-All configuration options are listed [here](https://github.com/stagemonitor/stagemonitor/wiki/Configuration).
+All configuration options are listed [here](https://github.com/stagemonitor/stagemonitor/wiki/Configuration-Options).
 To tell the profiler which packages to instrument, add the following line:
 ```properties
 stagemonitor.instrument.include=org.example.app
