@@ -1,7 +1,7 @@
 This guide explains how to collect operating system metrics with stagemonitor. 
 
 ## Include stagemonitor-os plugin to your application
-The first option is to include the [![stagemonitor-os](https://maven-badges.herokuapp.com/maven-central/org.stagemonitor/stagemonitor-os/badge.svg)](https://maven-badges.herokuapp.com/maven-central/org.stagemonitor/stagemonitor-os) plugin to your application. The disadvantage is, that your application has to run in order to collect and report the OS metrics and that you might collect the same metrics multiple times when you have several applications running on the same host. 
+The first option is to include the stagemonitor-os) plugin [![Maven Central](https://maven-badges.herokuapp.com/maven-central/org.stagemonitor/stagemonitor-os/badge.svg)](https://maven-badges.herokuapp.com/maven-central/org.stagemonitor/stagemonitor-os) to your application. The disadvantage is, that your application has to run in order to collect and report the OS metrics and that you might collect the same metrics multiple times when you have several applications running on the same host. 
 
 ## stagemonitor-os as stadalone application
 That's why it is possible to run stagemonitor-os as a standalone application.
