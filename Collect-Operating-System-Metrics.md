@@ -23,3 +23,8 @@ bin/stagemonitor-os stagemonitor.reporting.graphite.hostName=192.168.59.103
 ```
 
 Another way is to put a `stagemonitor.properties` file into the folder the application is started from.
+
+## Dashboard
+This is how the Grafana dashboard looks like:
+
+![host dashboard](https://cloud.githubusercontent.com/assets/2163464/21857312/46c357f4-d825-11e6-85d1-cd6ac64903df.png)
