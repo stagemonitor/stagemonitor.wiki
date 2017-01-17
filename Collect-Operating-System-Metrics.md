@@ -19,7 +19,7 @@ bin/stagemonitor-os stagemonitor.elasticsearch.url=http://localhost:9200 stagemo
 Example for [[Graphite]]:
 
 ```
-bin/stagemonitor-os stagemonitor.reporting.graphite.hostName=192.168.59.103
+bin/stagemonitor-os stagemonitor.reporting.graphite.hostName=192.168.59.103 stagemonitor.instanceName=os stagemonitor.applicationName=os
 ```
 
 Another way is to put a `stagemonitor.properties` file into the folder the application is started from.
