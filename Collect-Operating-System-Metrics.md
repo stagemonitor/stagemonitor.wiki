@@ -13,7 +13,7 @@ To tell stagemonitor where to report the metrics to, you have to provide the con
 Example for [[Elasticsearch]]:
 
 ```
-bin/stagemonitor-os "stagemonitor.elasticsearch.url = http://localhost:9200"
+bin/stagemonitor-os stagemonitor.elasticsearch.url=http://localhost:9200 stagemonitor.instanceName=os stagemonitor.applicationName=os
 ```
 
 Example for [[Graphite]]:
