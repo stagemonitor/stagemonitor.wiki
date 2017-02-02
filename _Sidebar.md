@@ -32,3 +32,4 @@
  * [[JDBC Connections Dashboard]]
  * [[EhCache Dashboard]]
  * [[Logging Dashboard]]
+ * [Operating System Dashboard](https://github.com/stagemonitor/stagemonitor/wiki/Collect-Operating-System-Metrics)
