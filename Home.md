@@ -23,7 +23,7 @@ Stagemonitor includes an agent that sits inside your Java application and sends 
         │      about requests (request traces) to Elasticsearch. 
         │      Metrics can optionally be sent to Graphite, InfluxDB 
         │      and Prometheus.
-┌───────v───────────┐
+┌───────V───────────┐
 │ In browser widget │
 │                   │
 │ Lets you analyze  │
