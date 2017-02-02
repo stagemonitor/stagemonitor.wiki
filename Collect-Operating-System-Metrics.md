@@ -28,3 +28,5 @@ Another way is to put a `stagemonitor.properties` file into the folder the appli
 This is how the Grafana dashboard looks like:
 
 ![host dashboard](https://cloud.githubusercontent.com/assets/2163464/21857312/46c357f4-d825-11e6-85d1-cd6ac64903df.png)
+
+Documentation can be found [here](https://github.com/stagemonitor/stagemonitor/blob/master/stagemonitor-os/src/main/resources/grafana/ElasticsearchHostDashboardDocumentation.md)
