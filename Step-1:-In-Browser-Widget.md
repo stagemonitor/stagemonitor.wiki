@@ -130,7 +130,7 @@ contextHandler.addLifeCycleListener(new AbstractLifeCycle.AbstractLifeCycleListe
 # In Browser Widget
 If you are monitoring a web application (with servlet api >= 3) the in browser stagemonitor widget is automatically injected in your site.
 You don't have to configure anything else! Just click on the stagemonitor button visible on the right bottom corner of your application to open the widget.
-Note: In case you have a REST or similar web application with no UI, then the widget is available http://<host>:<ip>/<app-context>/stagemonitor for e.g. http://localhost/petclinic/stagemonitor
+Note: In case you have a REST or similar web application with no UI, then the widget is available http://host:ip/app-context/stagemonitor for e.g. http://localhost:8080/petclinic/stagemonitor
 
 ![In Browser Widget](https://cloud.githubusercontent.com/assets/2163464/7430402/f34c8722-f012-11e4-93c9-93a31e974787.png)
 
