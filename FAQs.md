@@ -19,3 +19,7 @@ The way we see it, stagemonitor's approach is actually more maintainable, user f
 These exact problems are already solved within the java community by dependency management systems like maven or gradle. Back to your spring boot application. Here you'll have a similar requirement. You first want to test new versions of spring (or any other dependencies) in your test environment to make sure that it does not affect your application. This is exactly how you can manage updates to stagemonitor as well - just update your pom.xml or build.gradle and your application contains the specified version of stagemonitor. Your spring boot app is now truly self-contained: It contains the embedded server and the monitoring code. There is no need for external libraries to be deployed to your severs which makes the deploy process more stream-lined and standardized. It might be a different approach than most operators are used to. Maybe it will be strange for your developers at first as well when operators modify the pom.xml. But if you try out this new approach, you will quickly see the benefits of it.
 
 We also believe that performance is not only something operators should be interested at. There should be a collaboration between devs and ops. This collaboration will be much easier when both are using the same tool.
+
+
+# Can I get an overview of all available metrics?
+You can, if the in browser widget is enabled. Just enter the url `/stagemonitor/metrics`.
