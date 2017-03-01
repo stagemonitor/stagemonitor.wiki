@@ -68,7 +68,7 @@ Stagemonitor monitors applications with the help of servlet filters and bytecode
 
 The `RequestMonitoringFilter` is also responsible for injecting the in-browser-widget into all of your HTML pages. It buffers the content of the generated HTML and appends the widget code.
 
-Stagemonitor is also sending detailed information about incoming requests (request traces) to Elasticsearch and offers a Kibana dashboard which gives you deep insight into the behavior of your users and misbehaving parts of your application. Klick [here](https://github.com/stagemonitor/stagemonitor/wiki/Request-Analysis-Dashboard) to see more details.
+Stagemonitor is also sending detailed information about incoming requests (request traces) to Elasticsearch and offers a Kibana dashboard which gives you deep insight into the behavior of your users and misbehaving parts of your application. Click [here](https://github.com/stagemonitor/stagemonitor/wiki/Request-Analysis-Dashboard) to see more details.
 
 ## Dashboards
 On startup, stagemonitor automatically populates preconfigured monitoring dashboards to your [Kibana](https://github.com/stagemonitor/stagemonitor/wiki/Step-2%3A-Request-Analysis-Dashboard#using-the-kibana-dashboard) or [Grafana](https://github.com/stagemonitor/stagemonitor/wiki/Step-3%3A-Metrics-Dashboard#grafana) installation. Of course, you are free to modify them or create your own dashbaords.
