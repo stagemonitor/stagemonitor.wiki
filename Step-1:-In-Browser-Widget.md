@@ -48,6 +48,10 @@ stagemonitor-web requires at least servlet-api 3.0.
 # Include Optional Plugins
 Stagemonitor is plug-in based agent and not all plugins are included by default. For example, if you want to get metrics from the host, ehcache or logging, you have to include another dependency. [Here](http://search.maven.org/#search%7Cga%7C1%7Corg.stagemonitor) is a complete list of all plugins.
 
+Make sure not to match different versions of the plug-ins like `stagemonitor-core:0.30.1` and `stagemonitor-web:0.29.0` Note that the following plugins are discontinued:
+* `stagemonitor-spring-mvc` (now included in `stagemonitor-web`) 
+* `stagemonitor-javaagent`
+
 # `web.xml`
 Make sure, that you have set the `display-name`. Alternatively, you can use the [`stagemonitor.applicationName`](https://github.com/stagemonitor/stagemonitor/wiki/Configuration-Options#application-name) property of the `stagemonitor.properties` configuration file.
 ```xml
