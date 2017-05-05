@@ -21,7 +21,11 @@ Just execute these simple commands in a terminal (if you are using docker toolbo
 ```
 git clone https://github.com/stagemonitor/spring-petclinic.git
 cd spring-petclinic
-docker-compose up -d # spins up the stagemonitor backend and dashboards, requires docker and docker-compose
+# spins up the stagemonitor backend and dashboards, requires docker and docker-compose
+docker-compose up -d
+# get server IP address, change interface from eth0 as needed
+SERVER_IP=`ifconfig eth0 | grep "inet addr" | awk -F: '{print $2}' | awk '{print $1}'`
+sed -i "s/192.168.99.100/$SERVER_IP/" src/main/resources/stagemonitor.properties
 mvn tomcat7:run
 ```
 
