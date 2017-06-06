@@ -20,6 +20,8 @@ In order to report traces to Elasticsearch, you need to include the dependency `
 
 Create `docker-compose.yml`: https://github.com/stagemonitor/spring-petclinic/blob/master/docker-compose.yml
 
+You can remove the Grafana service and volume if you don't need it.
+
 ### Run the containers
 You may now run the containers via `docker-compose up` in the directory of `docker-compose.yml`.
 To start the containers in the background run `docker-compose up -d`.
