@@ -6,7 +6,7 @@ This section uses the [VERSION] placeholder to refer to the latest version: [![M
 ```gradle
 dependencies {
 	...
-	compile 'org.stagemonitor:stagemonitor-web:[VERSION]'
+	compile 'org.stagemonitor:stagemonitor-web-servlet:[VERSION]'
 	...
 }
 ```
@@ -18,7 +18,7 @@ dependencies {
     ...
     <dependency>
       <groupId>org.stagemonitor</groupId>
-      <artifactId>stagemonitor-web</artifactId>
+      <artifactId>stagemonitor-web-servlet</artifactId>
       <version>[VERSION]</version>
     </dependency>
     ...
@@ -43,13 +43,15 @@ Use this method if you are a ops guy and you don't want to require your devs to 
 Also make sure, that you have the appropriate [slf4j binding](http://search.maven.org/#search%7Cga%7C1%7Cg%3A%22org.slf4j%22) in your classpath. For example, if you are using `log4j 1.2` for your logging, check if you have [`slf4j-log4j12`](http://search.maven.org/#artifactdetails%7Corg.slf4j%7Cslf4j-log4j12%7C1.7.7%7Cjar) in your classpath. Otherwise you won't be able to see logs from stagemonitor. 
 
 ## servlet-api
-stagemonitor-web requires at least servlet-api 3.0.
+stagemonitor-web-servlet requires at least servlet-api 3.0.
 
 # Include Optional Plugins
 Stagemonitor is plug-in based agent and not all plugins are included by default. For example, if you want to get metrics from the host, ehcache or logging, you have to include another dependency. [Here](http://search.maven.org/#search%7Cga%7C1%7Corg.stagemonitor) is a complete list of all plugins.
 
-Make sure not to match different versions of the plug-ins like `stagemonitor-core:0.30.1` and `stagemonitor-web:0.29.0` Note that the following plugins are discontinued:
-* `stagemonitor-spring-mvc` (now included in `stagemonitor-web`) 
+Make sure not to match different versions of the plug-ins like `stagemonitor-core:0.30.1` and `stagemonitor-web-servlet:0.29.0` Note that the following plugins are discontinued:
+* `stagemonitor-requestmonitor` (renamed to `stagemonitor-tracing`)
+* `stagemonitor-web` (renamed to `stagemonitor-web-servlet`)
+* `stagemonitor-spring-mvc` (now included in `stagemonitor-web-servlet`) 
 * `stagemonitor-javaagent`
 
 # `web.xml`
