@@ -4,7 +4,6 @@ There is no need to parse logs to get information about your requests if you are
 perfectly with [elasticsearch](http://www.elasticsearch.org/) and [Kibana](http://www.elasticsearch.org/overview/kibana/)
 to search and display request information and call stacks.
 
-# Versions 0.19.0 onwards
 Stagemonitor needs a database (Elasticsearch) to store the details of requests your server has processed (request traces) in order for you to analyze historical requests. You also need to install a front end that visualizes the request traces and lets you create custom dashboards (Kibana). Version 0.80.0+ brings support for Kibana 5. Kibana 4 is not supported anymore.
 
 ## Add `stagemonitor-tracing-elasticsearch`
