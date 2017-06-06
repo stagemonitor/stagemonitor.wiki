@@ -49,11 +49,6 @@ Note that by using this method, the dashboards are overridden every time you sta
 ### Grafana app
 If you don't want to give stagemonitor admin privileges to your Grafana installation, you can use the [stagemonitor Grafana app](https://grafana.net/plugins/stagemonitor-elasticsearch-app). That way you also have more control over when and which dashboards to update. 
 
----
-
-# Versions pre 0.19.0
-
-See [[Graphite]]
 
 ***
 
