@@ -95,8 +95,6 @@ Restart your monitored server and you should be able to open the automatically a
 
 After the first start, you are asked to configure the default index pattern for Kibana. Choose `stagemonitor-spans-*`. You don't have to change the default index if you have already configured it.
 
-<img width="755" alt="default index pattern" src="https://cloud.githubusercontent.com/assets/2163464/10999563/11a1416c-849d-11e5-87a3-e4be9e71838a.png">
-
 See [[Request Analysis Dashboard]] for how to open and use the Dashboard.
 
 ## Customizing the Dashboards
