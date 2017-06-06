@@ -4,35 +4,16 @@ See [[Configuration Sources]] on where to configure these options.
 
 # Overview
 ## All Plugins
-* [Servlet Plugin](#servlet-plugin)
-* [EhCache Plugin](#ehcache-plugin)
 * [Alerting](#alerting)
-* [Tracing Plugin](#tracing-plugin)
-* [JDBC Plugin](#jdbc-plugin)
 * [Core](#core)
+* [EhCache Plugin](#ehcache-plugin)
+* [JDBC Plugin](#jdbc-plugin)
+* [Servlet Plugin](#servlet-plugin)
+* [Tracing Plugin](#tracing-plugin)
 
 ## Available Tags
-`security-relevant` `deprecated` `privacy` `profiler` `experimental` `sampling` `reporting` `external-requests` `metrics-store` `graphite` `influx-db` `elasticsearch` `important` `grafana` `advanced` 
+`advanced` `deprecated` `elasticsearch` `experimental` `external-requests` `grafana` `graphite` `important` `influx-db` `metrics-store` `privacy` `profiler` `reporting` `sampling` `security-relevant` 
 # Options by Plugin
-* [Servlet Plugin](#servlet-plugin)
-  * [Deprecated: Confidential request parameters (regex)](#deprecated-confidential-request-parameters-regex)
-  * [Collect HTTP headers](#collect-http-headers)
-  * [Analyze user agent](#analyze-user-agent)
-  * [Do not collect headers](#do-not-collect-headers)
-  * [In browser widget enabled](#in-browser-widget-enabled)
-  * [Group URLs regex](#group-urls-regex)
-  * [Enable Real User Monitoring](#enable-real-user-monitoring)
-  * [Collect Page Load Time data per request group](#collect-page-load-time-data-per-request-group)
-  * [Excluded paths](#excluded-paths)
-  * [Allowed origin](#allowed-origin)
-  * [The Jsonp callback parameter name](#the-jsonp-callback-parameter-name)
-  * [Monitor only SpringMVC requests](#monitor-only-springmvc-requests)
-  * [Monitor only Resteasy reqeusts](#monitor-only-resteasy-reqeusts)
-  * [Request Exception Attributes](#request-exception-attributes)
-  * [Honor do not track header](#honor-do-not-track-header)
-* [EhCache Plugin](#ehcache-plugin)
-  * [EhCache cache name](#ehcache-cache-name)
-  * [Create timer for cache gets](#create-timer-for-cache-gets)
 * [Alerting](#alerting)
   * [Mute alerts](#mute-alerts)
   * [Threshold check frequency (sec)](#threshold-check-frequency-sec)
@@ -48,37 +29,6 @@ See [[Configuration Sources]] on where to configure these options.
   * [Alerts HTML freemarker template](#alerts-html-freemarker-template)
   * [Alerts plain text freemarker template](#alerts-plain-text-freemarker-template)
   * [Alerts short description freemarker template](#alerts-short-description-freemarker-template)
-* [Tracing Plugin](#tracing-plugin)
-  * [Business Transaction naming strategy](#business-transaction-naming-strategy)
-  * [Monitor scheduled tasks](#monitor-scheduled-tasks)
-  * [Monitor async invocations](#monitor-async-invocations)
-  * [Confidential parameters (regex)](#confidential-parameters-regex)
-  * [Excluded tags](#excluded-tags)
-  * [Activate Profiler](#activate-profiler)
-  * [Min execution time (nanos)](#min-execution-time-nanos)
-  * [Min execution time (%)](#min-execution-time-)
-  * [Activate Profiler Object Pooling](#activate-profiler-object-pooling)
-  * [Only report N call trees per minute](#only-report-n-call-trees-per-minute)
-  * [Anonymize IP Addresses](#anonymize-ip-addresses)
-  * [Pseudonymize Usernames](#pseudonymize-usernames)
-  * [Disclose users](#disclose-users)
-  * [Log spans](#log-spans)
-  * [Report Async](#report-async)
-  * [Unnest Exceptions](#unnest-exceptions)
-  * [Ignore Exceptions](#ignore-exceptions)
-  * [Only report these operation names](#only-report-these-operation-names)
-  * [Rate limit for spans per minute](#rate-limit-for-spans-per-minute)
-  * [Rate limit for spans per minute per operation type](#rate-limit-for-spans-per-minute-per-operation-type)
-  * [Sampling probability for spans in %](#sampling-probability-for-spans-in-)
-  * [Sampling probability for spans in % per operation type](#sampling-probability-for-spans-in--per-operation-type)
-  * [Exclude the Call Tree from reports on x% of the fastest requests](#exclude-the-call-tree-from-reports-on-x-of-the-fastest-requests)
-  * [Exclude external requests from reporting on x% of the fastest external requests](#exclude-external-requests-from-reporting-on-x-of-the-fastest-external-requests)
-  * [Exclude external requests from reporting when faster than x ms](#exclude-external-requests-from-reporting-when-faster-than-x-ms)
-* [JDBC Plugin](#jdbc-plugin)
-  * [Collect SQLs in call tree](#collect-sqls-in-call-tree)
-  * [Collect prepared statement parameters](#collect-prepared-statement-parameters)
-Disconnected from the target VM, address: '127.0.0.1:49792', transport: 'socket'
-  * [Class name of DataSource implementations](#class-name-of-datasource-implementations)
 * [Core](#core)
   * [Activate stagemonitor](#activate-stagemonitor)
   * [Internal monitoring](#internal-monitoring)
@@ -117,33 +67,47 @@ Disconnected from the target VM, address: '127.0.0.1:49792', transport: 'socket'
   * [Thread Pool Queue Capacity Limit](#thread-pool-queue-capacity-limit)
   * [ES Metrics Index Template](#es-metrics-index-template)
   * [Elasticsearch availability check period (sec)](#elasticsearch-availability-check-period-sec)
-
-# Options by Tag
-
-* `security-relevant` 
+* [EhCache Plugin](#ehcache-plugin)
+  * [EhCache cache name](#ehcache-cache-name)
+  * [Create timer for cache gets](#create-timer-for-cache-gets)
+* [JDBC Plugin](#jdbc-plugin)
+  * [Collect SQLs in call tree](#collect-sqls-in-call-tree)
+  * [Collect prepared statement parameters](#collect-prepared-statement-parameters)
+  * [Class name of DataSource implementations](#class-name-of-datasource-implementations)
+* [Servlet Plugin](#servlet-plugin)
   * [Deprecated: Confidential request parameters (regex)](#deprecated-confidential-request-parameters-regex)
   * [Collect HTTP headers](#collect-http-headers)
-  * [Do not collect headers](#do-not-collect-headers)
-  * [Confidential parameters (regex)](#confidential-parameters-regex)
-  * [Collect prepared statement parameters](#collect-prepared-statement-parameters)
-* `deprecated` 
-  * [Deprecated: Confidential request parameters (regex)](#deprecated-confidential-request-parameters-regex)
   * [Analyze user agent](#analyze-user-agent)
-* `privacy` 
+  * [Do not collect headers](#do-not-collect-headers)
+  * [In browser widget enabled](#in-browser-widget-enabled)
+  * [Group URLs regex](#group-urls-regex)
+  * [Enable Real User Monitoring](#enable-real-user-monitoring)
+  * [Collect Page Load Time data per request group](#collect-page-load-time-data-per-request-group)
+  * [Excluded paths](#excluded-paths)
+  * [Allowed origin](#allowed-origin)
+  * [The Jsonp callback parameter name](#the-jsonp-callback-parameter-name)
+  * [Monitor only SpringMVC requests](#monitor-only-springmvc-requests)
+  * [Monitor only Resteasy reqeusts](#monitor-only-resteasy-reqeusts)
+  * [Request Exception Attributes](#request-exception-attributes)
   * [Honor do not track header](#honor-do-not-track-header)
-  * [Anonymize IP Addresses](#anonymize-ip-addresses)
-  * [Pseudonymize Usernames](#pseudonymize-usernames)
-  * [Disclose users](#disclose-users)
-* `profiler` 
+* [Tracing Plugin](#tracing-plugin)
+  * [Business Transaction naming strategy](#business-transaction-naming-strategy)
+  * [Monitor scheduled tasks](#monitor-scheduled-tasks)
+  * [Monitor async invocations](#monitor-async-invocations)
+  * [Confidential parameters (regex)](#confidential-parameters-regex)
+  * [Excluded tags](#excluded-tags)
   * [Activate Profiler](#activate-profiler)
   * [Min execution time (nanos)](#min-execution-time-nanos)
   * [Min execution time (%)](#min-execution-time-)
   * [Activate Profiler Object Pooling](#activate-profiler-object-pooling)
   * [Only report N call trees per minute](#only-report-n-call-trees-per-minute)
-* `experimental` 
-  * [Activate Profiler Object Pooling](#activate-profiler-object-pooling)
-* `sampling` 
-  * [Only report N call trees per minute](#only-report-n-call-trees-per-minute)
+  * [Anonymize IP Addresses](#anonymize-ip-addresses)
+  * [Pseudonymize Usernames](#pseudonymize-usernames)
+  * [Disclose users](#disclose-users)
+  * [Log spans](#log-spans)
+  * [Report Async](#report-async)
+  * [Unnest Exceptions](#unnest-exceptions)
+  * [Ignore Exceptions](#ignore-exceptions)
   * [Only report these operation names](#only-report-these-operation-names)
   * [Rate limit for spans per minute](#rate-limit-for-spans-per-minute)
   * [Rate limit for spans per minute per operation type](#rate-limit-for-spans-per-minute-per-operation-type)
@@ -152,13 +116,9 @@ Disconnected from the target VM, address: '127.0.0.1:49792', transport: 'socket'
   * [Exclude the Call Tree from reports on x% of the fastest requests](#exclude-the-call-tree-from-reports-on-x-of-the-fastest-requests)
   * [Exclude external requests from reporting on x% of the fastest external requests](#exclude-external-requests-from-reporting-on-x-of-the-fastest-external-requests)
   * [Exclude external requests from reporting when faster than x ms](#exclude-external-requests-from-reporting-when-faster-than-x-ms)
-* `reporting` 
-  * [Log spans](#log-spans)
-  * [Report Async](#report-async)
-* `external-requests` 
-  * [Rate limit for spans per minute per operation type](#rate-limit-for-spans-per-minute-per-operation-type)
-  * [Exclude external requests from reporting on x% of the fastest external requests](#exclude-external-requests-from-reporting-on-x-of-the-fastest-external-requests)
-  * [Exclude external requests from reporting when faster than x ms](#exclude-external-requests-from-reporting-when-faster-than-x-ms)
+
+# Options by Tag
+
 * `metrics-store` 
   * [Reporting interval graphite](#reporting-interval-graphite)
   * [Graphite host name](#graphite-host-name)
@@ -200,176 +160,45 @@ Disconnected from the target VM, address: '127.0.0.1:49792', transport: 'socket'
 * `advanced` 
   * [Thread Pool Queue Capacity Limit](#thread-pool-queue-capacity-limit)
   * [Elasticsearch availability check period (sec)](#elasticsearch-availability-check-period-sec)
-
-# Servlet Plugin
-
-## Deprecated: Confidential request parameters (regex)
-
-Deprecated, use stagemonitor.requestmonitor.requestparams.confidential.regex instead.A list of request parameter name patterns that should not be collected.
-A request parameter is either a query string or a application/x-www-form-urlencoded request body (POST form content)
-
-Key: `stagemonitor.requestmonitor.http.requestparams.confidential.regex`
-
-Default Value: `(?i).*pass.*, (?i).*credit.*, (?i).*pwd.*`
-
-Tags: `security-relevant` `deprecated` 
-
-## Collect HTTP headers
-
-Whether or not HTTP headers should be collected with a call stack.
-
-Key: `stagemonitor.requestmonitor.http.collectHeaders`
-
-Default Value: `true`
-
-Tags: `security-relevant` 
-
-## Analyze user agent
-
-Whether or not the user-agent header should be parsed and analyzed to get information about the browser, device type and operating system. If you want to enable this option, you have to add a dependency on net.sf.uadetector:uadetector-resources:2014.10. As this library is no longer maintained, it is however recommended to use the Elasticsearch ingest user agent plugin. See https://www.elastic.co/guide/en/elasticsearch/plugins/master/ingest-user-agent.html
-
-Key: `stagemonitor.requestmonitor.http.parseUserAgent`
-
-Default Value: `false`
-
-Tags: `deprecated` 
-
-## Do not collect headers
-
-A list of (case insensitive) header names that should not be collected.
-
-Key: `stagemonitor.requestmonitor.http.headers.excluded`
-
-Default Value: `cookie, authorization, X-Stagemonitor-Show-Widget`
-
-Tags: `security-relevant` 
-
-## In browser widget enabled
-
-If active, stagemonitor will inject a widget in the web site containing the call tree. If disabled, you can still enable it for authorized users by sending the HTTP header `X-Stagemonitor-Show-Widget: <stagemonitor.password>`. You can use browser plugins like Modify Headers for this. Note: if `stagemonitor.password` is set to an empty string, you can't disable the widget.
-Requires Servlet-Api >= 3.0
-
-Key: `stagemonitor.web.widget.enabled`
-
-Default Value: `true`
-
-## Group URLs regex
-
-Combine url paths by regex to a single url group.
-E.g. `(.*).js: *.js` combines all URLs that end with `.js` to a group named `*.js`. The metrics for all URLs matching the pattern are consolidated and shown in one row in the request table. The syntax is `<regex>: <group name>[, <regex>: <group name>]*`
-
-Key: `stagemonitor.groupUrls`
-
-Default Value: 
-
-```
-(.*).js$: *.js,
-(.*).css$: *.css,
-(.*).jpg$: *.jpg,
-(.*).jpeg$: *.jpeg,
-(.*).png$: *.png
-```
-
-## Enable Real User Monitoring
-
-The Real User Monitoring feature collects the browser, network and overall percieved execution time from the user's perspective. When activated, a piece of javascript will be injected to each html page that collects the data from real users and sends it back to the server. Servlet API 3.0 or higher is required for this.
-
-Key: `stagemonitor.web.rum.enabled`
-
-Default Value: `true`
-
-## Collect Page Load Time data per request group
-
-Whether or not browser, network and overall execution time should be collected per request group.
-If set to true, four additional timers will be created for each request group to record the page rendering time, dom processing time, network time and overall time per request. If set to false, the times of all requests will be aggregated.
-
-Key: `stagemonitor.web.collectPageLoadTimesPerRequest`
-
-Default Value: `false`
-
-## Excluded paths
-
-Request paths that should not be monitored. A value of `/aaa` means, that all paths starting with `/aaa` should not be monitored. It's recommended to not monitor static resources, as they are typically not interesting to monitor but consume resources when you do.
-
-Key: `stagemonitor.web.paths.excluded`
-
-Default Value: `/VAADIN/, /HEARTBEAT/, /favicon.ico`
-
-## Allowed origin
-
-The Access-Control-Allow-Origin header value for the metrics servlet.
-
-Key: `stagemonitor.web.metricsServlet.allowedOrigin`
-
-Default Value: `null`
-
-## The Jsonp callback parameter name
-
-The name of the parameter used to specify the jsonp callback.
-
-Key: `stagemonitor.web.metricsServlet.jsonpParameter`
-
-Default Value: `null`
-
-## Monitor only SpringMVC requests
-
-Whether or not requests should be ignored, if they will not be handled by a Spring MVC controller method.
-This is handy, if you are not interested in the performance of serving static files. Setting this to true can also significantly reduce the amount of files (and thus storing space) Graphite will allocate.
-
-Key: `stagemonitor.requestmonitor.spring.monitorOnlySpringMvcRequests`
-
-Default Value: `false`
-
-## Monitor only Resteasy reqeusts
-
-Whether or not requests should be ignored, if they will not be handled by a Resteasy resource method.
-This is handy, if you are not interested in the performance of serving static files. Setting this to true can also significantly reduce the amount of files (and thus storing space) Graphite will allocate.
-
-Key: `stagemonitor.requestmonitor.resteasy.monitorOnlyResteasyRequests`
-
-Default Value: `false`
-
-## Request Exception Attributes
-
-Defines the list of attribute names to check on the HttpServletRequest when searching for an exception. 
-
-Stagemonitor searches this list in order to see if any of these attributes are set on the request with an Exception object and then records that information on the span. If your web framework sets a different attribute outside of the defaults, you can add that attribute to this list to properly record the exception on the trace.
-
-Key: `stagemonitor.requestmonitor.requestExceptionAttributes`
-
-Default Value: `javax.servlet.error.exception, exception, org.springframework.web.servlet.DispatcherServlet.EXCEPTION`
-
-## Honor do not track header
-
-When set to true, requests that include the dnt header won't be reported. Depending on your use case you might not be required to stop reporting spans even if dnt is set. See https://tools.ietf.org/html/draft-mayer-do-not-track-00#section-9.3
-
-Key: `stagemonitor.web.honorDoNotTrackHeader`
-
-Default Value: `false`
-
-Tags: `privacy` 
-
-***
-
-# EhCache Plugin
-
-## EhCache cache name
-
-The name of the ehcache to instrument (the value of the `name` attribute of the `ehcache` tag in ehcache.xml)
-
-Key: `stagemonitor.ehcache.name`
-
-Default Value: `null`
-
-## Create timer for cache gets
-
-If set to true, a timer for each cache will be created which measures the time to get a element from the cache. If you have a lot of caches, that could lead to a increased network and disk utilisation. If set to false, only a meter (which measures the rate) will be created
-
-Key: `stagemonitor.ehcache.get.timer`
-
-Default Value: `false`
-
-***
+* `security-relevant` 
+  * [Collect prepared statement parameters](#collect-prepared-statement-parameters)
+  * [Deprecated: Confidential request parameters (regex)](#deprecated-confidential-request-parameters-regex)
+  * [Collect HTTP headers](#collect-http-headers)
+  * [Do not collect headers](#do-not-collect-headers)
+  * [Confidential parameters (regex)](#confidential-parameters-regex)
+* `deprecated` 
+  * [Deprecated: Confidential request parameters (regex)](#deprecated-confidential-request-parameters-regex)
+  * [Analyze user agent](#analyze-user-agent)
+* `privacy` 
+  * [Honor do not track header](#honor-do-not-track-header)
+  * [Anonymize IP Addresses](#anonymize-ip-addresses)
+  * [Pseudonymize Usernames](#pseudonymize-usernames)
+  * [Disclose users](#disclose-users)
+* `profiler` 
+  * [Activate Profiler](#activate-profiler)
+  * [Min execution time (nanos)](#min-execution-time-nanos)
+  * [Min execution time (%)](#min-execution-time-)
+  * [Activate Profiler Object Pooling](#activate-profiler-object-pooling)
+  * [Only report N call trees per minute](#only-report-n-call-trees-per-minute)
+* `experimental` 
+  * [Activate Profiler Object Pooling](#activate-profiler-object-pooling)
+* `sampling` 
+  * [Only report N call trees per minute](#only-report-n-call-trees-per-minute)
+  * [Only report these operation names](#only-report-these-operation-names)
+  * [Rate limit for spans per minute](#rate-limit-for-spans-per-minute)
+  * [Rate limit for spans per minute per operation type](#rate-limit-for-spans-per-minute-per-operation-type)
+  * [Sampling probability for spans in %](#sampling-probability-for-spans-in-)
+  * [Sampling probability for spans in % per operation type](#sampling-probability-for-spans-in--per-operation-type)
+  * [Exclude the Call Tree from reports on x% of the fastest requests](#exclude-the-call-tree-from-reports-on-x-of-the-fastest-requests)
+  * [Exclude external requests from reporting on x% of the fastest external requests](#exclude-external-requests-from-reporting-on-x-of-the-fastest-external-requests)
+  * [Exclude external requests from reporting when faster than x ms](#exclude-external-requests-from-reporting-when-faster-than-x-ms)
+* `reporting` 
+  * [Log spans](#log-spans)
+  * [Report Async](#report-async)
+* `external-requests` 
+  * [Rate limit for spans per minute per operation type](#rate-limit-for-spans-per-minute-per-operation-type)
+  * [Exclude external requests from reporting on x% of the fastest external requests](#exclude-external-requests-from-reporting-on-x-of-the-fastest-external-requests)
+  * [Exclude external requests from reporting when faster than x ms](#exclude-external-requests-from-reporting-when-faster-than-x-ms)
 
 # Alerting
 
@@ -540,279 +369,6 @@ Used for example for the email subject.
 Key: `stagemonitor.alerts.template.shortDescription`
 
 Default Value: `[${incident.oldStatus!'OK'} -> ${incident.newStatus}] ${incident.checkName} has ${incident.failedChecks} failing check<#if incident.failedChecks gt 1>s</#if>`
-
-***
-
-# Tracing Plugin
-
-## Business Transaction naming strategy
-
-Defines how to name a business transaction that was detected by a method call. For example a Spring-MVC controller method or a method that is annotated with @Traced. METHOD_NAME_SPLIT_CAMEL_CASE: Say Hello CLASS_NAME_DOT_METHOD_NAME: HelloController.sayHello CLASS_NAME_HASH_METHOD_NAME: HelloController#sayHello 
-
-Key: `stagemonitor.businessTransaction.namingStrategy`
-
-Default Value: `METHOD_NAME_SPLIT_CAMEL_CASE`
-
-## Monitor scheduled tasks
-
-Set to true trace EJB (@Schedule) and Spring (@Scheduled) scheduled tasks.
-
-Key: `stagemonitor.tracing.monitorScheduledTasks`
-
-Default Value: `false`
-
-## Monitor async invocations
-
-Set to true trace EJB (@Asynchronous) and Spring (@Async) async invocations.
-
-Key: `stagemonitor.tracing.monitorAsyncInvocations`
-
-Default Value: `false`
-
-## Confidential parameters (regex)
-
-A list of request parameter name patterns that should not be collected.
-In the context of a HTTP request, a request parameter is either a query string or a application/x-www-form-urlencoded request body (POST form content). In the context of a method invocation monitored with @Traced,this refers to the parameter name of the monitored method. Note that you have to compile your classeswith 'vars' debug information.
-
-Key: `stagemonitor.tracing.params.confidential.regex`
-
-Default Value: `(?i).*pass.*, (?i).*credit.*, (?i).*pwd.*, (?i)pw`
-
-Tags: `security-relevant` 
-
-## Excluded tags
-
-A list of tags which should not be reported. Note that is not possible to exclude boolean tags. For example, if you don't want a particular call tree format to be reported, add call_tree_json or call_tree_ascii accordingly.
-
-Key: `stagemonitor.tracing.tags.excluded`
-
-Default Value: ``
-
-## Activate Profiler
-
-Whether or not the call tree profiler should be active.
-
-Key: `stagemonitor.profiler.active`
-
-Default Value: `true`
-
-Tags: `profiler` 
-
-## Min execution time (nanos)
-
-Don't show methods that executed faster than this value in the call tree (1 ms = 1,000,000 ns).
-
-Key: `stagemonitor.profiler.minExecutionTimeNanos`
-
-Default Value: `100000`
-
-Tags: `profiler` 
-
-## Min execution time (%)
-
-Don't show methods that executed faster than this value in the call tree (0.5 or 0,5 means 0.5%).
-
-Key: `stagemonitor.profiler.minExecutionTimePercent`
-
-Default Value: `0.5`
-
-Tags: `profiler` 
-
-## Activate Profiler Object Pooling
-
-Activates the experimental object pooling feature for the profiler. When enabled, instances of CallStackElement are not garbage collected but put into an object pool when not needed anymore. When we need a new instance of CallStackElement, it is not created with `new CallStackElement()` but taken from the pool instead. This aims to reduce heap usage and garbage collections caused by stagemonitor.
-
-Key: `stagemonitor.profiler.objectPooling`
-
-Default Value: `false`
-
-Tags: `profiler` `experimental` 
-
-## Only report N call trees per minute
-
-Limits the rate at which call trees are collected. Set to a value below 1 to deactivate call tree recording and to 1000000 or higher to always collect.
-
-Key: `stagemonitor.profiler.sampling.rateLimitPerMinute`
-
-Default Value: `1000000.0`
-
-Tags: `profiler` `sampling` 
-
-## Anonymize IP Addresses
-
-For IPv4 addresses, the last octet is set to zero. If the address is a IPv6 address, the last 80 bits (10 bytes) are set to zero. This is just like Google Analytics handles IP anonymization.
-
-Key: `stagemonitor.anonymizeIPs`
-
-Default Value: `true`
-
-Tags: `privacy` 
-
-## Pseudonymize Usernames
-
-Stagemonitor collects the user names which may be a privacy issue. If set to true, the user name will be pseudonymized (SHA1 hashed).
-
-Key: `stagemonitor.pseudonymize.username`
-
-Default Value: `false`
-
-Tags: `privacy` 
-
-## Disclose users
-
-When you pseudonymize user names and detect that a specific user seems malicious, you can disclose their real user name to make further investigations. Also, the IP won't be anonymized anymore for these users. If pseudonymizing user names is active you can specify a list of user name pseudonyms to disclose. If not, just use the plain user names to disclose their IP address.
-
-Key: `stagemonitor.disclose.users`
-
-Default Value: ``
-
-Tags: `privacy` 
-
-## Log spans
-
-Whether or not spans should be logged.
-
-Key: `stagemonitor.tracing.reporting.log`
-
-Default Value: `false`
-
-Tags: `reporting` 
-
-## Report Async
-
-Set to true to report collected spans asynchronously. It's recommended to always set this to true. Otherwise the performance of your requests will suffer as spans are reported in band.
-
-Key: `stagemonitor.tracing.report.async`
-
-Default Value: `true`
-
-Tags: `reporting` 
-
-## Unnest Exceptions
-
-Some Exceptions are so called 'nested exceptions' which wrap the actual cause of the exception. A prominent example is Spring's NestedServletException. In those cases it makes sense to unnest the exception to see the actual cause in the request analysis dashboard.
-
-Key: `stagemonitor.tracing.unnestExeptions`
-
-Default Value: `org.springframework.web.util.NestedServletException`
-
-## Ignore Exceptions
-
-The class names of exception to ignore. These exceptions won't show up in the span and won't cause the error flag of the span to be set to true.
-
-Key: `stagemonitor.tracing.ignoreExeptions`
-
-Default Value: ``
-
-## Only report these operation names
-
-Limits the reporting of spans to operations with a certain name.
-
-Key: `stagemonitor.tracing.sampling.onlyReportSpansWithName`
-
-Default Value: ``
-
-Tags: `sampling` 
-
-## Rate limit for spans per minute
-
-Limits the rate at which spans are collected and reported. Set to a value below 1 to deactivate reporting and to 1000000 or higher to always report. This setting is active for all operation types which are not listed in 'stagemonitor.requestmonitor.sampling.rateLimitPerMinute.perType'
-
-Key: `stagemonitor.tracing.sampling.rateLimitPerMinute.default`
-
-Default Value: `1000000.0`
-
-Tags: `sampling` 
-
-## Rate limit for spans per minute per operation type
-
-Limits the rate at which specific spans like 'jdbc' queries are collected and reported. Set to a value below 1 to deactivate reporting and to 1000000 or higher to always report. If your application makes excessive use of for example jdbc queries, you might want to deactivate or rate limit the collection of spans. Example: `jdbc: 0, http: 1000000`
-
-Key: `stagemonitor.tracing.sampling.rateLimitPerMinute.perType`
-
-Default Value: ``
-
-Tags: `external-requests` `sampling` 
-
-## Sampling probability for spans in %
-
-Sets the percentage of spans which are collected and reported. When set to '0.01', only 1% of the spans will be reported; when set to '1', all spans will be reported. Note that the maximum granularity is 1%. This setting is active for all operation types which are not listed in 'stagemonitor.requestmonitor.sampling.percent.perType'
-
-Key: `stagemonitor.tracing.sampling.percent.default`
-
-Default Value: `1.0`
-
-Tags: `sampling` 
-
-## Sampling probability for spans in % per operation type
-
-Sets the percentage of specific spans like 'jdbc' queries are collected and reported. When set to '0.01', only 1% of the spans will be reported; when set to '1', all spans will be reported. Note that the maximum granularity is 1%. If your application makes excessive use of for example jdbc queries, you might want to deactivate or rate limit the collection of spans. Example: `jdbc: 0, http: 0.1`
-
-Key: `stagemonitor.tracing.sampling.percent.perType`
-
-Default Value: ``
-
-Tags: `sampling` 
-
-## Exclude the Call Tree from reports on x% of the fastest requests
-
-Exclude the Call Tree from report when the request was faster faster than x percent of requests with the same request name. This helps to reduce the network and disk overhead as uninteresting Call Trees (those which are comparatively fast) are excluded. Example: set to 1 to always exclude the Call Tree and to 0 to always include it. With a setting of 0.85, the Call Tree will only be reported for the slowest 25% of the requests.
-
-Key: `stagemonitor.tracing.sampling.excludeCallTreeFromReportWhenFasterThanXPercentOfRequests`
-
-Default Value: `0.0`
-
-Tags: `sampling` 
-
-## Exclude external requests from reporting on x% of the fastest external requests
-
-Exclude the external request from reporting when the request was faster faster than x percent of external requests with the same initiator (executedBy). This helps to reduce the network and disk overhead as uninteresting external requests (those which are comparatively fast) are excluded.Example: set to 1 to always exclude the external request and to 0 to always include it. With a setting of 0.85, the external request will only be reported for the slowest 25% of the requests.
-
-Key: `stagemonitor.tracing.external.excludeExternalRequestsWhenFasterThanXPercent`
-
-Default Value: `0.0`
-
-Tags: `external-requests` `sampling` 
-
-## Exclude external requests from reporting when faster than x ms
-
-Exclude the external request from reporting when the request was faster faster than x ms.
-
-Key: `stagemonitor.tracing.external.excludeExternalRequestsFasterThan`
-
-Default Value: `0.0`
-
-Tags: `external-requests` `sampling` 
-
-***
-
-# JDBC Plugin
-
-## Collect SQLs in call tree
-
-Whether or not sql statements should be included in the call stack.
-
-Key: `stagemonitor.profiler.jdbc.collectSql`
-
-Default Value: `true`
-
-## Collect prepared statement parameters
-
-Whether or not the prepared statement placeholders (?) should be replaced with the actual parameters.
-
-Key: `stagemonitor.profiler.jdbc.collectPreparedStatementParameters`
-
-Default Value: `true`
-
-Tags: `security-relevant` 
-
-## Class name of DataSource implementations
-
-The class name of all known javax.sql.DataSource implementations. If your favourite implementation is not listed here, just add it to the list.
-
-Key: `stagemonitor.instrument.jdbc.dataSource.implementations`
-
-Default Value: `org.apache.tomcat.jdbc.pool.DataSource, org.apache.tomcat.dbcp.dbcp.PoolingDataSource, org.apache.tomcat.jdbc.pool.DataSourceProxy, org.apache.commons.dbcp2.PoolingDataSource, org.apache.commons.dbcp.PoolingDataSource, com.mchange.v2.c3p0.impl.AbstractPoolBackedDataSource, com.mchange.v2.c3p0.PoolBackedDataSource, com.mchange.v2.c3p0.ComboPooledDataSource, com.jolbox.bonecp.BoneCPDataSource, snaq.db.DBPoolDataSource, com.zaxxer.hikari.HikariDataSource, org.jboss.jca.adapters.jdbc.WrapperDataSource, org.springframework.jdbc.datasource.AbstractDriverBasedDataSource`
 
 ***
 
@@ -1158,5 +714,448 @@ Key: `stagemonitor.reporting.elasticsearch.availabilityCheckPeriodSec`
 Default Value: `5`
 
 Tags: `elasticsearch` `advanced` 
+
+***
+
+# EhCache Plugin
+
+## EhCache cache name
+
+The name of the ehcache to instrument (the value of the `name` attribute of the `ehcache` tag in ehcache.xml)
+
+Key: `stagemonitor.ehcache.name`
+
+Default Value: `null`
+
+## Create timer for cache gets
+
+If set to true, a timer for each cache will be created which measures the time to get a element from the cache. If you have a lot of caches, that could lead to a increased network and disk utilisation. If set to false, only a meter (which measures the rate) will be created
+
+Key: `stagemonitor.ehcache.get.timer`
+
+Default Value: `false`
+
+***
+
+# JDBC Plugin
+
+## Collect SQLs in call tree
+
+Whether or not sql statements should be included in the call stack.
+
+Key: `stagemonitor.profiler.jdbc.collectSql`
+
+Default Value: `true`
+
+## Collect prepared statement parameters
+
+Whether or not the prepared statement placeholders (?) should be replaced with the actual parameters.
+
+Key: `stagemonitor.profiler.jdbc.collectPreparedStatementParameters`
+
+Default Value: `true`
+
+Tags: `security-relevant` 
+
+## Class name of DataSource implementations
+
+The class name of all known javax.sql.DataSource implementations. If your favourite implementation is not listed here, just add it to the list.
+
+Key: `stagemonitor.instrument.jdbc.dataSource.implementations`
+
+Default Value: `org.apache.tomcat.jdbc.pool.DataSource, org.apache.tomcat.dbcp.dbcp.PoolingDataSource, org.apache.tomcat.jdbc.pool.DataSourceProxy, org.apache.commons.dbcp2.PoolingDataSource, org.apache.commons.dbcp.PoolingDataSource, com.mchange.v2.c3p0.impl.AbstractPoolBackedDataSource, com.mchange.v2.c3p0.PoolBackedDataSource, com.mchange.v2.c3p0.ComboPooledDataSource, com.jolbox.bonecp.BoneCPDataSource, snaq.db.DBPoolDataSource, com.zaxxer.hikari.HikariDataSource, org.jboss.jca.adapters.jdbc.WrapperDataSource, org.springframework.jdbc.datasource.AbstractDriverBasedDataSource`
+
+***
+
+# Servlet Plugin
+
+## Deprecated: Confidential request parameters (regex)
+
+Deprecated, use stagemonitor.requestmonitor.requestparams.confidential.regex instead.A list of request parameter name patterns that should not be collected.
+A request parameter is either a query string or a application/x-www-form-urlencoded request body (POST form content)
+
+Key: `stagemonitor.requestmonitor.http.requestparams.confidential.regex`
+
+Default Value: `(?i).*pass.*, (?i).*credit.*, (?i).*pwd.*`
+
+Tags: `security-relevant` `deprecated` 
+
+## Collect HTTP headers
+
+Whether or not HTTP headers should be collected with a call stack.
+
+Key: `stagemonitor.requestmonitor.http.collectHeaders`
+
+Default Value: `true`
+
+Tags: `security-relevant` 
+
+## Analyze user agent
+
+Whether or not the user-agent header should be parsed and analyzed to get information about the browser, device type and operating system. If you want to enable this option, you have to add a dependency on net.sf.uadetector:uadetector-resources:2014.10. As this library is no longer maintained, it is however recommended to use the Elasticsearch ingest user agent plugin. See https://www.elastic.co/guide/en/elasticsearch/plugins/master/ingest-user-agent.html
+
+Key: `stagemonitor.requestmonitor.http.parseUserAgent`
+
+Default Value: `false`
+
+Tags: `deprecated` 
+
+## Do not collect headers
+
+A list of (case insensitive) header names that should not be collected.
+
+Key: `stagemonitor.requestmonitor.http.headers.excluded`
+
+Default Value: `cookie, authorization, X-Stagemonitor-Show-Widget`
+
+Tags: `security-relevant` 
+
+## In browser widget enabled
+
+If active, stagemonitor will inject a widget in the web site containing the call tree. If disabled, you can still enable it for authorized users by sending the HTTP header `X-Stagemonitor-Show-Widget: <stagemonitor.password>`. You can use browser plugins like Modify Headers for this. Note: if `stagemonitor.password` is set to an empty string, you can't disable the widget.
+Requires Servlet-Api >= 3.0
+
+Key: `stagemonitor.web.widget.enabled`
+
+Default Value: `true`
+
+## Group URLs regex
+
+Combine url paths by regex to a single url group.
+E.g. `(.*).js: *.js` combines all URLs that end with `.js` to a group named `*.js`. The metrics for all URLs matching the pattern are consolidated and shown in one row in the request table. The syntax is `<regex>: <group name>[, <regex>: <group name>]*`
+
+Key: `stagemonitor.groupUrls`
+
+Default Value: 
+
+```
+(.*).js$: *.js,
+(.*).css$: *.css,
+(.*).jpg$: *.jpg,
+(.*).jpeg$: *.jpeg,
+(.*).png$: *.png
+```
+
+## Enable Real User Monitoring
+
+The Real User Monitoring feature collects the browser, network and overall percieved execution time from the user's perspective. When activated, a piece of javascript will be injected to each html page that collects the data from real users and sends it back to the server. Servlet API 3.0 or higher is required for this.
+
+Key: `stagemonitor.web.rum.enabled`
+
+Default Value: `true`
+
+## Collect Page Load Time data per request group
+
+Whether or not browser, network and overall execution time should be collected per request group.
+If set to true, four additional timers will be created for each request group to record the page rendering time, dom processing time, network time and overall time per request. If set to false, the times of all requests will be aggregated.
+
+Key: `stagemonitor.web.collectPageLoadTimesPerRequest`
+
+Default Value: `false`
+
+## Excluded paths
+
+Request paths that should not be monitored. A value of `/aaa` means, that all paths starting with `/aaa` should not be monitored. It's recommended to not monitor static resources, as they are typically not interesting to monitor but consume resources when you do.
+
+Key: `stagemonitor.web.paths.excluded`
+
+Default Value: `/VAADIN/, /HEARTBEAT/, /favicon.ico`
+
+## Allowed origin
+
+The Access-Control-Allow-Origin header value for the metrics servlet.
+
+Key: `stagemonitor.web.metricsServlet.allowedOrigin`
+
+Default Value: `null`
+
+## The Jsonp callback parameter name
+
+The name of the parameter used to specify the jsonp callback.
+
+Key: `stagemonitor.web.metricsServlet.jsonpParameter`
+
+Default Value: `null`
+
+## Monitor only SpringMVC requests
+
+Whether or not requests should be ignored, if they will not be handled by a Spring MVC controller method.
+This is handy, if you are not interested in the performance of serving static files. Setting this to true can also significantly reduce the amount of files (and thus storing space) Graphite will allocate.
+
+Key: `stagemonitor.requestmonitor.spring.monitorOnlySpringMvcRequests`
+
+Default Value: `false`
+
+## Monitor only Resteasy reqeusts
+
+Whether or not requests should be ignored, if they will not be handled by a Resteasy resource method.
+This is handy, if you are not interested in the performance of serving static files. Setting this to true can also significantly reduce the amount of files (and thus storing space) Graphite will allocate.
+
+Key: `stagemonitor.requestmonitor.resteasy.monitorOnlyResteasyRequests`
+
+Default Value: `false`
+
+## Request Exception Attributes
+
+Defines the list of attribute names to check on the HttpServletRequest when searching for an exception. 
+
+Stagemonitor searches this list in order to see if any of these attributes are set on the request with an Exception object and then records that information on the span. If your web framework sets a different attribute outside of the defaults, you can add that attribute to this list to properly record the exception on the trace.
+
+Key: `stagemonitor.requestmonitor.requestExceptionAttributes`
+
+Default Value: `javax.servlet.error.exception, exception, org.springframework.web.servlet.DispatcherServlet.EXCEPTION`
+
+## Honor do not track header
+
+When set to true, requests that include the dnt header won't be reported. Depending on your use case you might not be required to stop reporting spans even if dnt is set. See https://tools.ietf.org/html/draft-mayer-do-not-track-00#section-9.3
+
+Key: `stagemonitor.web.honorDoNotTrackHeader`
+
+Default Value: `false`
+
+Tags: `privacy` 
+
+***
+
+# Tracing Plugin
+
+## Business Transaction naming strategy
+
+Defines how to name a business transaction that was detected by a method call. For example a Spring-MVC controller method or a method that is annotated with @Traced. METHOD_NAME_SPLIT_CAMEL_CASE: Say Hello CLASS_NAME_DOT_METHOD_NAME: HelloController.sayHello CLASS_NAME_HASH_METHOD_NAME: HelloController#sayHello 
+
+Key: `stagemonitor.businessTransaction.namingStrategy`
+
+Default Value: `METHOD_NAME_SPLIT_CAMEL_CASE`
+
+## Monitor scheduled tasks
+
+Set to true trace EJB (@Schedule) and Spring (@Scheduled) scheduled tasks.
+
+Key: `stagemonitor.tracing.monitorScheduledTasks`
+
+Default Value: `false`
+
+## Monitor async invocations
+
+Set to true trace EJB (@Asynchronous) and Spring (@Async) async invocations.
+
+Key: `stagemonitor.tracing.monitorAsyncInvocations`
+
+Default Value: `false`
+
+## Confidential parameters (regex)
+
+A list of request parameter name patterns that should not be collected.
+In the context of a HTTP request, a request parameter is either a query string or a application/x-www-form-urlencoded request body (POST form content). In the context of a method invocation monitored with @Traced,this refers to the parameter name of the monitored method. Note that you have to compile your classeswith 'vars' debug information.
+
+Key: `stagemonitor.tracing.params.confidential.regex`
+
+Default Value: `(?i).*pass.*, (?i).*credit.*, (?i).*pwd.*, (?i)pw`
+
+Tags: `security-relevant` 
+
+## Excluded tags
+
+A list of tags which should not be reported. Note that is not possible to exclude boolean tags. For example, if you don't want a particular call tree format to be reported, add call_tree_json or call_tree_ascii accordingly.
+
+Key: `stagemonitor.tracing.tags.excluded`
+
+Default Value: ``
+
+## Activate Profiler
+
+Whether or not the call tree profiler should be active.
+
+Key: `stagemonitor.profiler.active`
+
+Default Value: `true`
+
+Tags: `profiler` 
+
+## Min execution time (nanos)
+
+Don't show methods that executed faster than this value in the call tree (1 ms = 1,000,000 ns).
+
+Key: `stagemonitor.profiler.minExecutionTimeNanos`
+
+Default Value: `100000`
+
+Tags: `profiler` 
+
+## Min execution time (%)
+
+Don't show methods that executed faster than this value in the call tree (0.5 or 0,5 means 0.5%).
+
+Key: `stagemonitor.profiler.minExecutionTimePercent`
+
+Default Value: `0.5`
+
+Tags: `profiler` 
+
+## Activate Profiler Object Pooling
+
+Activates the experimental object pooling feature for the profiler. When enabled, instances of CallStackElement are not garbage collected but put into an object pool when not needed anymore. When we need a new instance of CallStackElement, it is not created with `new CallStackElement()` but taken from the pool instead. This aims to reduce heap usage and garbage collections caused by stagemonitor.
+
+Key: `stagemonitor.profiler.objectPooling`
+
+Default Value: `false`
+
+Tags: `profiler` `experimental` 
+
+## Only report N call trees per minute
+
+Limits the rate at which call trees are collected. Set to a value below 1 to deactivate call tree recording and to 1000000 or higher to always collect.
+
+Key: `stagemonitor.profiler.sampling.rateLimitPerMinute`
+
+Default Value: `1000000.0`
+
+Tags: `profiler` `sampling` 
+
+## Anonymize IP Addresses
+
+For IPv4 addresses, the last octet is set to zero. If the address is a IPv6 address, the last 80 bits (10 bytes) are set to zero. This is just like Google Analytics handles IP anonymization.
+
+Key: `stagemonitor.anonymizeIPs`
+
+Default Value: `true`
+
+Tags: `privacy` 
+
+## Pseudonymize Usernames
+
+Stagemonitor collects the user names which may be a privacy issue. If set to true, the user name will be pseudonymized (SHA1 hashed).
+
+Key: `stagemonitor.pseudonymize.username`
+
+Default Value: `false`
+
+Tags: `privacy` 
+
+## Disclose users
+
+When you pseudonymize user names and detect that a specific user seems malicious, you can disclose their real user name to make further investigations. Also, the IP won't be anonymized anymore for these users. If pseudonymizing user names is active you can specify a list of user name pseudonyms to disclose. If not, just use the plain user names to disclose their IP address.
+
+Key: `stagemonitor.disclose.users`
+
+Default Value: ``
+
+Tags: `privacy` 
+
+## Log spans
+
+Whether or not spans should be logged.
+
+Key: `stagemonitor.tracing.reporting.log`
+
+Default Value: `false`
+
+Tags: `reporting` 
+
+## Report Async
+
+Set to true to report collected spans asynchronously. It's recommended to always set this to true. Otherwise the performance of your requests will suffer as spans are reported in band.
+
+Key: `stagemonitor.tracing.report.async`
+
+Default Value: `true`
+
+Tags: `reporting` 
+
+## Unnest Exceptions
+
+Some Exceptions are so called 'nested exceptions' which wrap the actual cause of the exception. A prominent example is Spring's NestedServletException. In those cases it makes sense to unnest the exception to see the actual cause in the request analysis dashboard.
+
+Key: `stagemonitor.tracing.unnestExeptions`
+
+Default Value: `org.springframework.web.util.NestedServletException`
+
+## Ignore Exceptions
+
+The class names of exception to ignore. These exceptions won't show up in the span and won't cause the error flag of the span to be set to true.
+
+Key: `stagemonitor.tracing.ignoreExeptions`
+
+Default Value: ``
+
+## Only report these operation names
+
+Limits the reporting of spans to operations with a certain name.
+
+Key: `stagemonitor.tracing.sampling.onlyReportSpansWithName`
+
+Default Value: ``
+
+Tags: `sampling` 
+
+## Rate limit for spans per minute
+
+Limits the rate at which spans are collected and reported. Set to a value below 1 to deactivate reporting and to 1000000 or higher to always report. This setting is active for all operation types which are not listed in 'stagemonitor.requestmonitor.sampling.rateLimitPerMinute.perType'
+
+Key: `stagemonitor.tracing.sampling.rateLimitPerMinute.default`
+
+Default Value: `1000000.0`
+
+Tags: `sampling` 
+
+## Rate limit for spans per minute per operation type
+
+Limits the rate at which specific spans like 'jdbc' queries are collected and reported. Set to a value below 1 to deactivate reporting and to 1000000 or higher to always report. If your application makes excessive use of for example jdbc queries, you might want to deactivate or rate limit the collection of spans. Example: `jdbc: 0, http: 1000000`
+
+Key: `stagemonitor.tracing.sampling.rateLimitPerMinute.perType`
+
+Default Value: ``
+
+Tags: `external-requests` `sampling` 
+
+## Sampling probability for spans in %
+
+Sets the percentage of spans which are collected and reported. When set to '0.01', only 1% of the spans will be reported; when set to '1', all spans will be reported. Note that the maximum granularity is 1%. This setting is active for all operation types which are not listed in 'stagemonitor.requestmonitor.sampling.percent.perType'
+
+Key: `stagemonitor.tracing.sampling.percent.default`
+
+Default Value: `1.0`
+
+Tags: `sampling` 
+
+## Sampling probability for spans in % per operation type
+
+Sets the percentage of specific spans like 'jdbc' queries are collected and reported. When set to '0.01', only 1% of the spans will be reported; when set to '1', all spans will be reported. Note that the maximum granularity is 1%. If your application makes excessive use of for example jdbc queries, you might want to deactivate or rate limit the collection of spans. Example: `jdbc: 0, http: 0.1`
+
+Key: `stagemonitor.tracing.sampling.percent.perType`
+
+Default Value: ``
+
+Tags: `sampling` 
+
+## Exclude the Call Tree from reports on x% of the fastest requests
+
+Exclude the Call Tree from report when the request was faster faster than x percent of requests with the same request name. This helps to reduce the network and disk overhead as uninteresting Call Trees (those which are comparatively fast) are excluded. Example: set to 1 to always exclude the Call Tree and to 0 to always include it. With a setting of 0.85, the Call Tree will only be reported for the slowest 25% of the requests.
+
+Key: `stagemonitor.tracing.sampling.excludeCallTreeFromReportWhenFasterThanXPercentOfRequests`
+
+Default Value: `0.0`
+
+Tags: `sampling` 
+
+## Exclude external requests from reporting on x% of the fastest external requests
+
+Exclude the external request from reporting when the request was faster faster than x percent of external requests with the same initiator (executedBy). This helps to reduce the network and disk overhead as uninteresting external requests (those which are comparatively fast) are excluded.Example: set to 1 to always exclude the external request and to 0 to always include it. With a setting of 0.85, the external request will only be reported for the slowest 25% of the requests.
+
+Key: `stagemonitor.tracing.external.excludeExternalRequestsWhenFasterThanXPercent`
+
+Default Value: `0.0`
+
+Tags: `external-requests` `sampling` 
+
+## Exclude external requests from reporting when faster than x ms
+
+Exclude the external request from reporting when the request was faster faster than x ms.
+
+Key: `stagemonitor.tracing.external.excludeExternalRequestsFasterThan`
+
+Default Value: `0.0`
+
+Tags: `external-requests` `sampling` 
 
 ***
