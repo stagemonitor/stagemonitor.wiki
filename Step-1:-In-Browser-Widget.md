@@ -106,6 +106,7 @@ public class Application {
         SpringApplication.run(Application.class, args);
     }
 
+    // only necessary for Spring Boot versions < 1.4
     @Component
     public static class StagemonitorEnabler implements EmbeddedServletContainerCustomizer {
         @Override
@@ -113,7 +114,7 @@ public class Application {
             container.addInitializers(new ServletContextInitializer() {
                 @Override
                 public void onStartup(ServletContext servletContext) throws ServletException {
-                    new WebPlugin().onStartup(null, servletContext);
+                    new ServletPlugin().onStartup(null, servletContext);
                 }
             });
         }
@@ -128,7 +129,7 @@ Add the following life cycle listener:
 contextHandler.addLifeCycleListener(new AbstractLifeCycle.AbstractLifeCycleListener() {
     @Override
     public void lifeCycleStarting(LifeCycle event) {
-        new WebPlugin().onStartup(null, contextHandler.getServletContext());
+        new ServletPlugin().onStartup(null, contextHandler.getServletContext());
     }
 });
 ```
