@@ -70,7 +70,7 @@ You can write your own byte code transformers to monitor certain classes and met
 Example
 
 ```java
-import org.stagemonitor.requestmonitor.AbstractMonitorRequestsTransformer;
+import org.stagemonitor.tracing.AbstractMonitorRequestsTransformer;
 
 import net.bytebuddy.description.method.MethodDescription.InDefinedShape;
 import net.bytebuddy.description.type.TypeDescription;
