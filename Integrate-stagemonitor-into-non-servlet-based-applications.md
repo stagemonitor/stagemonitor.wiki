@@ -38,7 +38,7 @@ Remote EJB calls are automatically detected and monitored by the `stagemonitor-r
 Annotate the entry points of your application with `@MonitorRequests`. The request will be named after the name of the method.
 
 ```
-@MonitorRequests
+@Traced
 public Object myEntryPoint(String arg1, Integer arg2) {
     doWork();
 }
@@ -63,7 +63,7 @@ public Object myEntryPoint(String arg1, Integer arg2) {
 
 ## Custom Instrumentation
 
-You can write your own bytecode transformers to monitor certain classes and methods. This is way easier than it sounds as stagemonitor already comes with base classes to make your life easier. 
+You can write your own byte code transformers to monitor certain classes and methods. This is way easier than it sounds as stagemonitor already comes with base classes to make your life easier. 
 
 ### 1. Step: Implement class extending AbstractMonitorRequestsTransformer
 
