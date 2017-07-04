@@ -1,5 +1,5 @@
 # Dependencies
-You can follow the normal integration guide and use the `stagemonitor-requestmonitor` plugin instead of `stagemonitor-web`. You may also want to add additional plugins like `stagemonitor-jdbc`, `stagemonitor-jvm`, `stagemonitor-os` and others.
+You can follow the normal integration guide and use the `stagemonitor-tracing` plugin instead of `stagemonitor-web`. You may also want to add additional plugins like `stagemonitor-jdbc`, `stagemonitor-jvm`, `stagemonitor-os` and others.
 
 # Initialize stagemonitor
 The first thing is to make sure stagemonitor's ClassFileTransformer gets initialized.
@@ -32,10 +32,10 @@ public class ShutDownStagemonitorOnPreDestroy {
 # Monitor your methods
 
 ## Remote EJB calls
-Remote EJB calls are automatically detected and monitored by the `stagemonitor-requestmonitor` plugin.
+Remote EJB calls are automatically detected and monitored by the `stagemonitor-tracing` plugin.
 
 ## Declaratively
-Annotate the entry points of your application with `@MonitorRequests`. The request will be named after the name of the method.
+Annotate the entry points of your application with `@Traced`. The request will be named after the name of the method.
 
 ```java
 @Traced
@@ -51,7 +51,7 @@ private static final RequestMonitor requestMonitor = configuration.getRequestMon
 
 public Object myEntryPoint(String arg1, Integer arg2) {
     try {
-        requestMonitor.monitorStart(new org.stagemonitor.requestmonitor.MonitoredMethodRequest("MyMethod.myEntryPoint()", null, arg1, arg2));
+        requestMonitor.monitorStart(new MonitoredMethodRequest("MyMethod.myEntryPoint()", null, arg1, arg2));
         doWork();
     } catch (Exception e) {
         requestMonitor.recordException(e);
@@ -65,12 +65,12 @@ public Object myEntryPoint(String arg1, Integer arg2) {
 
 You can write your own byte code transformers to monitor certain classes and methods. This is way easier than it sounds as stagemonitor already comes with base classes to make your life easier. 
 
-### 1. Step: Implement class extending AbstractMonitorRequestsTransformer
+### 1. Step: Implement class extending AbstractTracingTransformer
 
 Example
 
 ```java
-import org.stagemonitor.tracing.AbstractMonitorRequestsTransformer;
+import org.stagemonitor.tracing.AbstractTracingTransformer;
 
 import net.bytebuddy.description.method.MethodDescription.InDefinedShape;
 import net.bytebuddy.description.type.TypeDescription;
@@ -78,7 +78,7 @@ import net.bytebuddy.matcher.ElementMatcher.Junction;
 
 import static net.bytebuddy.matcher.ElementMatchers.*;
 
-public class DelegatesRequestMonitorTransformer extends AbstractMonitorRequestsTransformer {
+public class DelegatesRequestMonitorTransformer extends AbstractTracingTransformer {
 
 	@Override
 	protected Junction<TypeDescription> getIncludeTypeMatcher() {
