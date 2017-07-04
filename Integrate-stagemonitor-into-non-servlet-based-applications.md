@@ -97,7 +97,7 @@ public class DelegatesRequestMonitorTransformer extends AbstractMonitorRequestsT
 
 ```
 
-You can also look at the following classes for inspirations: [RemoteEjbMonitorTransformer](https://github.com/stagemonitor/stagemonitor/blob/master/stagemonitor-requestmonitor/src/main/java/org/stagemonitor/requestmonitor/ejb/RemoteEjbMonitorTransformer.java), [ClassLevelMonitorRequestsTransformer](https://github.com/stagemonitor/stagemonitor/blob/master/stagemonitor-requestmonitor/src/main/java/org/stagemonitor/requestmonitor/ClassLevelMonitorRequestsTransformer.java) and [MethodLevelMonitorRequestsTransformer](https://github.com/stagemonitor/stagemonitor/blob/master/stagemonitor-requestmonitor/src/main/java/org/stagemonitor/requestmonitor/MethodLevelMonitorRequestsTransformer.java).
+You can also look at the following classes for inspirations: [RemoteEjbMonitorTransformer](https://github.com/stagemonitor/stagemonitor/blob/master/stagemonitor-tracing/src/main/java/org/stagemonitor/tracing/ejb/RemoteEjbMonitorTransformer.java), [ClassLevelTracingTransformer](https://github.com/stagemonitor/stagemonitor/blob/master/stagemonitor-tracing/src/main/java/org/stagemonitor/tracing/ClassLevelTracingTransformer.java) and [MethodLevelTracingTransformer](https://github.com/stagemonitor/stagemonitor/blob/master/stagemonitor-tracing/src/main/java/org/stagemonitor/tracing/MethodLevelTracingTransformer.java).
 
 ### 2. Step: Register service
 Create file `src/main/resources/META-INF/services/org.stagemonitor.core.instrument.StagemonitorByteBuddyTransformer` and add the qualified class name of your transformer:
