@@ -627,7 +627,7 @@ Default Value: `$JaxbAccessor, $$, CGLIB, EnhancerBy, $Proxy`
 
 ## Included packages
 
-The packages that should be included for instrumentation. This property is required if you want to use the profiler, the @MonitorRequests annotation, the com.codahale.metrics.annotation.* annotations or similar features. You can exclude subpackages of a included package via `stagemonitor.instrument.exclude`.
+The packages that should be included for instrumentation. All subpackages of the listed packages are included automatically. This property is required if you want to use the profiler, the @MonitorRequests annotation, the com.codahale.metrics.annotation.* annotations or similar features. You can exclude subpackages of a included package via `stagemonitor.instrument.exclude`. Example: `org.somecompany.package, com.someothercompany`
 
 Key: `stagemonitor.instrument.include`
 
