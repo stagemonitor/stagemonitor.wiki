@@ -4,6 +4,15 @@ For each configuration option, you can view documentation, find out about the co
 
 ![configuration](https://cloud.githubusercontent.com/assets/2163464/12064169/713b0cbc-afbc-11e5-8ff3-ed93b2349bc4.png)
 
+# Ordering
+The order of the configuration sources is as follows:
+
+- Transient Configuration Source
+- Elasticsearch (if configured)
+- Java System Properties
+- stagemonitor.properties
+- Environment Variables
+
 # Properties file
 To configure stagemonitor, create a `stagemonitor.properties` file. It must be located at the root of the classpath. For example, if you are using maven project layout conventions, place the file under `src/main/resources`. In the end it has to be under `WEB-INF/classes`, if you have a web application.
 
