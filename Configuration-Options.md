@@ -23,7 +23,6 @@ See [[Configuration Sources]] on where to configure these options.
   * [SMTP-Password](#smtppassword)
   * [SMTP-User name](#smtpuser-name)
   * [SMTP-Protocol](#smtpprotocol)
-Disconnected from the target VM, address: '127.0.0.1:53897', transport: 'socket'
   * [SMTP-Port](#smtpport)
   * [SMTP-From](#smtpfrom)
   * [Pushbullet Access Token](#pushbullet-access-token)
