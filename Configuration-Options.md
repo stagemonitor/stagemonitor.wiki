@@ -12,7 +12,7 @@ See [[Configuration Sources]] on where to configure these options.
 * [Tracing Plugin](#tracing-plugin)
 
 ## Available Tags
-`advanced` `deprecated` `elasticsearch` `experimental` `external-requests` `grafana` `graphite` `important` `influx-db` `metrics-store` `privacy` `profiler` `reporting` `sampling` `security-relevant` 
+`advanced` `deprecated` `elasticsearch` `experimental` `external-requests` `grafana` `graphite` `important` `influx-db` `metircs` `metrics-store` `privacy` `profiler` `reporting` `sampling` `security-relevant` 
 # Options by Plugin
 * [Alerting](#alerting)
   * [Mute alerts](#mute-alerts)
@@ -23,6 +23,7 @@ See [[Configuration Sources]] on where to configure these options.
   * [SMTP-Password](#smtppassword)
   * [SMTP-User name](#smtpuser-name)
   * [SMTP-Protocol](#smtpprotocol)
+Disconnected from the target VM, address: '127.0.0.1:53897', transport: 'socket'
   * [SMTP-Port](#smtpport)
   * [SMTP-From](#smtpfrom)
   * [Pushbullet Access Token](#pushbullet-access-token)
@@ -81,7 +82,6 @@ See [[Configuration Sources]] on where to configure these options.
   * [Do not collect headers](#do-not-collect-headers)
   * [In browser widget enabled](#in-browser-widget-enabled)
   * [Group URLs regex](#group-urls-regex)
-  * [Enable Real User Monitoring](#enable-real-user-monitoring)
   * [Collect Page Load Time data per request group](#collect-page-load-time-data-per-request-group)
   * [Excluded paths](#excluded-paths)
   * [Allowed origin](#allowed-origin)
@@ -90,6 +90,11 @@ See [[Configuration Sources]] on where to configure these options.
   * [Monitor only Resteasy reqeusts](#monitor-only-resteasy-reqeusts)
   * [Request Exception Attributes](#request-exception-attributes)
   * [Honor do not track header](#honor-do-not-track-header)
+  * [Enable End User Spans](#enable-end-user-spans)
+  * [Enable End User script injection](#enable-end-user-script-injection)
+  * [Whitelisted client span tags](#whitelisted-client-span-tags)
+  * [Use debug build of weasel](#use-debug-build-of-weasel)
+  * [Client Span Script Cache Duration](#client-span-script-cache-duration)
 * [Tracing Plugin](#tracing-plugin)
   * [Business Transaction naming strategy](#business-transaction-naming-strategy)
   * [Monitor scheduled tasks](#monitor-scheduled-tasks)
@@ -106,6 +111,7 @@ See [[Configuration Sources]] on where to configure these options.
   * [Disclose users](#disclose-users)
   * [Log spans](#log-spans)
   * [Report Async](#report-async)
+  * [Track Metrics Async](#track-metrics-async)
   * [Unnest Exceptions](#unnest-exceptions)
   * [Ignore Exceptions](#ignore-exceptions)
   * [Only report these operation names](#only-report-these-operation-names)
@@ -160,6 +166,10 @@ See [[Configuration Sources]] on where to configure these options.
 * `advanced` 
   * [Thread Pool Queue Capacity Limit](#thread-pool-queue-capacity-limit)
   * [Elasticsearch availability check period (sec)](#elasticsearch-availability-check-period-sec)
+  * [Use debug build of weasel](#use-debug-build-of-weasel)
+  * [Client Span Script Cache Duration](#client-span-script-cache-duration)
+  * [Report Async](#report-async)
+  * [Track Metrics Async](#track-metrics-async)
 * `security-relevant` 
   * [Collect prepared statement parameters](#collect-prepared-statement-parameters)
   * [Deprecated: Confidential request parameters (regex)](#deprecated-confidential-request-parameters-regex)
@@ -195,6 +205,8 @@ See [[Configuration Sources]] on where to configure these options.
 * `reporting` 
   * [Log spans](#log-spans)
   * [Report Async](#report-async)
+* `metircs` 
+  * [Track Metrics Async](#track-metrics-async)
 * `external-requests` 
   * [Rate limit for spans per minute per operation type](#rate-limit-for-spans-per-minute-per-operation-type)
   * [Exclude external requests from reporting on x% of the fastest external requests](#exclude-external-requests-from-reporting-on-x-of-the-fastest-external-requests)
@@ -627,7 +639,7 @@ Default Value: `$JaxbAccessor, $$, CGLIB, EnhancerBy, $Proxy`
 
 ## Included packages
 
-The packages that should be included for instrumentation. All subpackages of the listed packages are included automatically. This property is required if you want to use the profiler, the @MonitorRequests annotation, the com.codahale.metrics.annotation.* annotations or similar features. You can exclude subpackages of a included package via `stagemonitor.instrument.exclude`. Example: `org.somecompany.package, com.someothercompany`
+The packages that should be included for instrumentation. If this property is required if you want to use the profiler, the @MonitorRequests annotation, the com.codahale.metrics.annotation.* annotations or similar features. You can exclude subpackages of a included package via `stagemonitor.instrument.exclude`.
 
 Key: `stagemonitor.instrument.include`
 
@@ -836,14 +848,6 @@ Default Value:
 (.*).png$: *.png
 ```
 
-## Enable Real User Monitoring
-
-The Real User Monitoring feature collects the browser, network and overall percieved execution time from the user's perspective. When activated, a piece of javascript will be injected to each html page that collects the data from real users and sends it back to the server. Servlet API 3.0 or higher is required for this.
-
-Key: `stagemonitor.web.rum.enabled`
-
-Default Value: `true`
-
 ## Collect Page Load Time data per request group
 
 Whether or not browser, network and overall execution time should be collected per request group.
@@ -914,6 +918,50 @@ Key: `stagemonitor.web.honorDoNotTrackHeader`
 Default Value: `false`
 
 Tags: `privacy` 
+
+## Enable End User Spans
+
+The End User Monitoring feature collects the browser, network and overall perceived execution time from the user's perspective. When activated, this application will be able to receive client spans. You probably want to enable `stagemonitor.eum.injection.enabled` too.
+
+Key: `stagemonitor.eum.enabled`
+
+Default Value: `false`
+
+## Enable End User script injection
+
+If enabled, stagemonitor will inject the client span collection scripts in the loaded page.
+
+Key: `stagemonitor.eum.injection.enabled`
+
+Default Value: `true`
+
+## Whitelisted client span tags
+
+Defines the list of client span tags, which a client shall be allowed to sent. Tags may be added by plugins and this configuration option. Tags neither provided by a plugin nor added by this configuration option are ignored. Syntax is `key: type`. Valid types are string, boolean and number. Example: `user: string, logged_in: boolean, age: number`
+
+Key: `stagemonitor.eum.whitelistedClientSpanTags`
+
+Default Value: ``
+
+## Use debug build of weasel
+
+If set, stagemonitor will serve the debug build of weasel for end user monitoring. This should only be set to true, if you debug errors in the end user monitoring.
+
+Key: `stagemonitor.eum.debugCollectionScript`
+
+Default Value: `false`
+
+Tags: `advanced` 
+
+## Client Span Script Cache Duration
+
+This configuration option sets how long the script shall be cached by browsers. The value entered is the cache duration in minutes. Entering 0 or a negative value will result in transmitting 'Cache-Control: no-cache'.
+
+Key: `stagemonitor.eum.clientSpanScriptCacheDuration`
+
+Default Value: `5`
+
+Tags: `advanced` 
 
 ***
 
@@ -1060,7 +1108,17 @@ Key: `stagemonitor.tracing.report.async`
 
 Default Value: `true`
 
-Tags: `reporting` 
+Tags: `reporting` `advanced` 
+
+## Track Metrics Async
+
+Set to true to track response time metrics asynchronously.
+
+Key: `stagemonitor.tracing.metrics.async`
+
+Default Value: `true`
+
+Tags: `metircs` `advanced` 
 
 ## Unnest Exceptions
 
