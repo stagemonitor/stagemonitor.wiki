@@ -25,7 +25,7 @@ This process is triggered every night.
  * [Activate Hot-Cold Architecture](Configuration-Options#activate-hot-cold-architecture)
 
 # Gotchas
-If you are writing metrics from a lot of different instances, it is recommended to increase the size of the bulk queue. Stagemonitor makes sure that metrics are always submitted at the same time on each server no matter when they where started (aka. quantization). This fixes a pitfall when reporting metrics to Elasticsearch or InfluxDB. See also my post that was recently published at raintank's blog: https://blog.raintank.io/how-to-effectively-use-the-elasticsearch-data-source-and-solutions-to-common-pitfalls/#incomplete. The only problem with this approach is that all servers are reporting in the exact same instant which means a lot of work for Elasticsearch. To mitigate these peaks, set this in your `elasticsearch.yml`:
+If you are writing metrics from a lot of different instances, it is recommended to increase the size of the bulk queue. Stagemonitor makes sure that metrics are always submitted at the same time on each server no matter when they where started (aka. quantization). This fixes a pitfall when reporting metrics to Elasticsearch or InfluxDB. See also my post that was published at the Grafana blog: https://grafana.com/blog/2016/03/09/how-to-effectively-use-the-elasticsearch-data-source-in-grafana-and-solutions-to-common-pitfalls/#incomplete. The only problem with this approach is that all servers are reporting in the exact same instant which means a lot of work for Elasticsearch. To mitigate these peaks, set this in your `elasticsearch.yml`:
 
 A rule of thumb for a reasonable value is `number of reporters * 2 / count elasticsearch urls`
 
