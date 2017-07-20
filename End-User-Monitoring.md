@@ -92,10 +92,33 @@ After you have either built the war or downloaded a prebuilt one, you can now pr
 4. Open Kibana and look for documents in `stagemonitor-spans-*` with the types `pageload`, `ajax` or `js_error` 
 5. Thats it. [If you have any problems or questions contact us](https://github.com/stagemonitor/stagemonitor/wiki/Troubleshooting)
 
-## EUM-related Configuration keys and own Metadata
-
-** to be done **
+## Own Metadata
+You can track own metadata. All you have to do is call `ineum('meta', '$METADATA_NAME_HERE', '$METADATA_VALUE_HERE')` below the tracking script tag with your own values for the placeholder and whitelist this meta data. To do that, use `$METADATA_NAME_HERE: string` for `stagemonitor.eum.whitelistedClientSpanTags`. You can use `boolean` and `number` as well. Seperate different metadata definitions with a comma, e.g. `logged_in: boolean, age: number, name: string`. `string` can optionally have an optional length parameter, e.g. `string(1000)` to supply a maximum length. The default maximum length if you do not supply one is `255`.
 
 ## Writing your own `ClientSpanExtension`
 
-** to be done **
+`ClientSpanExtension` allows you to combine the metadata tracking script with the metadata definition programmatically. All you have to do is to inherit from `ClientSpanExtension` and supply a provider-configuration file in `META-INF/services/org.stagemonitor.web.servlet.eum.ClientSpanExtension`.
+
+A plugin may look like this:
+
+Content of `META-INF/services/org.stagemonitor.web.servlet.eum.ClientSpanExtension`:
+```
+org.stagemonitor.web.servlet.eum.SampleClientSpanExtension
+```
+
+Content of `SampleClientSpanExtension.java`:
+```java
+public class SampleClientSpanExtension extends ClientSpanExtension {
+	@Override
+	public String getClientTraceExtensionScript() {
+		// the script to collect metadata
+		return "var eum = window.EumObject; (window[eum])('meta', 'sample_span_extension', 'sample_value');";
+	}
+
+	@Override
+	public Map<String, ClientSpanMetadataDefinition> getWhitelistedTags() {
+		// the metadata definition according to "stagemonitor.eum.whitelistedClientSpanTags"
+		return singletonMap("sample_span_extension", new ClientSpanMetadataDefinition(TYPE_STRING));
+	}
+}
+```
