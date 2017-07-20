@@ -1,3 +1,3 @@
-Something isn't working? The documentation does not seem complete? [Create an issue at the mailing list](https://github.com/stagemonitor/stagemonitor-mailinglist/issues/new) and we'll help you out!
+Something isn't working? The documentation does not seem complete? [Create an issue at the mailing list](https://github.com/stagemonitor/stagemonitor-mailinglist/issues/new) and we'll help you out! [You can also try to get in touch with us through our gitter channel](https://gitter.im/stagemonitor/stagemonitor)
 
 Please tell us which `java -version` and application server (+version) you are using. Also, enable debug logging for `org.stagemonitor` and post the logs of the startup and the first request. Any information that enables us to reproduce the problem is helpful. The optimum is if you have a small demo application that shows the problem.
