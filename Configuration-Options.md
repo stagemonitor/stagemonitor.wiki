@@ -129,94 +129,94 @@ See [[Configuration Sources]] on where to configure these options.
 
 # Options by Tag
 
-* `metrics-store` 
-  * [Reporting interval graphite](#reporting-interval-graphite)
-  * [Graphite host name](#graphite-host-name)
-  * [Carbon port](#carbon-port)
-  * [InfluxDB URL](#influxdb-url)
-  * [InfluxDB database](#influxdb-database)
-  * [Reporting interval InfluxDb](#reporting-interval-influxdb)
-  * [Reporting interval Elasticsearch](#reporting-interval-elasticsearch)
-  * [Only log Elasticsearch metric reports](#only-log-elasticsearch-metric-reports)
-  * [Delete ES metrics after (days)](#delete-es-metrics-after-days)
-  * [Activate Hot-Cold Architecture](#activate-hotcold-architecture)
-  * [Number of ES Replicas](#number-of-es-replicas)
-  * [Number of ES Shards](#number-of-es-shards)
-  * [ES Metrics Index Template](#es-metrics-index-template)
-* `graphite` 
-  * [Reporting interval graphite](#reporting-interval-graphite)
-  * [Graphite host name](#graphite-host-name)
-  * [Carbon port](#carbon-port)
-* `influx-db` 
-  * [InfluxDB URL](#influxdb-url)
-  * [InfluxDB database](#influxdb-database)
-  * [Reporting interval InfluxDb](#reporting-interval-influxdb)
-* `elasticsearch` 
-  * [Reporting interval Elasticsearch](#reporting-interval-elasticsearch)
-  * [Only log Elasticsearch metric reports](#only-log-elasticsearch-metric-reports)
-  * [Delete ES metrics after (days)](#delete-es-metrics-after-days)
-  * [Activate Hot-Cold Architecture](#activate-hotcold-architecture)
-  * [Number of ES Replicas](#number-of-es-replicas)
-  * [Number of ES Shards](#number-of-es-shards)
-  * [Elasticsearch URL](#elasticsearch-url)
-  * [ES Metrics Index Template](#es-metrics-index-template)
-  * [Elasticsearch availability check period (sec)](#elasticsearch-availability-check-period-sec)
-  * [ES Request Span Template](#es-request-span-template)
-* `important` 
-  * [Application name](#application-name)
-  * [Instance name](#instance-name)
-* `grafana` 
-  * [Grafana URL](#grafana-url)
-  * [Grafana API Key](#grafana-api-key)
-* `advanced` 
-  * [Thread Pool Queue Capacity Limit](#thread-pool-queue-capacity-limit)
-  * [Elasticsearch availability check period (sec)](#elasticsearch-availability-check-period-sec)
-  * [Use debug build of weasel](#use-debug-build-of-weasel)
-  * [Client Span Script Cache Duration](#client-span-script-cache-duration)
-  * [Report Async](#report-async)
-  * [Track Metrics Async](#track-metrics-async)
-* `reporting` 
-  * [Only log Elasticsearch request trace reports](#only-log-elasticsearch-request-trace-reports)
-  * [Log spans](#log-spans)
-  * [Report Async](#report-async)
-* `security-relevant` 
-  * [Collect prepared statement parameters](#collect-prepared-statement-parameters)
-  * [Deprecated: Confidential request parameters (regex)](#deprecated-confidential-request-parameters-regex)
-  * [Collect HTTP headers](#collect-http-headers)
-  * [Do not collect headers](#do-not-collect-headers)
-  * [Confidential parameters (regex)](#confidential-parameters-regex)
-* `deprecated` 
-  * [Deprecated: Confidential request parameters (regex)](#deprecated-confidential-request-parameters-regex)
-  * [Analyze user agent](#analyze-user-agent)
-* `privacy` 
-  * [Honor do not track header](#honor-do-not-track-header)
-  * [Anonymize IP Addresses](#anonymize-ip-addresses)
-  * [Pseudonymize Usernames](#pseudonymize-usernames)
-  * [Disclose users](#disclose-users)
-* `profiler` 
-  * [Activate Profiler](#activate-profiler)
-  * [Min execution time (nanos)](#min-execution-time-nanos)
-  * [Min execution time (%)](#min-execution-time-)
-  * [Activate Profiler Object Pooling](#activate-profiler-object-pooling)
-  * [Only report N call trees per minute](#only-report-n-call-trees-per-minute)
-* `experimental` 
-  * [Activate Profiler Object Pooling](#activate-profiler-object-pooling)
-* `sampling` 
-  * [Only report N call trees per minute](#only-report-n-call-trees-per-minute)
-  * [Only report these operation names](#only-report-these-operation-names)
-  * [Rate limit for spans per minute](#rate-limit-for-spans-per-minute)
-  * [Rate limit for spans per minute per operation type](#rate-limit-for-spans-per-minute-per-operation-type)
-  * [Sampling probability for spans in %](#sampling-probability-for-spans-in-)
-  * [Sampling probability for spans in % per operation type](#sampling-probability-for-spans-in--per-operation-type)
-  * [Exclude the Call Tree from reports on x% of the fastest requests](#exclude-the-call-tree-from-reports-on-x-of-the-fastest-requests)
-  * [Exclude external requests from reporting on x% of the fastest external requests](#exclude-external-requests-from-reporting-on-x-of-the-fastest-external-requests)
-  * [Exclude external requests from reporting when faster than x ms](#exclude-external-requests-from-reporting-when-faster-than-x-ms)
-* `metircs` 
-  * [Track Metrics Async](#track-metrics-async)
-* `external-requests` 
-  * [Rate limit for spans per minute per operation type](#rate-limit-for-spans-per-minute-per-operation-type)
-  * [Exclude external requests from reporting on x% of the fastest external requests](#exclude-external-requests-from-reporting-on-x-of-the-fastest-external-requests)
-  * [Exclude external requests from reporting when faster than x ms](#exclude-external-requests-from-reporting-when-faster-than-x-ms)
+## `metrics-store` 
+ * [Reporting interval graphite](#reporting-interval-graphite)
+ * [Graphite host name](#graphite-host-name)
+ * [Carbon port](#carbon-port)
+ * [InfluxDB URL](#influxdb-url)
+ * [InfluxDB database](#influxdb-database)
+ * [Reporting interval InfluxDb](#reporting-interval-influxdb)
+ * [Reporting interval Elasticsearch](#reporting-interval-elasticsearch)
+ * [Only log Elasticsearch metric reports](#only-log-elasticsearch-metric-reports)
+ * [Delete ES metrics after (days)](#delete-es-metrics-after-days)
+ * [Activate Hot-Cold Architecture](#activate-hotcold-architecture)
+ * [Number of ES Replicas](#number-of-es-replicas)
+ * [Number of ES Shards](#number-of-es-shards)
+ * [ES Metrics Index Template](#es-metrics-index-template)
+## `graphite` 
+ * [Reporting interval graphite](#reporting-interval-graphite)
+ * [Graphite host name](#graphite-host-name)
+ * [Carbon port](#carbon-port)
+## `influx-db` 
+ * [InfluxDB URL](#influxdb-url)
+ * [InfluxDB database](#influxdb-database)
+ * [Reporting interval InfluxDb](#reporting-interval-influxdb)
+## `elasticsearch` 
+ * [Reporting interval Elasticsearch](#reporting-interval-elasticsearch)
+ * [Only log Elasticsearch metric reports](#only-log-elasticsearch-metric-reports)
+ * [Delete ES metrics after (days)](#delete-es-metrics-after-days)
+ * [Activate Hot-Cold Architecture](#activate-hotcold-architecture)
+ * [Number of ES Replicas](#number-of-es-replicas)
+ * [Number of ES Shards](#number-of-es-shards)
+ * [Elasticsearch URL](#elasticsearch-url)
+ * [ES Metrics Index Template](#es-metrics-index-template)
+ * [Elasticsearch availability check period (sec)](#elasticsearch-availability-check-period-sec)
+ * [ES Request Span Template](#es-request-span-template)
+## `important` 
+ * [Application name](#application-name)
+ * [Instance name](#instance-name)
+## `grafana` 
+ * [Grafana URL](#grafana-url)
+ * [Grafana API Key](#grafana-api-key)
+## `advanced` 
+ * [Thread Pool Queue Capacity Limit](#thread-pool-queue-capacity-limit)
+ * [Elasticsearch availability check period (sec)](#elasticsearch-availability-check-period-sec)
+ * [Use debug build of weasel](#use-debug-build-of-weasel)
+ * [Client Span Script Cache Duration](#client-span-script-cache-duration)
+ * [Report Async](#report-async)
+ * [Track Metrics Async](#track-metrics-async)
+## `reporting` 
+ * [Only log Elasticsearch request trace reports](#only-log-elasticsearch-request-trace-reports)
+ * [Log spans](#log-spans)
+ * [Report Async](#report-async)
+## `security-relevant` 
+ * [Collect prepared statement parameters](#collect-prepared-statement-parameters)
+ * [Deprecated: Confidential request parameters (regex)](#deprecated-confidential-request-parameters-regex)
+ * [Collect HTTP headers](#collect-http-headers)
+ * [Do not collect headers](#do-not-collect-headers)
+ * [Confidential parameters (regex)](#confidential-parameters-regex)
+## `deprecated` 
+ * [Deprecated: Confidential request parameters (regex)](#deprecated-confidential-request-parameters-regex)
+ * [Analyze user agent](#analyze-user-agent)
+## `privacy` 
+ * [Honor do not track header](#honor-do-not-track-header)
+ * [Anonymize IP Addresses](#anonymize-ip-addresses)
+ * [Pseudonymize Usernames](#pseudonymize-usernames)
+ * [Disclose users](#disclose-users)
+## `profiler` 
+ * [Activate Profiler](#activate-profiler)
+ * [Min execution time (nanos)](#min-execution-time-nanos)
+ * [Min execution time (%)](#min-execution-time-)
+ * [Activate Profiler Object Pooling](#activate-profiler-object-pooling)
+ * [Only report N call trees per minute](#only-report-n-call-trees-per-minute)
+## `experimental` 
+ * [Activate Profiler Object Pooling](#activate-profiler-object-pooling)
+## `sampling` 
+ * [Only report N call trees per minute](#only-report-n-call-trees-per-minute)
+ * [Only report these operation names](#only-report-these-operation-names)
+ * [Rate limit for spans per minute](#rate-limit-for-spans-per-minute)
+ * [Rate limit for spans per minute per operation type](#rate-limit-for-spans-per-minute-per-operation-type)
+ * [Sampling probability for spans in %](#sampling-probability-for-spans-in-)
+ * [Sampling probability for spans in % per operation type](#sampling-probability-for-spans-in--per-operation-type)
+ * [Exclude the Call Tree from reports on x% of the fastest requests](#exclude-the-call-tree-from-reports-on-x-of-the-fastest-requests)
+ * [Exclude external requests from reporting on x% of the fastest external requests](#exclude-external-requests-from-reporting-on-x-of-the-fastest-external-requests)
+ * [Exclude external requests from reporting when faster than x ms](#exclude-external-requests-from-reporting-when-faster-than-x-ms)
+## `metircs` 
+ * [Track Metrics Async](#track-metrics-async)
+## `external-requests` 
+ * [Rate limit for spans per minute per operation type](#rate-limit-for-spans-per-minute-per-operation-type)
+ * [Exclude external requests from reporting on x% of the fastest external requests](#exclude-external-requests-from-reporting-on-x-of-the-fastest-external-requests)
+ * [Exclude external requests from reporting when faster than x ms](#exclude-external-requests-from-reporting-when-faster-than-x-ms)
 
 # Alerting
 
