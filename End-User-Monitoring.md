@@ -8,9 +8,9 @@ The following graphics serves as reference for the description of the collected 
 Under the hood, stagemonitor uses ["weasel" from Instana](https://github.com/instana/weasel).
 
 We distinguish between three span types:
-* pageload (timings for the initial visit of a web page)
-* js_error (information about unhandled JavaScript errors)
-* ajax (timings for XHR)
+* `pageload` (timings for the initial visit of a web page)
+* `js_error` (information about unhandled JavaScript errors)
+* `ajax` (timings for XHR)
 
 ### Tags for `pageload`
 
