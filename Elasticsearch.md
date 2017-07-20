@@ -10,6 +10,16 @@ Stagemonitor won't affect your application in a negative way when your Elasticse
 To not block your requests, stagemonitor asynchronously reports the traces to Elasticsearch. After a request is completed, stagemonitor puts the trace in a queue where it will eventually be picked up by a reporting thread. The [size of this queue is limited](https://github.com/stagemonitor/stagemonitor/wiki/Configuration-Options#thread-pool-queue-capacity-limit). If it's full, new traces are discarded.This prevents the queue from growing indefinitely.
 
 # Index Management
+
+## Deleting old Data
+Stagemonitor uses Elasticsearch to store two kinds of data.
+
+There are `stagemonitor-metrics-*` indices which store metrics. Stagemonitor creates one index per day. You can [configure](https://github.com/stagemonitor/stagemonitor/wiki/Configuration-Options#delete-es-metrics-after-days) for how many days you want to store the metrics. 
+
+There are also the `stagemonitor-spans-*` indices which store spans a.k.a tracing data. Stagemonitor creates one index per day. For these indices you can [configure](https://github.com/stagemonitor/stagemonitor/wiki/Configuration-Options#delete-spans-after-days) how long to store this kind of data as well.
+
+**Attention**: By default, no data will be deleted. The implication is that sooner or later, your disk will be filled. Typical values are 30 days for metrics and 7 days for spans.
+
 ## Hot Cold Architecture
 Stagemonitor helps you to implement the so-called Hot Cold/Warm Architecture described in https://www.elastic.co/blog/hot-warm-architecture. The basic idea is that new data is more frequently queried and update, thus should stored on beefy nodes (SSDs, more RAM and CPU). When the indexes reach a certain age, they are allocated on cold nodes.
 
