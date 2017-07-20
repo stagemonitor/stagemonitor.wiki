@@ -28,7 +28,7 @@ Now we’re ready for prime time. To impose the lowest overhead possible, we’l
 stagemonitor.web.widget.enabled=false 
 # activate the widget in production for authorized people
 stagemonitor.password= <some random string for example an uuid> 
-stagemonitor.requestmonitor.onlyReportNRequestsPerMinuteToElasticsearch=-1
+stagemonitor.tracing.sampling.percent.default=0
 # Controls how often metrics should be reported. Thus it controls the network and disk space overhead of stagemonitor.
 stagemonitor.reporting.interval.elasticsearch= 
 ```
@@ -36,10 +36,10 @@ stagemonitor.reporting.interval.elasticsearch=
 If you still have doubts about the performance of a specific feature or stagemonitor in general, consider starting to activate that feature on only one cluster node and compare the performance of the different nodes.
 
 ## Collecting request traces in production
-If you have a low to medium traffic site, you probably get away with collecting and storing each individual request trace. But on high traffic sites, you might want to report only a fraction of request traces. This technique is called sampling. With stagemonitor, you can limit how many request traces are sent to Elasticsearch per minute. 
+If you have a low to medium traffic site, you probably get away with collecting and storing each individual request trace. But on high traffic sites, you might want to report only a fraction of requests. This technique is called sampling. With stagemonitor, you can limit the percentage of spans which are sent to Elasticsearch. There are more options for sampling which you can find [here](https://github.com/stagemonitor/stagemonitor/wiki/Configuration-Options#sampling).
 
 ```properties
-stagemonitor.requestmonitor.onlyReportNRequestsPerMinuteToElasticsearch=120
+stagemonitor.tracing.sampling.percent.default=0.1
 ```
 
 ## Collecting Call Trees in production
@@ -48,7 +48,7 @@ Collecting call trees yield different types of overhead. Stagemonitor lets you f
 The most obvious overhead is the time and memory it takes to collect the call tree. With the option
 [Only report N call trees per minute](https://github.com/stagemonitor/stagemonitor/wiki/Configuration-Options#only-report-n-call-trees-per-minute) you can control the sampling interval of the profiler.
 
-Another type of overhead is the network utilization for the transmission and the disk space to store the request traces. To make the call trees smaller, you can define the [Min execution time (%)](https://github.com/stagemonitor/stagemonitor/wiki/Configuration-Options#min-execution-time-) - a relative threshold for the execution time. If an entry of the tree is faster (and thus probably not interesting) than the threshold, it is excluded from the call tree. Another interesting option is to [Exclude the Call Tree from Elasticsearch reports on x% of the fastest requests](https://github.com/stagemonitor/stagemonitor/wiki/Configuration-Options#exclude-the-call-tree-from-elasticsearch-reports-on-x-of-the-fastest-requests). That way, call trees are only transmitted and stored on requests that are performing poorly in comparison to others of the same type. 
+Another type of overhead is the network utilization for the transmission and the disk space to store the request traces. To make the call trees smaller, you can define the [Min execution time (%)](https://github.com/stagemonitor/stagemonitor/wiki/Configuration-Options#min-execution-time-) - a relative threshold for the execution time. If an entry of the tree is faster (and thus probably not interesting) than the threshold, it is excluded from the call tree. Another interesting option is to [Exclude the Call Tree from Elasticsearch reports on x% of the fastest requests](https://github.com/stagemonitor/stagemonitor/wiki/Configuration-Options#exclude-the-call-tree-from-elasticsearch-reports-on-x-of-the-fastest-requests). That way, call trees are only transmitted and stored on requests that are performing poorly in comparison to others of the same type. [This section](https://github.com/stagemonitor/stagemonitor/wiki/Configuration-Options#profiler) summarizes all options regarding the profiler.
 
 ```properties
 stagemonitor.requestmonitor.onlyCollectNCallTreesPerMinute=10
