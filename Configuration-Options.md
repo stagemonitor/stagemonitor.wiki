@@ -7,6 +7,7 @@ See [[Configuration Sources]] on where to configure these options.
 * [Alerting](#alerting)
 * [Core](#core)
 * [EhCache Plugin](#ehcache-plugin)
+* [Elasticsearch trace storage plugin](#elasticsearch-trace-storage-plugin)
 * [JDBC Plugin](#jdbc-plugin)
 * [Servlet Plugin](#servlet-plugin)
 * [Tracing Plugin](#tracing-plugin)
@@ -70,6 +71,10 @@ See [[Configuration Sources]] on where to configure these options.
 * [EhCache Plugin](#ehcache-plugin)
   * [EhCache cache name](#ehcache-cache-name)
   * [Create timer for cache gets](#create-timer-for-cache-gets)
+* [Elasticsearch trace storage plugin](#elasticsearch-trace-storage-plugin)
+  * [Only log Elasticsearch request trace reports](#only-log-elasticsearch-request-trace-reports)
+  * [ES Request Span Template](#es-request-span-template)
+  * [Delete spans after (days)](#delete-spans-after-days)
 * [JDBC Plugin](#jdbc-plugin)
   * [Collect SQLs in call tree](#collect-sqls-in-call-tree)
   * [Collect prepared statement parameters](#collect-prepared-statement-parameters)
@@ -156,6 +161,7 @@ See [[Configuration Sources]] on where to configure these options.
   * [Elasticsearch URL](#elasticsearch-url)
   * [ES Metrics Index Template](#es-metrics-index-template)
   * [Elasticsearch availability check period (sec)](#elasticsearch-availability-check-period-sec)
+  * [ES Request Span Template](#es-request-span-template)
 * `important` 
   * [Application name](#application-name)
   * [Instance name](#instance-name)
@@ -169,6 +175,10 @@ See [[Configuration Sources]] on where to configure these options.
   * [Client Span Script Cache Duration](#client-span-script-cache-duration)
   * [Report Async](#report-async)
   * [Track Metrics Async](#track-metrics-async)
+* `reporting` 
+  * [Only log Elasticsearch request trace reports](#only-log-elasticsearch-request-trace-reports)
+  * [Log spans](#log-spans)
+  * [Report Async](#report-async)
 * `security-relevant` 
   * [Collect prepared statement parameters](#collect-prepared-statement-parameters)
   * [Deprecated: Confidential request parameters (regex)](#deprecated-confidential-request-parameters-regex)
@@ -201,9 +211,6 @@ See [[Configuration Sources]] on where to configure these options.
   * [Exclude the Call Tree from reports on x% of the fastest requests](#exclude-the-call-tree-from-reports-on-x-of-the-fastest-requests)
   * [Exclude external requests from reporting on x% of the fastest external requests](#exclude-external-requests-from-reporting-on-x-of-the-fastest-external-requests)
   * [Exclude external requests from reporting when faster than x ms](#exclude-external-requests-from-reporting-when-faster-than-x-ms)
-* `reporting` 
-  * [Log spans](#log-spans)
-  * [Report Async](#report-async)
 * `metircs` 
   * [Track Metrics Async](#track-metrics-async)
 * `external-requests` 
@@ -524,7 +531,7 @@ Sets the number of replicas of the Elasticsearch index templates.
 
 Key: `stagemonitor.reporting.elasticsearch.numberOfReplicas`
 
-Default Value: `null`
+Default Value: `0`
 
 Tags: `metrics-store` `elasticsearch` 
 
@@ -534,7 +541,7 @@ Sets the number of shards of the Elasticsearch index templates.
 
 Key: `stagemonitor.reporting.elasticsearch.numberOfShards`
 
-Default Value: `null`
+Default Value: `1`
 
 Tags: `metrics-store` `elasticsearch` 
 
@@ -745,6 +752,38 @@ If set to true, a timer for each cache will be created which measures the time t
 Key: `stagemonitor.ehcache.get.timer`
 
 Default Value: `false`
+
+***
+
+# Elasticsearch trace storage plugin
+
+## Only log Elasticsearch request trace reports
+
+If set to true, the spans won't be reported to elasticsearch but instead logged in bulk format. The name of the logger is ElasticsearchSpanReporter. That way you can redirect the reporting to a separate log file and use logstash or a different external process to send the spans to elasticsearch.
+
+Key: `stagemonitor.tracing.elasticsearch.onlyLogElasticsearchRequestTraceReports`
+
+Default Value: `false`
+
+Tags: `reporting` 
+
+## ES Request Span Template
+
+The classpath location of the index template that is used for the stagemonitor-spans-* indices. By specifying the location to your own template, you can fully customize the index template.
+
+Key: `stagemonitor.tracing.elasticsearch.spanIndexTemplate`
+
+Default Value: `stagemonitor-elasticsearch-span-index-template.json`
+
+Tags: `elasticsearch` 
+
+## Delete spans after (days)
+
+When set, spans will be deleted automatically after the specified days. Set to a negative value to never delete spans.
+
+Key: `stagemonitor.tracing.elasticsearch.deleteSpansAfterDays`
+
+Default Value: `-1`
 
 ***
 
