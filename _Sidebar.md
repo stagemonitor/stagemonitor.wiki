@@ -17,6 +17,7 @@
   * [[Collect Operating System Metrics ]]
   * [[Integrate stagemonitor into non servlet based applications]]
   * [[Only show the widget for authorized users]]
+* [[End User Monitoring]]
 * [[Alerting]]
 * Configuration
   * [[Configuration Sources]]
