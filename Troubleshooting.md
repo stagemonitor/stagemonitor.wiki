@@ -1,4 +1,4 @@
-Something isn't working? The documentation does not seem complete? [Create an issue at the mailing list](https://github.com/stagemonitor/stagemonitor-mailinglist/issues/new) and we'll help you out! [You can also try to get in touch with us through our gitter channel](https://gitter.im/stagemonitor/stagemonitor)
+Something isn't working? The documentation does not seem to be complete? [Create an issue at the mailing list](https://github.com/stagemonitor/stagemonitor-mailinglist/issues/new) and we'll help you out! [You can also try to get in touch with us through our gitter channel](https://gitter.im/stagemonitor/stagemonitor)
 
 ⚠️  Please paste the startup logs when something is not working. It looks like this:
 
