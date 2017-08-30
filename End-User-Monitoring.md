@@ -18,7 +18,7 @@ We distinguish between three span types:
 |-----------------------------|--------------------------------------------------------------------|
 |`type`                       | Is always set to `pageload` for this tag type                      |
 |`span.kind`                  | Is always set to `client` for all client spans                     |
-|`<custom metadata>`          | Set custom metadata via JavaScript **(TODO: document how to)**     |
+|`<custom metadata>`          | Set custom metadata via JavaScript                                 |
 |`timing.unload`              | Duration of "Prompt for unload"                                    |
 |`timing.redirect`            | Duration of "Redirect"                                             |
 |`timing.app_cache_lookup`    | Duration of "App cache lookup"                                     |
