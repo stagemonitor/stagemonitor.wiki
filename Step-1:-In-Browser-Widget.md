@@ -137,6 +137,15 @@ contextHandler.addLifeCycleListener(new AbstractLifeCycle.AbstractLifeCycleListe
 });
 ```
 
+## Undertow:
+
+```java
+deploymentInfo.addServletContainerInitalizer(new ServletContainerInitializerInfo(
+        ServletPlugin.class,
+        new ImmediateInstanceFactory<ServletContainerInitializer>(new ServletPlugin()),
+        Collections.emptySet()));
+```
+
 # In Browser Widget
 If you are monitoring a web application (with servlet api >= 3) the in browser stagemonitor widget is automatically injected in your site.
 You don't have to configure anything else! Just click on the stagemonitor button visible on the right bottom corner of your application to open the widget.
