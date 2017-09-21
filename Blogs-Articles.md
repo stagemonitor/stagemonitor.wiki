@@ -1,4 +1,5 @@
 # English
+* Blog: [Java Performance Monitoring: 5 Open Source Tools You Should Know](http://blog.takipi.com/java-performance-monitoring-5-open-source-tools-you-should-know/)
 * Blog: [How to effectively use the Elasticsearch data source in Grafana and solutions to common pitfalls](https://blog.raintank.io/how-to-effectively-use-the-elasticsearch-data-source-and-solutions-to-common-pitfalls/)
 * Presentation: [Elasticsearch as a time series database](http://www.slideshare.net/felixbarny/elasticsearch-as-a-time-series-database)
 * Blog: [Elasticsearch as a Time Series Data Store](https://www.elastic.co/blog/elasticsearch-as-a-time-series-data-store)
