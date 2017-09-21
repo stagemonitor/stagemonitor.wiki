@@ -144,6 +144,8 @@ contextHandler.addLifeCycleListener(new AbstractLifeCycle.AbstractLifeCycleListe
 
 ## Undertow:
 
+Automatic monitoring of requests and injecting the in browser widget is only supported when using undertow as a servlet container.
+
 ```java
 DeploymentInfo deploymentInfo = deployment()
 [...]
