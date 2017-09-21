@@ -95,6 +95,11 @@ public static void main(String[] args) {
 ```
 
 ## Spring Boot
+
+### Spring Boot 1.4+
+You don't have to do anything besides calling `Stagemonitor.init()`. `SpringBootWebPluginInitializer` will take care of the rest.
+
+### Spring Boot < 1.4
 If you are using spring boot and are not creating a war that is deployed on a servlet container, you need to add a little workaround:
 
  * First, implement the `EmbeddedServletContainerCustomizer` interface
@@ -140,6 +145,8 @@ contextHandler.addLifeCycleListener(new AbstractLifeCycle.AbstractLifeCycleListe
 ## Undertow:
 
 ```java
+DeploymentInfo deploymentInfo = deployment()
+[...]
 deploymentInfo.addServletContainerInitalizer(new ServletContainerInitializerInfo(
         ServletPlugin.class,
         new ImmediateInstanceFactory<ServletContainerInitializer>(new ServletPlugin()),
