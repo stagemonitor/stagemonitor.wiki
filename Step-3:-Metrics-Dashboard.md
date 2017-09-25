@@ -35,7 +35,7 @@ You have the choice if you want stagemonitor to automatically import dashboards 
 Note that by using this method, the dashboards are overridden every time you start your application. That's why the dashboards are not editable by default. If you want to customize the dashboards, its recommended to save them under a different name. 
 
 ### Grafana app
-If you don't want to give stagemonitor admin privileges to your Grafana installation, you can use the [stagemonitor Grafana app](https://grafana.net/plugins/stagemonitor-elasticsearch-app). That way you also have more control over when and which dashboards to update. 
+If you don't want to give stagemonitor admin privileges to your Grafana installation, you can optionally use the [stagemonitor Grafana app](https://grafana.net/plugins/stagemonitor-elasticsearch-app). That way you also have more control over when and which dashboards to update. Note that the Grafana app is not installed by default when using stagemonitor's `docker-compose.yml`.
 
 
 ***
