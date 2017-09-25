@@ -11,7 +11,7 @@ Stagemonitor also offers preconfigured [Grafana](www.grafana.org) dashboards. Th
 
 ### Install Grafana
  * [Manually](http://docs.grafana.org/installation/)
- * If you are already using the [`docker-compose.yml` file from step 2](https://github.com/stagemonitor/spring-petclinic/blob/master/docker-compose.yml), just make sure the Grafana service and volume is added.
+ * If you are already using the [`docker-compose.yml` file from step 2](https://github.com/stagemonitor/stagemonitor-docker-compose), just make sure the Grafana service and volume is added.
 
 ### Open Grafana
 Grafana is now accessible at [http://localhost:3000](http://localhost:3000) (docker on linux or non-docker installation) or http://192.168.99.100:3000 `*` (docker toolbox). The default credentials are admin/admin. You probably don't see any dashboards yet, because you have to create an API token so that stagemonitor can populate dashboards in Grafana.
