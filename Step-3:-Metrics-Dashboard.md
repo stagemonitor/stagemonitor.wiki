@@ -20,6 +20,8 @@ Grafana is now accessible at [http://localhost:3000](http://localhost:3000) (doc
 
 ## Import dashboards
 
+You have the choice if you want stagemonitor to automatically import dashboards and create the Elasticsearch datasource on application start or if you want to use the Grafana app to to that.
+
 ### Automatically import dashboards on application start
 * Create an API token which has admin privileges. Stagemonitor needs this key in order to automatically configure the Datasource and to populate the dashboards for you. 
 
