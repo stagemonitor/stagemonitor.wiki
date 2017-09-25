@@ -26,6 +26,7 @@ Grafana is now accessible at [http://localhost:3000](http://localhost:3000) (doc
 ![api_keys](https://cloud.githubusercontent.com/assets/2163464/11586235/f821a566-9a71-11e5-88b4-7124f848158b.png)
 
 <img width="669" alt="bildschirmfoto 2015-11-18 um 16 24 13" src="https://cloud.githubusercontent.com/assets/2163464/11245019/f16e3710-8e10-11e5-83c8-167e43f4cb5a.png">
+
 * Tell stagemonitor where your Grafana installation is running and set the API key (set the `stagemonitor.grafana.url` and `stagemonitor.grafana.apiKey` configuration keys in `stagemonitor.properties`)
 * Restart and access your application. Now the stagemonitor dashboards and the Elasticsearch datasource are available.
 
