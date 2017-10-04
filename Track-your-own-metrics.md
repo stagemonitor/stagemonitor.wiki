@@ -5,8 +5,6 @@ Stagemonitor supports the annotations defined in [metrics-annotation](https://gi
 ## `@Timed`
 Annotating a method with [@Timed](https://github.com/dropwizard/metrics/blob/master/metrics-annotation/src/main/java/com/codahale/metrics/annotation/Timed.java) will create a timer for that method, that is automatically updated every time, the method is executed.
 
-Stagemonitor also automatically creates timers for the following async call annotations:
-
 ## `@Metered`
 Annotating a method with [@Metered](https://github.com/dropwizard/metrics/blob/master/metrics-annotation/src/main/java/com/codahale/metrics/annotation/Metered.java) will create a meter for that method, that will keep track of the execution rate (or throughput) and execution count of the method.
 
