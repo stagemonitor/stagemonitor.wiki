@@ -7,14 +7,6 @@ Annotating a method with [@Timed](https://github.com/dropwizard/metrics/blob/mas
 
 Stagemonitor also automatically creates timers for the following async call annotations:
 
-```
-org.springframework.scheduling.annotation.Async
-org.springframework.scheduling.annotation.Scheduled
-org.springframework.scheduling.annotation.Schedules
-javax.ejb.Asynchronous
-javax.ejb.Schedule
-```
-
 ## `@Metered`
 Annotating a method with [@Metered](https://github.com/dropwizard/metrics/blob/master/metrics-annotation/src/main/java/com/codahale/metrics/annotation/Metered.java) will create a meter for that method, that will keep track of the execution rate (or throughput) and execution count of the method.
 
