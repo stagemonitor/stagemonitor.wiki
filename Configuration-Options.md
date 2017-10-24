@@ -9,6 +9,7 @@ See [[Configuration Sources]] on where to configure these options.
 * [EhCache Plugin](#ehcache-plugin)
 * [Elasticsearch trace storage plugin](#elasticsearch-trace-storage-plugin)
 * [JDBC Plugin](#jdbc-plugin)
+* [SOAP Tracing Plugin](#soap-tracing-plugin)
 * [Servlet Plugin](#servlet-plugin)
 * [Tracing Plugin](#tracing-plugin)
 
@@ -75,10 +76,18 @@ See [[Configuration Sources]] on where to configure these options.
   * [Only log Elasticsearch request trace reports](#only-log-elasticsearch-request-trace-reports)
   * [ES Request Span Template](#es-request-span-template)
   * [Delete spans after (days)](#delete-spans-after-days)
+  * [Max batch size](#max-batch-size)
+  * [Flush delay (ms)](#flush-delay-ms)
+  * [Max span queue size](#max-span-queue-size)
 * [JDBC Plugin](#jdbc-plugin)
   * [Collect SQLs in call tree](#collect-sqls-in-call-tree)
   * [Collect prepared statement parameters](#collect-prepared-statement-parameters)
   * [Class name of DataSource implementations](#class-name-of-datasource-implementations)
+* [SOAP Tracing Plugin](#soap-tracing-plugin)
+  * [Record SOAP client request messages](#record-soap-client-request-messages)
+  * [Record SOAP client response messages](#record-soap-client-response-messages)
+  * [Record SOAP incoming request messages](#record-soap-incoming-request-messages)
+  * [Record SOAP outgoing response messages](#record-soap-outgoing-response-messages)
 * [Servlet Plugin](#servlet-plugin)
   * [Deprecated: Confidential request parameters (regex)](#deprecated-confidential-request-parameters-regex)
   * [Collect HTTP headers](#collect-http-headers)
@@ -87,7 +96,8 @@ See [[Configuration Sources]] on where to configure these options.
   * [In browser widget enabled](#in-browser-widget-enabled)
   * [Group URLs regex](#group-urls-regex)
   * [Collect Page Load Time data per request group](#collect-page-load-time-data-per-request-group)
-  * [Excluded paths](#excluded-paths)
+  * [Excluded paths (ant path style)](#excluded-paths-ant-path-style)
+  * [Excluded paths (ant path style)](#excluded-paths-ant-path-style)
   * [Allowed origin](#allowed-origin)
   * [The Jsonp callback parameter name](#the-jsonp-callback-parameter-name)
   * [Monitor only SpringMVC requests](#monitor-only-springmvc-requests)
@@ -110,6 +120,7 @@ See [[Configuration Sources]] on where to configure these options.
   * [Min execution time (%)](#min-execution-time-)
   * [Activate Profiler Object Pooling](#activate-profiler-object-pooling)
   * [Only report N call trees per minute](#only-report-n-call-trees-per-minute)
+  * [Call Tree ASCII formatter](#call-tree-ascii-formatter)
   * [Anonymize IP Addresses](#anonymize-ip-addresses)
   * [Pseudonymize Usernames](#pseudonymize-usernames)
   * [Disclose users](#disclose-users)
@@ -120,8 +131,7 @@ See [[Configuration Sources]] on where to configure these options.
   * [Ignore Exceptions](#ignore-exceptions)
   * [Only report these operation names](#only-report-these-operation-names)
   * [Rate limit for spans per minute](#rate-limit-for-spans-per-minute)
-  * [Rate limit for spans per minute per operation type](#rate-limit-for-spans-per-minute-per-operation-type)
-  * [Sampling probability for spans in %](#sampling-probability-for-spans-in-)
+  * [Sampling probability for traces in %](#sampling-probability-for-traces-in-)
   * [Sampling probability for spans in % per operation type](#sampling-probability-for-spans-in--per-operation-type)
   * [Exclude the Call Tree from reports on x% of the fastest requests](#exclude-the-call-tree-from-reports-on-x-of-the-fastest-requests)
   * [Exclude external requests from reporting on x% of the fastest external requests](#exclude-external-requests-from-reporting-on-x-of-the-fastest-external-requests)
@@ -173,6 +183,7 @@ See [[Configuration Sources]] on where to configure these options.
  * [Elasticsearch availability check period (sec)](#elasticsearch-availability-check-period-sec)
  * [Use debug build of weasel](#use-debug-build-of-weasel)
  * [Client Span Script Cache Duration](#client-span-script-cache-duration)
+ * [Call Tree ASCII formatter](#call-tree-ascii-formatter)
  * [Report Async](#report-async)
  * [Track Metrics Async](#track-metrics-async)
 ## `reporting` 
@@ -199,14 +210,14 @@ See [[Configuration Sources]] on where to configure these options.
  * [Min execution time (%)](#min-execution-time-)
  * [Activate Profiler Object Pooling](#activate-profiler-object-pooling)
  * [Only report N call trees per minute](#only-report-n-call-trees-per-minute)
+ * [Call Tree ASCII formatter](#call-tree-ascii-formatter)
 ## `experimental` 
  * [Activate Profiler Object Pooling](#activate-profiler-object-pooling)
 ## `sampling` 
  * [Only report N call trees per minute](#only-report-n-call-trees-per-minute)
  * [Only report these operation names](#only-report-these-operation-names)
  * [Rate limit for spans per minute](#rate-limit-for-spans-per-minute)
- * [Rate limit for spans per minute per operation type](#rate-limit-for-spans-per-minute-per-operation-type)
- * [Sampling probability for spans in %](#sampling-probability-for-spans-in-)
+ * [Sampling probability for traces in %](#sampling-probability-for-traces-in-)
  * [Sampling probability for spans in % per operation type](#sampling-probability-for-spans-in--per-operation-type)
  * [Exclude the Call Tree from reports on x% of the fastest requests](#exclude-the-call-tree-from-reports-on-x-of-the-fastest-requests)
  * [Exclude external requests from reporting on x% of the fastest external requests](#exclude-external-requests-from-reporting-on-x-of-the-fastest-external-requests)
@@ -214,7 +225,6 @@ See [[Configuration Sources]] on where to configure these options.
 ## `metircs` 
  * [Track Metrics Async](#track-metrics-async)
 ## `external-requests` 
- * [Rate limit for spans per minute per operation type](#rate-limit-for-spans-per-minute-per-operation-type)
  * [Exclude external requests from reporting on x% of the fastest external requests](#exclude-external-requests-from-reporting-on-x-of-the-fastest-external-requests)
  * [Exclude external requests from reporting when faster than x ms](#exclude-external-requests-from-reporting-when-faster-than-x-ms)
 
@@ -548,34 +558,33 @@ Tags: `metrics-store` `elasticsearch`
 ## Application name
 
 The name of the application.
-Either this property or the display-name in web.xml is mandatory!
+It is highly recommended to set this to a short and descriptive name of you application. The dashboards provide a filter for the application name.
 
 Key: `stagemonitor.applicationName`
 
-Default Value: `null`
+Default Value: `My Application`
 
 Tags: `important` 
 
 ## Instance name
 
 The instance name.
-If this property is not set, the instance name set to the first request's javax.servlet.ServletRequest#getServerName()
-That means that the collection of metrics does not start before the first request is executed!
+The instance or stage of your application. For example prod, test, test1, dev. It's important to set this to a useful value because the dashboards provide filters for the instance.
 
 Key: `stagemonitor.instanceName`
 
-Default Value: `null`
+Default Value: `My Instance`
 
 Tags: `important` 
 
 ## Host name
 
 The host name.
-If this property is not set, the host name will default to resolving the host name for localhost, if this fails it will be loaded from the environment, either from COMPUTERNAME or HOSTNAME.
+If this property is not set, the host name will default to resolving the host name for localhost, if this fails it will be loaded from the environment, either from COMPUTERNAME, HOSTNAME or HOST. The dashboards provide a filter for the host name.
 
 Key: `stagemonitor.hostName`
 
-Default Value: `N51.local`
+Default Value: `N51`
 
 ## Elasticsearch URL
 
@@ -583,17 +592,17 @@ A comma separated list of the Elasticsearch URLs that store spans and metrics. I
 
 Key: `stagemonitor.reporting.elasticsearch.url`
 
-Default Value: ``
+Default Value: `(no default value)`
 
 Tags: `elasticsearch` 
 
 ## Elasticsearch configuration source profiles
 
-Set configuration profiles of configuration stored in elasticsearch as a centralized configuration source that can be shared between multiple server instances. Set the profiles appropriate to the current environment e.g. `production,common`, `local`, `test`, ... The configuration will be stored under `{stagemonitor.reporting.elasticsearch.url}/stagemonitor-configuration/configuration/{configurationSourceProfile}`.
+Set configuration profiles of configuration stored in elasticsearch as a centralized configuration source that can be shared between multiple server instances. Set the profiles appropriate to the current environment e.g. `common,prod`, `local`, `test`, ...When you provide multiple profiles, the later ones have precedence over the first ones. The configuration will be stored under `{stagemonitor.reporting.elasticsearch.url}/stagemonitor-configuration/configuration/{configurationSourceProfile}`.
 
 Key: `stagemonitor.configuration.elasticsearch.configurationSourceProfiles`
 
-Default Value: ``
+Default Value: `(no default value)`
 
 ## Deactivate stagemonitor if elasticsearch configuration source is down
 
@@ -609,7 +618,7 @@ A comma separated list of metric names that should not be collected.
 
 Key: `stagemonitor.metrics.excluded.pattern`
 
-Default Value: ``
+Default Value: `(no default value)`
 
 ## Disabled plugins
 
@@ -617,7 +626,7 @@ A comma separated list of plugin names (the simple class name) that should not b
 
 Key: `stagemonitor.plugins.disabled`
 
-Default Value: ``
+Default Value: `(no default value)`
 
 ## Configuration reload interval
 
@@ -633,7 +642,7 @@ Exclude packages and their sub-packages from the instrumentation (for example th
 
 Key: `stagemonitor.instrument.exclude`
 
-Default Value: ``
+Default Value: `(no default value)`
 
 ## Exclude containing
 
@@ -645,11 +654,11 @@ Default Value: `$JaxbAccessor, $$, CGLIB, EnhancerBy, $Proxy`
 
 ## Included packages
 
-The packages that should be included for instrumentation. If this property is required if you want to use the profiler, the @MonitorRequests annotation, the com.codahale.metrics.annotation.* annotations or similar features. You can exclude subpackages of a included package via `stagemonitor.instrument.exclude`.
+The packages that should be included for instrumentation. All subpackages of the listed packages are included automatically. This property is required if you want to use the profiler, the @MonitorRequests annotation, the com.codahale.metrics.annotation.* annotations or similar features. You can exclude subpackages of a included package via `stagemonitor.instrument.exclude`. Example: `org.somecompany.package, com.someothercompany`
 
 Key: `stagemonitor.instrument.include`
 
-Default Value: ``
+Default Value: `(no default value)`
 
 ## Attach agent at runtime
 
@@ -665,7 +674,7 @@ A list of the fully qualified class names which should be exported to the file s
 
 Key: `stagemonitor.instrument.exportGeneratedClassesWithName`
 
-Default Value: ``
+Default Value: `(no default value)`
 
 ## Debug instrumentation
 
@@ -681,7 +690,7 @@ A list of the simple class names of StagemonitorByteBuddyTransformers that shoul
 
 Key: `stagemonitor.instrument.excludedInstrumenter`
 
-Default Value: ``
+Default Value: `(no default value)`
 
 ## Grafana URL
 
@@ -785,6 +794,30 @@ Key: `stagemonitor.tracing.elasticsearch.deleteSpansAfterDays`
 
 Default Value: `-1`
 
+## Max batch size
+
+The maximum number of spans which are batched into a single _bulk request to elasticsearch. If the span queue size exceeds the max batch size, a flush will be scheduled immediately. You can monitor the amount of reported spans and the actual batch sizes via the histogram elasticsearch_spans_bulk_size
+
+Key: `stagemonitor.tracing.elasticsearch.reporter.maxBatchSize`
+
+Default Value: `250`
+
+## Flush delay (ms)
+
+The maximum amount of time between two flushes.
+
+Key: `stagemonitor.tracing.elasticsearch.reporter.flushDelayMs`
+
+Default Value: `1000`
+
+## Max span queue size
+
+The maximum amount of elements in the span queue. If the queue is full and new spans arrive, they are dropped. You can monitor the amount of dropped spans via the counter elasticsearch_spans_dropped
+
+Key: `stagemonitor.tracing.elasticsearch.reporter.maxSpanQueueSize`
+
+Default Value: `1000`
+
 ***
 
 # JDBC Plugin
@@ -817,11 +850,47 @@ Default Value: `org.apache.tomcat.jdbc.pool.DataSource, org.apache.tomcat.dbcp.d
 
 ***
 
+# SOAP Tracing Plugin
+
+## Record SOAP client request messages
+
+When set to true, the SOAP message of client SOAP requests will be attached to the span.
+
+Key: `stagemonitor.tracing.soap.client.recordRequestMessages`
+
+Default Value: `false`
+
+## Record SOAP client response messages
+
+When set to true, the SOAP message of SOAP responses received by SOAP clients will be attached to the span.
+
+Key: `stagemonitor.tracing.soap.client.recordResponseMessages`
+
+Default Value: `false`
+
+## Record SOAP incoming request messages
+
+When set to true, the SOAP message of incoming SOAP requests will be attached to the span.
+
+Key: `stagemonitor.tracing.soap.server.recordRequestMessages`
+
+Default Value: `false`
+
+## Record SOAP outgoing response messages
+
+When set to true, the SOAP message of outgoing SOAP responses will be attached to the span.
+
+Key: `stagemonitor.tracing.soap.server.recordResponseMessages`
+
+Default Value: `false`
+
+***
+
 # Servlet Plugin
 
 ## Deprecated: Confidential request parameters (regex)
 
-Deprecated, use stagemonitor.requestmonitor.params.confidential.regex instead.A list of request parameter name patterns that should not be collected.
+Deprecated, use stagemonitor.tracing.params.confidential.regex instead.A list of request parameter name patterns that should not be collected.
 A request parameter is either a query string or a application/x-www-form-urlencoded request body (POST form content)
 
 Key: `stagemonitor.requestmonitor.http.requestparams.confidential.regex`
@@ -895,13 +964,21 @@ Key: `stagemonitor.web.collectPageLoadTimesPerRequest`
 
 Default Value: `false`
 
-## Excluded paths
+## Excluded paths (ant path style)
 
 Request paths that should not be monitored. A value of `/aaa` means, that all paths starting with `/aaa` should not be monitored. It's recommended to not monitor static resources, as they are typically not interesting to monitor but consume resources when you do.
 
 Key: `stagemonitor.web.paths.excluded`
 
 Default Value: `/VAADIN/, /HEARTBEAT/, /favicon.ico`
+
+## Excluded paths (ant path style)
+
+Request paths that should not be monitored. A value of `/**/*.js` means, that all paths ending with `.js` should not be monitored. It's recommended to not monitor static resources, as they are typically not interesting to monitor but consume resources when you do. For more documentation, refer to https://docs.spring.io/spring/docs/current/javadoc-api/org/springframework/util/AntPathMatcher.html
+
+Key: `stagemonitor.web.paths.excluded.antPattern`
+
+Default Value: `/**/*.js, /**/*.css, /**/*.jpg, /**/*.jpeg, /**/*.png`
 
 ## Allowed origin
 
@@ -979,7 +1056,7 @@ Defines the list of client span tags, which a client shall be allowed to sent. T
 
 Key: `stagemonitor.eum.whitelistedClientSpanTags`
 
-Default Value: ``
+Default Value: `(no default value)`
 
 ## Use debug build of weasel
 
@@ -1007,7 +1084,7 @@ Tags: `advanced`
 
 ## Business Transaction naming strategy
 
-Defines how to name a business transaction that was detected by a method call. For example a Spring-MVC controller method or a method that is annotated with @Traced. METHOD_NAME_SPLIT_CAMEL_CASE: Say Hello CLASS_NAME_DOT_METHOD_NAME: HelloController.sayHello CLASS_NAME_HASH_METHOD_NAME: HelloController#sayHello 
+Defines how to name a business transaction that was detected by a method call. For example a Spring-MVC controller method or a method that is annotated with @Traced. Split method name by camel case (e.g. Method Name): Say Hello ClassName.methodName: HelloController.sayHello ClassName#methodName: HelloController#sayHello 
 
 Key: `stagemonitor.businessTransaction.namingStrategy`
 
@@ -1046,7 +1123,7 @@ A list of tags which should not be reported. Note that is not possible to exclud
 
 Key: `stagemonitor.tracing.tags.excluded`
 
-Default Value: ``
+Default Value: `(no default value)`
 
 ## Activate Profiler
 
@@ -1098,6 +1175,16 @@ Default Value: `1000000.0`
 
 Tags: `profiler` `sampling` 
 
+## Call Tree ASCII formatter
+
+Lets you choose how the method signatures in the ASCII call tree are formatted. It's also possible to supply a custom implementation.
+
+Key: `stagemonitor.profiler.formatter`
+
+Default Value: `org.stagemonitor.tracing.profiler.formatter.ShortSignatureFormatter`
+
+Tags: `profiler` `advanced` 
+
 ## Anonymize IP Addresses
 
 For IPv4 addresses, the last octet is set to zero. If the address is a IPv6 address, the last 80 bits (10 bytes) are set to zero. This is just like Google Analytics handles IP anonymization.
@@ -1124,7 +1211,7 @@ When you pseudonymize user names and detect that a specific user seems malicious
 
 Key: `stagemonitor.disclose.users`
 
-Default Value: ``
+Default Value: `(no default value)`
 
 Tags: `privacy` 
 
@@ -1172,7 +1259,7 @@ The class names of exception to ignore. These exceptions won't show up in the sp
 
 Key: `stagemonitor.tracing.ignoreExeptions`
 
-Default Value: ``
+Default Value: `(no default value)`
 
 ## Only report these operation names
 
@@ -1180,13 +1267,15 @@ Limits the reporting of spans to operations with a certain name.
 
 Key: `stagemonitor.tracing.sampling.onlyReportSpansWithName`
 
-Default Value: ``
+Default Value: `(no default value)`
 
 Tags: `sampling` 
 
 ## Rate limit for spans per minute
 
-Limits the rate at which spans are collected and reported. Set to a value below 1 to deactivate reporting and to 1000000 or higher to always report. This setting is active for all operation types which are not listed in 'stagemonitor.requestmonitor.sampling.rateLimitPerMinute.perType'
+Limits the rate at which spans are sampled (collected and reported). Set to a value <= 0 to sample no span and to 1000000 or higher to always sample. This is useful in combination with the percantage based sampling to prevent overwhelming the backend during peak times or DDOS attacks.
+
+Important: this setting is only evaluated for root spans so that a whole trace is either sampledor not sampled.
 
 Key: `stagemonitor.tracing.sampling.rateLimitPerMinute.default`
 
@@ -1194,19 +1283,11 @@ Default Value: `1000000.0`
 
 Tags: `sampling` 
 
-## Rate limit for spans per minute per operation type
+## Sampling probability for traces in %
 
-Limits the rate at which specific spans like 'jdbc' queries are collected and reported. Set to a value below 1 to deactivate reporting and to 1000000 or higher to always report. If your application makes excessive use of for example jdbc queries, you might want to deactivate or rate limit the collection of spans. Example: `jdbc: 0, http: 1000000`
+Sets the percentage of traces which are sampled (collected and reported). When set to '0.01', only 1% of the traces will be sampled; when set to '1', all traces,including all spans will be sampled. Note that the maximum granularity is 1%.
 
-Key: `stagemonitor.tracing.sampling.rateLimitPerMinute.perType`
-
-Default Value: ``
-
-Tags: `external-requests` `sampling` 
-
-## Sampling probability for spans in %
-
-Sets the percentage of spans which are collected and reported. When set to '0.01', only 1% of the spans will be reported; when set to '1', all spans will be reported. Note that the maximum granularity is 1%. This setting is active for all operation types which are not listed in 'stagemonitor.requestmonitor.sampling.percent.perType'
+Important: this setting is only evaluated for root spans so that a whole trace is either sampledor not sampled.
 
 Key: `stagemonitor.tracing.sampling.percent.default`
 
@@ -1216,11 +1297,14 @@ Tags: `sampling`
 
 ## Sampling probability for spans in % per operation type
 
-Sets the percentage of specific spans like 'jdbc' queries are collected and reported. When set to '0.01', only 1% of the spans will be reported; when set to '1', all spans will be reported. Note that the maximum granularity is 1%. If your application makes excessive use of for example jdbc queries, you might want to deactivate or rate limit the collection of spans. Example: `jdbc: 0, http: 0.1`
+Sets the percentage of specific spans like 'jdbc' queries are collected and reported. When set to '0.01', only 1% of the spans will be reported; when set to '1', all spans will be reported. Note that the maximum granularity is 1%. If your application makes excessive use of for example jdbc queries, you might want to deactivate or rate limit the collection of spans.
+Example: set `jdbc: 0.01` to only sample 1% of jdbc spans.
+
+Important: this setting is evaluated for every span (not only the root span), regardless of thesampling decision of the trace. That means that you can exclude certain spans of a sampled tracebut also sample spans of a non sampled trace. Note that you will end up with incomplete traces.
 
 Key: `stagemonitor.tracing.sampling.percent.perType`
 
-Default Value: ``
+Default Value: `(no default value)`
 
 Tags: `sampling` 
 
@@ -1255,3 +1339,4 @@ Default Value: `0.0`
 Tags: `external-requests` `sampling` 
 
 ***
+
