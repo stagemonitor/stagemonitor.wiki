@@ -122,7 +122,7 @@ public class Application {
             container.addInitializers(new ServletContextInitializer() {
                 @Override
                 public void onStartup(ServletContext servletContext) throws ServletException {
-                    new ServletPlugin().onStartup(null, servletContext);
+                   ServletContainerInitializerUtil.registerStagemonitorServletContainerInitializers(servletContext);
                 }
             });
         }
@@ -134,12 +134,12 @@ public class Application {
 
 Add the following life cycle listener:
 ```java
-contextHandler.addLifeCycleListener(new AbstractLifeCycle.AbstractLifeCycleListener() {
-    @Override
-    public void lifeCycleStarting(LifeCycle event) {
-        new ServletPlugin().onStartup(null, contextHandler.getServletContext());
-    }
-});
+environment.getApplicationContext().getServletHandler().addLifeCycleListener(new AbstractLifeCycle.AbstractLifeCycleListener() {
+            @Override
+            public void lifeCycleStarting(LifeCycle event) {
+                new ServletContainerInitializerUtil.registerStagemonitorServletContainerInitializers(environment.getApplicationContext().getServletContext());
+            }
+        });
 ```
 
 ## Undertow:
@@ -151,7 +151,7 @@ DeploymentInfo deploymentInfo = deployment()
 [...]
 deploymentInfo.addServletContainerInitalizer(new ServletContainerInitializerInfo(
         ServletPlugin.class,
-        new ImmediateInstanceFactory<ServletContainerInitializer>(new ServletPlugin()),
+        new ImmediateInstanceFactory<ServletContainerInitializer>(new ServletPlugin.Initializer()),
         Collections.emptySet()));
 ```
 
