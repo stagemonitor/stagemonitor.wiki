@@ -130,7 +130,7 @@ public class Application {
 }
 ```
 
-## Jetty
+## Jetty/Dropwizard
 
 Add the following life cycle listener:
 ```java
