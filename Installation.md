@@ -17,17 +17,7 @@ If you just want to play with the in browser widget you can visit http://stagemo
 * Install [Docker](https://docs.docker.com/engine/installation/) and [docker-compose](https://docs.docker.com/compose/install/)
 
 ## Set up Spring PetClinic
-Just execute these simple commands in a terminal (if you are using docker toolbox, use the 'Docker Quickstart Terminal')
-```
-git clone https://github.com/stagemonitor/spring-petclinic.git
-cd spring-petclinic
-# spins up the stagemonitor backend and dashboards, requires docker and docker-compose
-docker-compose up -d
-# get server IP address, change interface from eth0 as needed
-SERVER_IP=`ifconfig eth0 | grep "inet addr" | awk -F: '{print $2}' | awk '{print $1}'`
-sed -i "s/192.168.99.100/$SERVER_IP/" src/main/resources/stagemonitor.properties
-mvn tomcat7:run
-```
+[Running petclinic locally with stagemonitor enabled](https://github.com/stagemonitor/spring-petclinic#running-petclinic-locally-with-stagemonitor-enabled)
 
 ## Explore the Dashboards
  * Go to [http://localhost:9966/petclinic](http://localhost:9966/petclinic) to visit some pages in PetClinic and to inspect the application with stagemonitor's in browser widget.
