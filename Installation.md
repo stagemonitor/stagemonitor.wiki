@@ -20,7 +20,7 @@ If you just want to play with the in browser widget you can visit http://stagemo
 [Running petclinic locally with stagemonitor enabled](https://github.com/stagemonitor/spring-petclinic#running-petclinic-locally-with-stagemonitor-enabled)
 
 ## Explore the Dashboards
- * Go to [http://localhost:9966/petclinic](http://localhost:9966/petclinic) to visit some pages in PetClinic and to inspect the application with stagemonitor's in browser widget.
+ * Go to [http://localhost:8080](http://localhost:8080) to visit some pages in PetClinic and to inspect the application with stagemonitor's in browser widget.
  * Explore the [Kibana Dashboards](https://github.com/stagemonitor/stagemonitor/wiki/Step-2:-Request-Analysis-Dashboard#using-the-kibana-dashboard)
  * Explore the [Grafana Dashboards](https://github.com/stagemonitor/stagemonitor/wiki/Step-3:-Metrics-Dashboard#open-grafana)
 
