@@ -72,7 +72,7 @@ For the stagemonitor standalone server, you have two choices:
 After you have either built the war or downloaded a prebuilt one, you can now proceed:
 
 1. Deploy the war in a server (or execute it directly with `java -jar stagemonitor-eum-server-$VERSION.war`). [Configure `stagemonitor.reporting.elasticsearch.url` via one of the configuration sources](https://github.com/stagemonitor/stagemonitor/wiki/Configuration-Sources)
-2. Include the following snippet in the page that you want to monitor (do not forget to replace `$EUM_SERVER_URL_HERE$`!)
+2. Include the following snippet **inside the `<head>` tag** in the page that you want to monitor (do not forget to replace `$EUM_SERVER_URL_HERE$`!)
 ```html
 <script type='text/javascript'>
   (function(i,s,o,g,r,a,m) {
