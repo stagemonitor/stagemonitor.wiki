@@ -147,12 +147,14 @@ environment.getApplicationContext().getServletHandler().addLifeCycleListener(new
 Automatic monitoring of requests and injecting the in browser widget is only supported when using undertow as a servlet container.
 
 ```java
-DeploymentInfo deploymentInfo = deployment()
-[...]
-deploymentInfo.addServletContainerInitalizer(new ServletContainerInitializerInfo(
-        ServletPlugin.class,
-        new ImmediateInstanceFactory<ServletContainerInitializer>(new ServletPlugin.Initializer()),
-        Collections.emptySet()));
+  static Function<DeploymentInfo, DeploymentInfo> addStagemonitor() {
+    return (deploymentInfo) -> deploymentInfo.addServletContainerInitalizer(
+        new ServletContainerInitializerInfo(
+            MainStagemonitorServletContainerInitializer.class ,
+            new ImmediateInstanceFactory<ServletContainerInitializer>(new MainStagemonitorServletContainerInitializer()) ,
+            Collections.emptySet()
+        ));
+  }
 ```
 
 # In Browser Widget
