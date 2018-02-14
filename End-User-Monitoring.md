@@ -31,7 +31,7 @@ We distinguish between three span types:
 |`timing.load`                | Duration of "Load"                                                 |
 |`timing.time_to_first_paint` | Time from `startTime` to first paint of the website by the browser |
 |`timing.resource`            | Redirect + AppCache + DNS + TCP + Request + Response               |
-|`duration`                   | Duration (loadEventStart - fetchStart)                             |
+|`duration_ms`                   | Duration (loadEventStart - fetchStart)                          |
 
 ### Tags for `js_error`
 | Span-Tag                    | Description                                                        |
