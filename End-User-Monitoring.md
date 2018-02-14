@@ -3,7 +3,7 @@
 The end user monitoring (EUM) of stagemonitor allows you to collect data regarding the page load timing observed in the browser of users. We also collect the timing of AJAX-Requests as well as unhandled client-side exceptions, so that you can optimize your JavaScript.
 
 The following graphics serves as reference for the description of the collected timing metrics.
-![Page load timing according to w3c navigation timing specification](https://w3c.github.io/navigation-timing/timestamp-diagram.svg)
+![Page load timing according to w3c navigation timing specification](https://www.w3.org/TR/navigation-timing/timing-overview.png)
 
 Under the hood, stagemonitor uses ["weasel" from Instana](https://github.com/instana/weasel).
 
