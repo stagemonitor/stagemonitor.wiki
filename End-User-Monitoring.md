@@ -23,7 +23,8 @@ We distinguish between three span types:
 |`timing.redirect`            | Duration of "Redirect"                                             |
 |`timing.app_cache_lookup`    | Duration of "App cache lookup"                                     |
 |`timing.dns_lookup`          | Duration of "DNS Lookup"                                           |
-|`timing.tcp`                 | Duration of "TCP"                                                  |
+|`timing.tcp`                 | Duration of "TCP", excluding a possible TLS handshake              |
+|`timing.ssl`                 | Duration of TLS handshake (or 0 if no TLS is used)                 |
 |`timing.request`             | Duration of "Request"                                              |
 |`timing.response`            | Duration auf "Response"                                            |
 |`timing.processing`          | Duration of "Processing"                                           |
