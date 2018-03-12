@@ -588,9 +588,29 @@ Default Value: `N51`
 
 ## Elasticsearch URL
 
-A comma separated list of the Elasticsearch URLs that store spans and metrics. If your ES cluster is secured with basic authentication, you can use urls like https://user:password@example.com.
+A comma separated list of the Elasticsearch URLs that store spans and metrics. If your ES cluster is secured with basic authentication, you can use urls like https://user:password@example.com. The authentication information must be in application/x-www-form-urlencoded format. You can also specify default credentials (in plain text) with stagemonitor.reporting.elasticsearch.username and stagemonitor.reporting.elasticsearch.password.
 
 Key: `stagemonitor.reporting.elasticsearch.url`
+
+Default Value: `(no default value)`
+
+Tags: `elasticsearch`
+
+## Elasticsearch Username
+
+The default username for all Elasticsearch URLs defined by stagemonitor.reporting.elasticsearch.url in plain text format.
+
+Key: `stagemonitor.reporting.elasticsearch.username`
+
+Default Value: `(no default value)`
+
+Tags: `elasticsearch` 
+
+## Elasticsearch Password
+
+The default password for all Elasticsearch URLs defined by stagemonitor.reporting.elasticsearch.url in plain text format.
+
+Key: `stagemonitor.reporting.elasticsearch.password`
 
 Default Value: `(no default value)`
 
