@@ -96,6 +96,20 @@ public static void main(String[] args) {
 
 ## Spring Boot
 
+### Spring Boot 2+
+You have to include this component until stagemonitor supports this Spring Boot version it natively.
+```java
+@Component
+public static class StagemonitorInitializer implements ServletContextInitializer {
+
+    @Override
+    public void onStartup(ServletContext servletContext) throws ServletException {
+        // necessary for spring boot 2.0.0 until stagemonitor supports it natively
+        ServletContainerInitializerUtil.registerStagemonitorServletContainerInitializers(servletContext);
+    }
+}
+```
+
 ### Spring Boot 1.4+
 You don't have to do anything besides calling `Stagemonitor.init()`. `SpringBootWebPluginInitializer` will take care of the rest.
 
