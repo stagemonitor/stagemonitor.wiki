@@ -151,7 +151,7 @@ Add the following life cycle listener:
 environment.getApplicationContext().getServletHandler().addLifeCycleListener(new AbstractLifeCycle.AbstractLifeCycleListener() {
             @Override
             public void lifeCycleStarting(LifeCycle event) {
-                new ServletContainerInitializerUtil.registerStagemonitorServletContainerInitializers(environment.getApplicationContext().getServletContext());
+                ServletContainerInitializerUtil.registerStagemonitorServletContainerInitializers(environment.getApplicationContext().getServletContext());
             }
         });
 ```
