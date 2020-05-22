@@ -14,7 +14,7 @@ See [[Configuration Sources]] on where to configure these options.
 * [Tracing Plugin](#tracing-plugin)
 
 ## Available Tags
-`advanced` `deprecated` `elasticsearch` `experimental` `external-requests` `grafana` `graphite` `important` `influx-db` `metircs` `metrics-store` `privacy` `profiler` `reporting` `sampling` `security-relevant` 
+`advanced` `deprecated` `elasticsearch` `experimental` `external-requests` `grafana` `graphite` `important` `influx-db` `metrics` `metrics-store` `privacy` `profiler` `reporting` `sampling` `security-relevant` 
 # Options by Plugin
 * [Alerting](#alerting)
   * [Mute alerts](#mute-alerts)
@@ -222,7 +222,7 @@ See [[Configuration Sources]] on where to configure these options.
  * [Exclude the Call Tree from reports on x% of the fastest requests](#exclude-the-call-tree-from-reports-on-x-of-the-fastest-requests)
  * [Exclude external requests from reporting on x% of the fastest external requests](#exclude-external-requests-from-reporting-on-x-of-the-fastest-external-requests)
  * [Exclude external requests from reporting when faster than x ms](#exclude-external-requests-from-reporting-when-faster-than-x-ms)
-## `metircs` 
+## `metrics` 
  * [Track Metrics Async](#track-metrics-async)
 ## `external-requests` 
  * [Exclude external requests from reporting on x% of the fastest external requests](#exclude-external-requests-from-reporting-on-x-of-the-fastest-external-requests)
@@ -1263,7 +1263,7 @@ Key: `stagemonitor.tracing.metrics.async`
 
 Default Value: `true`
 
-Tags: `metircs` `advanced` 
+Tags: `metrics` `advanced` 
 
 ## Unnest Exceptions
 
